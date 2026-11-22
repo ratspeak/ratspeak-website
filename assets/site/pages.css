@@ -9,6 +9,7 @@
 .policy-nav a:hover{text-decoration:underline}
 .policy-nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px}
 
+/* the rsNode guide and community token pages */
 .legal-hero{background:var(--band);color:var(--on-band);padding:clamp(48px,6.5vw,104px) var(--pad-x) clamp(56px,7vw,112px)}
 .legal-hero:focus{outline:none}
 .legal-hero__inner{max-width:1180px}
@@ -34,38 +35,39 @@
 .legal-content ul{margin:0 0 16px;padding-left:22px}
 .legal-content li{margin:8px 0;padding-left:4px}
 .legal-content li::marker{color:var(--text-strong)}
-.legal-content a:not(.button){color:var(--text-strong);font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
-.legal-content a:not(.button):hover{text-decoration-thickness:2px}
+.legal-content a{color:var(--text-strong);font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.legal-content a:hover{text-decoration-thickness:2px}
 .legal-content strong{color:var(--text)}
 .legal-content > section > :last-child{margin-bottom:0}
 
-.principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
-.principle{display:flex;flex-direction:column;gap:6px;padding:20px 22px;background:var(--surface);border:1.5px solid var(--line)}
-.principle strong{font-size:var(--t-body);line-height:1.35;color:var(--text-strong)}
-.principle span{font-size:15px;line-height:1.55;color:var(--text)}
-
+/* the rsNode guide's callouts */
 .notice{margin:24px 0;padding:20px 24px;background:var(--tint);border-left:6px solid var(--text-strong)}
 .notice strong{display:block;font-size:var(--t-body);color:var(--text-strong)}
 .notice p{margin:6px 0 0;font-size:var(--t-body);line-height:1.6}
 
-.contact-card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 32px;margin:28px 0 0;padding:24px;background:var(--surface);border:1.5px solid var(--line)}
-.contact-card strong{display:block;font-size:var(--t-body);color:var(--text-strong)}
-.contact-card p{margin:4px 0 0!important;font-size:15px;line-height:1.5;max-width:44ch}
-.contact-card .button{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;background:var(--cta);color:var(--on-cta);border:2px solid var(--on-cta);box-shadow:4px 4px 0 var(--hard-shadow);font-size:var(--t-body);font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
-.contact-card .button:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hard-shadow);background:var(--cta-hover)}
+/* Policy documents: title, date, intro, then sections; long ones keep a contents list beside them. */
+.policy{display:grid;grid-template-columns:minmax(0,720px) minmax(180px,240px);column-gap:clamp(40px,7vw,128px);padding:var(--section-y) var(--pad-x);color:var(--text)}
+.policy-head{grid-column:1;max-width:720px;margin:0 0 56px;padding:0 0 56px;border-bottom:1px solid var(--line)}
+.policy-head h1{margin:0;font:400 clamp(44px,5vw,72px)/.96 Anton,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--text-strong);text-wrap:balance}
+.policy-date{margin:20px 0 0;font-size:var(--t-small);color:var(--muted)}
+.policy-intro{margin:24px 0 0;font-size:var(--t-hero-sub);line-height:1.45}
+.policy .legal-content{grid-column:1;max-width:720px}
+.policy .toc{grid-column:2;grid-row:1/span 2}
 
 @media(max-width:900px){
   .legal-layout{grid-template-columns:minmax(0,1fr);gap:40px}
   .toc{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;padding:20px;border:1.5px solid var(--line);background:var(--surface)}
   .toc strong{grid-column:1/-1}
   .toc a,.toc a[aria-current="true"]{padding:10px 0;border:0;border-top:1px solid var(--line);font-weight:400;color:var(--text)}
+  .policy{display:block}
+  .policy .toc{margin:0 0 56px}
 }
 @media(max-width:700px){
   .legal-content{font-size:var(--t-body)}
   .legal-content section+section{margin-top:44px;padding-top:44px}
-  .principle-grid{grid-template-columns:minmax(0,1fr)}
   .notice{padding:16px 18px}
-  .contact-card{padding:20px}
+  .policy-head{margin-bottom:44px;padding-bottom:44px}
+  .policy .toc{display:none}
 }
 @media(max-width:560px){
   .policy-nav{gap:0 20px}
