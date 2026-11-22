@@ -10,9 +10,9 @@ const main = (page) => page.match(/<main[^>]*>([\s\S]*)<\/main>/)[1];
 const sectionIds = (page) => [...main(page).matchAll(/<section id="([^"]+)"/g)].map((match) => match[1]);
 
 const pages = {
-  privacy: { file: 'privacy.html', title: 'Privacy Policy', effective: ['2026-11-21', 'November 21, 2026'], toc: true },
-  terms: { file: 'terms.html', title: 'Terms of Use', effective: ['2026-11-21', 'November 21, 2026'], toc: true },
-  guidelines: { file: 'community-guidelines.html', title: 'Community Guidelines', effective: ['2026-08-15', 'August 15, 2026'], toc: false },
+  privacy: { file: 'privacy.html', title: 'Privacy Policy', effective: ['2026-11-22', 'November 22, 2026'], toc: true },
+  terms: { file: 'terms.html', title: 'Terms of Use', effective: ['2026-11-22', 'November 22, 2026'], toc: true },
+  guidelines: { file: 'community-guidelines.html', title: 'Community Guidelines', effective: ['2026-11-22', 'November 22, 2026'], toc: false },
   support: { file: 'support.html', title: 'Support and Safety', effective: null, toc: false }
 };
 
