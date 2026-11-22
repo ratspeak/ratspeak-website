@@ -45,10 +45,34 @@ test('policies read as plain documents: title, effective date, introduction, sec
   }
 });
 
-test('the Privacy Policy keeps the website-only holder portal section after the website section', () => {
-  const ids = sectionIds(read('privacy.html'));
+test('only the Privacy Policy carries website-only text, marked data-site-only', () => {
+  for (const name of ['terms', 'guidelines', 'support']) {
+    assert.ok(!read(pages[name].file).includes('data-site-only'), `${name}: website-only text`);
+  }
+  const privacy = main(read('privacy.html'));
+  const website = privacy.match(/<section id="website">[\s\S]*?<\/section>/)[0];
+  const siteOnly = [...website.matchAll(/<p data-site-only>([\s\S]*?)<\/p>/g)].map((match) => match[1]);
+  assert.equal(siteOnly.length, 2);
+  assert.match(siteOnly[0], /^The public network map publishes node records/);
+  assert.match(siteOnly[0], /mailto:mail@ratspeak\.org\?subject=Ratspeak%20map%20privacy%20request/);
+  assert.match(siteOnly[1], /^The private rsNode beta uses an essential, secure session cookie/);
+  assert.ok(website.indexOf('The private rsNode beta') < website.indexOf('<p>If you email'), 'the map and beta cookie come before the support paragraph');
+});
+
+test('the Privacy Policy keeps the website-only Onchain Portal section after the website section', () => {
+  const page = read('privacy.html');
+  const ids = sectionIds(page);
   assert.equal(ids.indexOf('portal'), ids.indexOf('website') + 1);
-  assert.match(read('privacy.html'), /<section id="portal"><h2>Optional holder portal<\/h2>/);
+  const portal = page.match(/<section id="portal" data-site-only>[\s\S]*?<\/section>/)?.[0] || '';
+  assert.match(portal, /^<section id="portal" data-site-only><h2>Onchain Portal<\/h2>/);
+  assert.match(portal, /use the Ratspeak apps\./);
+  for (const item of ['Reachability check:', 'Identity pairing:', 'Badges and perks:', 'Arrival alerts:', 'Voting:']) {
+    assert.ok(portal.includes(`<strong>${item}</strong>`), `portal: ${item}`);
+  }
+  assert.match(portal, /only the portal’s admin mode shows it/);
+  assert.match(portal, /local storage/);
+  assert.match(portal, /Ratspeak’s alert sender sends an LXMF message/);
+  assert.match(portal, /mailto:mail@ratspeak\.org\?subject=Ratspeak%20portal%20privacy%20request/);
 });
 
 test('public policies keep the release terms proportionate and complete', () => {
