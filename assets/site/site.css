@@ -167,7 +167,7 @@ main:has(>.band:last-child)+.site-foot{border-top:0}
 }
 /* narrow screens: brand and actions on one row, nav on a second once the four links no longer fit beside them */
 @media(max-width:679px){
-  .topbar{grid-template-columns:auto 1fr;grid-template-areas:"brand end" "nav nav";gap:0}
+  .topbar{grid-template-columns:auto 1fr;grid-template-areas:"brand end" "nav nav";gap:0 12px}
   .topbar .brand{height:60px}
   .topbar-end{justify-self:end}
   .topbar nav{margin-left:0;min-height:40px;align-items:center;padding-bottom:4px}
@@ -176,7 +176,20 @@ main:has(>.band:last-child)+.site-foot{border-top:0}
 @media(max-width:560px){
   .foot-bar{flex-direction:column}
 }
-@media(max-width:360px){
+@media(max-width:480px){
+  .topbar .brand{font-size:20px;gap:8px}
+  .brand-mark{width:26px;height:26px}
+  .topbar-end{gap:6px}
+  .topbar-sep{height:16px}
+  .rs-social{gap:2px}
+  .theme-toggle,.social-link{width:32px;height:32px}
+  .theme-toggle::before,.social-link::before{inset:-4px}
+  .theme-toggle::after,.social-link::after{bottom:2px;width:18px}
+  .theme-toggle svg{width:20px;height:20px}
+  .social-link svg{width:19px;height:19px}
+  .header-download{margin-left:2px;min-height:36px;padding:8px 11px;font-size:13px}
+}
+@media(max-width:374px){
   .topbar .brand-word{display:none}
 }
 @media(prefers-reduced-motion:reduce){
