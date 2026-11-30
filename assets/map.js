@@ -206,6 +206,10 @@ function bindChrome() {
   };
 
   syncThemeColor();
+  new MutationObserver(() => {
+    syncThemeColor();
+    syncMapTheme();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   if (els.navHamburger && els.navMobileMenu) {
     els.navHamburger.addEventListener('click', (event) => {

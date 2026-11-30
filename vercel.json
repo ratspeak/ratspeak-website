@@ -37,7 +37,7 @@
     },
     {
       "source": "/docs/products/ratdeck",
-      "destination": "https://docs.ratspeak.org/docs/products/rsdeck",
+      "destination": "https://docs.ratspeak.org/docs/hardware/t-deck-plus",
       "statusCode": 308
     },
     {
