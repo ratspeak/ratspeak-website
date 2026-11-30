@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10208c"><meta name="color-scheme" content="light dark">
-  <script>(()=>{let t;try{t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
+  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
   <title>Terms of Use — Ratspeak</title>
   <meta name="description" content="Terms for using Ratspeak, official Ratspeak services, and public-channel features.">
   <link rel="canonical" href="https://ratspeak.org/terms.html">

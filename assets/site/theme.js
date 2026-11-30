@@ -21,5 +21,29 @@
       apply(next);
     });
   }
+
+  // Carry an explicit theme choice across ratspeak.org -> docs.ratspeak.org without cookies.
+  // Untouched default-dark visitors have no stored value, so their links stay untouched.
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0) return;
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    let url;
+    try { url = new URL(link.href); } catch { return; }
+    if (url.hostname !== 'docs.ratspeak.org' || url.searchParams.has('theme')) return;
+    let saved = null;
+    try { saved = localStorage.getItem('ratspeak-theme'); } catch {}
+    if (saved !== 'light' && saved !== 'dark') return;
+    if (saved === 'dark') {
+      try { localStorage.removeItem('ratspeak-theme'); } catch {}
+    }
+    url.searchParams.set('theme', saved);
+    const original = link.getAttribute('href');
+    link.href = url.href;
+    if (original !== null) {
+      setTimeout(() => link.setAttribute('href', original), 0);
+    }
+  });
+
   apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
 })();
