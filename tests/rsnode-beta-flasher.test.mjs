@@ -78,7 +78,7 @@ async function uf2Fixture(bytes = uf2()) {
 }
 
 test('beta board catalog permits only the reviewed targets, each with its install kind', async () => {
-  for (const id of ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3']) {
+  for (const id of ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w']) {
     const f = await fixture(id);
     assert.deepEqual(validateBetaCatalog({ boards: [f.metadata] }), [f.metadata]);
   }
@@ -169,7 +169,9 @@ test('the ThinkNode M1 and the RAK4631 install from a UF2 up to the T-Echo\'s st
 test('the new boards resolve from their update targets, and the two with no screen are marked', () => {
   const expected = { 'thinknode-m1': [0xc4, 'Elecrow ThinkNode M1', 'nRF52840', 'uf2', true],
     'rak4631': [0x51, 'RAK4631', 'nRF52840', 'uf2', false],
-    'heltec-wsl-v3': [0xba, 'Heltec Wireless Stick Lite V3', 'ESP32-S3', 'factory', false] };
+    'heltec-wsl-v3': [0xba, 'Heltec Wireless Stick Lite V3', 'ESP32-S3', 'factory', false],
+    'tbeam-supreme': [0x3d, 'LilyGO T-Beam Supreme', 'ESP32-S3', 'factory', true],
+    'tbeam-1w': [0x45, 'LilyGO T-Beam 1W', 'ESP32-S3', 'factory', true] };
   for (const [id, [target, label, chipFamily, installMode, screen]] of Object.entries(expected)) {
     const board = rsnodeBoardForTarget(target);
     assert.deepEqual([board.id, board.label, board.chipFamily, board.installMode, board.screen !== false],
@@ -179,15 +181,17 @@ test('the new boards resolve from their update targets, and the two with no scre
   // The wire identities they borrow still name their own boards.
   assert.deepEqual([0x44, 0x3a].map(target => rsnodeBoardForTarget(target).id), ['t-echo', 'heltec-v3']);
   assert.equal(rsnodeBoardForTarget(0x99), null);
-  const ids = ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-t114', 't-echo', 'thinknode-m1', 'rak4631', 'heltec-wsl-v3'];
+  const ids = ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-t114', 't-echo', 'thinknode-m1', 'rak4631', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w'];
   assert.equal(new Set(ids.map(id => rsnodeBoard(id).otaBoard)).size, ids.length);
   assert.deepEqual(ids.filter(id => rsnodeBoard(id).screen === false), ['rak4631', 'heltec-wsl-v3']);
-  // The nRF52840 boards have no Wi-Fi; every ESP32-S3 board, the Stick Lite V3 included, has it.
+  // The nRF52840 boards have no Wi-Fi; every ESP32-S3 board has it.
   assert.deepEqual(ids.filter(id => rsnodeBoard(id).wifi === false), ['heltec-t114', 't-echo', 'thinknode-m1', 'rak4631']);
   for (const id of ids) assert.equal(rsnodeBoard(id).wifi === false, rsnodeBoard(id).chipFamily === 'nRF52840', id);
-  // The Stick Lite installs exactly as a V3 does.
+  // The Stick Lite and T-Beam Supreme install as 8 MB ESP32-S3 factory boards, like the V3; T-Beam 1W as 16 MB like the V4.
   const install = ({ chipFamily, installMode, flashSize, capacity }) => ({ chipFamily, installMode, flashSize, capacity });
   assert.deepEqual(install(rsnodeBoard('heltec-wsl-v3')), install(rsnodeBoard('heltec-v3')));
+  assert.deepEqual(install(rsnodeBoard('tbeam-supreme')), install(rsnodeBoard('heltec-v3')));
+  assert.deepEqual(install(rsnodeBoard('tbeam-1w')), install(rsnodeBoard('heltec-v4')));
 });
 
 test('the UF2 steps name a drive only when one is recorded, and send a board with no screen to its status check', () => {
@@ -219,7 +223,7 @@ test('a board may carry a signed update for its own target; boards without one a
   const t114 = (await uf2Fixture()).metadata;
   assert.throws(() => validateBetaCatalog({ boards: [{ ...t114, update: { fileName: 'rsnode-heltec-t114.rsota', size: 1_500_000,
     sha256: 'b'.repeat(64), sequence: 7, otaTarget: '80:81:3c', releaseKeyId: '0011223344556677', version: '1.1.2' } }] }));
-  const targets = { 'heltec-v3': '3a', 'heltec-v4': '3f', 'heltec-v4-r8': 'bf', 'heltec-v4-r8-tft': 'c0', 'heltec-wsl-v3': 'ba' };
+  const targets = { 'heltec-v3': '3a', 'heltec-v4': '3f', 'heltec-v4-r8': 'bf', 'heltec-v4-r8-tft': 'c0', 'heltec-wsl-v3': 'ba', 'tbeam-supreme': '3d', 'tbeam-1w': '45' };
   for (const [id, board] of Object.entries(targets)) {
     const { metadata } = await fixture(id);
     const update = { fileName: `rsnode-${id}.rsota`, size: 1_500_000, sha256: 'b'.repeat(64), sequence: 2026110201,
@@ -259,21 +263,29 @@ test('variant confirmation distinguishes the kit from either OLED board', () => 
 test('a V3 and a Stick Lite V3 share a chip and flash size, so each is confirmed as the V4 variants are', () => {
   const context = { betaBoards: [], isRsnodeSelected: () => true };
   const constant = name => new RegExp(`var ${name} = '(?:[^'\\\\]|\\\\.)*'(?: \\+\\s+'(?:[^'\\\\]|\\\\.)*')*;`).exec(html)[0];
-  const page = vm.runInNewContext([constant('RSNODE_V4_NOTE'), constant('RSNODE_V3_NOTE'),
+  const page = vm.runInNewContext([constant('RSNODE_V4_NOTE'), constant('RSNODE_V3_NOTE'), constant('RSNODE_TBEAM_SUPREME_NOTE'), constant('RSNODE_TBEAM_1W_NOTE'),
     ...['rsnodeNeedsVariant', 'rsnodeVariantDescription', 'rsnodeVariantNote', 'rsnodeVariantPrompt'].map(extractFunction),
     '({ rsnodeNeedsVariant, rsnodeVariantDescription, rsnodeVariantNote, rsnodeVariantPrompt })'].join('\n'), context);
-  const ids = ['heltec-v3', 'heltec-wsl-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-t114', 't-echo', 'thinknode-m1', 'rak4631'];
+  const ids = ['heltec-v3', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-t114', 't-echo', 'thinknode-m1', 'rak4631'];
   const asked = () => ids.filter(page.rsnodeNeedsVariant);
-  // In the picker a V3 is asked only once the catalog also offers its twin with no display.
+  // In the picker a V3 is asked only once the catalog also offers another 8 MB ESP32-S3 board.
   context.betaBoards = ['heltec-v3', 'heltec-v4'].map(id => ({ id }));
-  assert.deepEqual(asked(), ['heltec-wsl-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
+  assert.deepEqual(asked(), ['heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
   context.betaBoards = ['heltec-v3', 'heltec-wsl-v3'].map(id => ({ id }));
-  assert.deepEqual(asked(), ['heltec-v3', 'heltec-wsl-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
-  // An uploaded package has no catalog beside it: either one is confirmed in the install dialog.
+  assert.deepEqual(asked(), ['heltec-v3', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
+  context.betaBoards = ['heltec-v3', 'tbeam-supreme'].map(id => ({ id }));
+  assert.deepEqual(asked(), ['heltec-v3', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
+  // An uploaded package has no catalog beside it: every 8 MB ESP32-S3 board is confirmed in the install dialog.
   Object.assign(context, { betaBoards: [], isRsnodeSelected: () => false });
-  assert.deepEqual(asked(), ['heltec-v3', 'heltec-wsl-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
+  assert.deepEqual(asked(), ['heltec-v3', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft']);
   assert.equal(page.rsnodeVariantDescription('heltec-v3'), 'the Heltec V3, with the small OLED display');
   assert.equal(page.rsnodeVariantDescription('heltec-wsl-v3'), 'the Wireless Stick Lite V3, with no display');
+  assert.match(page.rsnodeVariantDescription('tbeam-supreme'), /LilyGO T-Beam Supreme.*SX1262.*SX1268.*not LR1121/);
+  assert.match(page.rsnodeVariantNote('tbeam-supreme'), /SX1262.*SX1268.*LR1121/);
+  assert.equal(page.rsnodeVariantPrompt('tbeam-supreme'), 'Confirm your board to continue.');
+  assert.match(page.rsnodeVariantDescription('tbeam-1w'), /LilyGO T-Beam 1W.*1W PA.*cooling fan/);
+  assert.match(page.rsnodeVariantNote('tbeam-1w'), /16 MB flash.*cooling fan.*matched antenna/);
+  assert.equal(page.rsnodeVariantPrompt('tbeam-1w'), 'Confirm your board to continue.');
   // The line beside the checkbox says what tells them apart, and what the wrong one does.
   for (const id of ['heltec-v3', 'heltec-wsl-v3']) {
     assert.equal(page.rsnodeVariantNote(id), 'Check for a display: the Heltec V3 has a small OLED; the Wireless Stick Lite V3 has none. ' +
@@ -296,7 +308,7 @@ test('a V3 and a Stick Lite V3 share a chip and flash size, so each is confirmed
 });
 
 test('all reviewed images validate as offset-zero factory installs with their actual flash settings', async () => {
-  for (const id of ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3']) {
+  for (const id of ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3', 'tbeam-supreme', 'tbeam-1w']) {
     const f = await fixture(id);
     const result = await validateBetaManifest(f.zip, f.manifest, f.metadata);
     assert.equal(result.product, 'rsnode');
@@ -492,7 +504,8 @@ test('the picker, the install dialog and the package name each board the same wa
   const labels = Object.fromEntries([...server.matchAll(/'([a-z0-9-]+)': \{ label: '([^']+)'/g)].map(match => [match[1], match[2]]));
   assert.deepEqual(labels, { 'heltec-v3': 'Heltec V3', 'heltec-v4': 'Heltec V4 · R2', 'heltec-v4-r8': 'Heltec V4 · R8',
     'heltec-v4-r8-tft': 'Heltec V4 · R8 TFT', 'heltec-t114': 'Heltec T114', 't-echo': 'LilyGO T-Echo',
-    'thinknode-m1': 'Elecrow ThinkNode M1', 'rak4631': 'RAK4631', 'heltec-wsl-v3': 'Heltec Wireless Stick Lite V3' });
+    'thinknode-m1': 'Elecrow ThinkNode M1', 'rak4631': 'RAK4631', 'heltec-wsl-v3': 'Heltec Wireless Stick Lite V3',
+    'tbeam-supreme': 'LilyGO T-Beam Supreme', 'tbeam-1w': 'LilyGO T-Beam 1W' });
   for (const [id, label] of Object.entries(labels)) assert.equal(rsnodeBoard(id).label, label, id);
 });
 

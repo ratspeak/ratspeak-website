@@ -21,7 +21,9 @@ const BOARDS = Object.freeze({
   'rak4631': { ...NRF, label: 'RAK4631', otaBoard: 0x51, screen: false,
     uf2: { base: 0x26000, end: 0xef000, family: 0xada52840, drive: 'RAK4631' } },
   'heltec-wsl-v3': { ...ESP, label: 'Heltec Wireless Stick Lite V3', flashSize: '8MB', capacity: 8 * 1024 * 1024, otaBoard: 0xba,
-    screen: false }
+    screen: false },
+  'tbeam-supreme': { ...ESP, label: 'LilyGO T-Beam Supreme', flashSize: '8MB', capacity: 8 * 1024 * 1024, otaBoard: 0x3d },
+  'tbeam-1w': { ...ESP, label: 'LilyGO T-Beam 1W', flashSize: '16MB', capacity: 16 * 1024 * 1024, otaBoard: 0x45 }
 });
 const UF2_BLOCK = 512;
 const owns = (value, key) => Object.prototype.hasOwnProperty.call(value, key);

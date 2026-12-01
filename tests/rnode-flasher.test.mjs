@@ -752,3 +752,44 @@ test('RNode reconnect timings remain explicit for board-dependent boot behavior'
   assert.equal(extractNumberConst('RNODE_PORT_OPEN_RETRY_DELAY_MS') >= 900, true);
   assert.match(downloadHtml, /refreshRnodePortAfterReboot/);
 });
+
+test('ESP32-S3 post-flash reset uses RTC watchdog reset to exit GPIO0 download mode', async () => {
+  const { resetEspAfterFlash } = evaluateDownloadFunctions(['resetEspAfterFlash']);
+
+  const writes = [];
+  const afterCalls = [];
+  const s3Loader = {
+    chip: { CHIP_NAME: 'ESP32-S3' },
+    async writeReg(addr, val) { writes.push([addr, val]); },
+    async after(mode) { afterCalls.push(mode); }
+  };
+  assert.equal(await resetEspAfterFlash(s3Loader, 'ESP32-S3 (QFN56)'), 'watchdog_reset');
+  assert.deepEqual(writes, [
+    [0x6000812C, 0],
+    [0x600080B0, 0x50D83AA1],
+    [0x6000809C, 2000],
+    [0x60008098, 0xD0000102],
+    [0x600080B0, 0]
+  ]);
+  assert.deepEqual(afterCalls, []);
+
+  // USB disconnect right after arming the WDT still counts as watchdog_reset.
+  const dropLoader = {
+    async writeReg(addr) { if (addr === 0x600080B0 && dropWrites++ > 0) throw new Error('device lost'); },
+    async after(mode) { afterCalls.push(mode); }
+  };
+  let dropWrites = 0;
+  assert.equal(await resetEspAfterFlash(dropLoader, 'ESP32-S3'), 'watchdog_reset');
+  assert.deepEqual(afterCalls, []);
+
+  // Classic ESP32 continues to use standard hard_reset.
+  const classicWrites = [];
+  const classicAfter = [];
+  const esp32Loader = {
+    async writeReg(addr, val) { classicWrites.push([addr, val]); },
+    async after(mode) { classicAfter.push(mode); }
+  };
+  assert.equal(await resetEspAfterFlash(esp32Loader, 'ESP32-D0WDQ6'), 'hard_reset');
+  assert.deepEqual(classicWrites, []);
+  assert.deepEqual(classicAfter, ['hard_reset']);
+});

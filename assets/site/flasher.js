@@ -12,6 +12,8 @@ import { HOST_OWNERS, SCREEN_HEIGHT, SCREEN_WIDTH, leaveRsnode, readRsnodeFacts,
     readRsnodeScreen, readRsnodeStatus, restartRsnode, rsnodeBluetoothOff, rsnodeDetails, rsnodeLights, rsnodeScreenless,
     rsnodeStatusCheck, rsnodeSummary, screenSupported, startRsnodePairing, waitForRsnode } from '/assets/js/rsnode-device.js';
 import { chooseRsnodeInstall, streamRsnodeUpdate, verifyRsnodeBundle } from '/assets/js/rsnode-update.js';
+import { HANDHELD_BOOT_MS, findHandheldStamps, openHandheldConsole, readHandheldStampRequests,
+    writeHandheldStamp } from '/assets/js/handheld-stamps.js';
 import { STAMP_SEARCH_CAP_MS, STAMP_SLOW_MS, findRsnodeStamps, readRsnodeStamps, stampsCheckItem, stampsFact, stampsHeld,
     writeRsnodeStamps } from '/assets/js/rsnode-stamps.js';
 import { handheldBoard, handheldCapabilities, handheldRelease, HANDHELD_REPOSITORY, verifyHandheldDownload, validateHandheldManifest, identifyHandheldImage, validateHandheldImage } from '/assets/js/handheld-release.js';
@@ -42,6 +44,31 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             esptoolModule = await import('https://unpkg.com/esptool-js@0.5.7/bundle.js');
         }
         return esptoolModule;
+    }
+
+    // ESP32-S3 native USB-Serial/JTAG hard_reset does not re-sample GPIO0
+    // strapping pins (esp-idf#13287), so boards entered via BOOT stay stuck in
+    // download mode. An RTC watchdog reset re-samples strapping pins and boots
+    // the flashed image cleanly over native USB without a manual RESET press.
+    async function resetEspAfterFlash(esploader, chipName) {
+        var isEsp32S3 = /esp32-?s3/i.test(String(chipName || (esploader && esploader.chip && esploader.chip.CHIP_NAME) || ''));
+        if (isEsp32S3 && esploader && typeof esploader.writeReg === 'function') {
+            var armed = false;
+            try {
+                await esploader.writeReg(0x6000812C, 0);          // RTC_CNTL_OPTION1_REG: clear force-download-boot
+                await esploader.writeReg(0x600080B0, 0x50D83AA1); // RTC_CNTL_WDTWPROTECT_REG: unlock
+                await esploader.writeReg(0x6000809C, 2000);       // RTC_CNTL_WDTCONFIG1_REG: stage-0 timeout
+                await esploader.writeReg(0x60008098, 0xD0000102); // RTC_CNTL_WDTCONFIG0_REG: enable system reset
+                armed = true;
+                await esploader.writeReg(0x600080B0, 0);          // RTC_CNTL_WDTWPROTECT_REG: lock
+                return 'watchdog_reset';
+            } catch (e) {
+                // Native USB may drop immediately once the WDT fires.
+                if (armed) return 'watchdog_reset';
+            }
+        }
+        await esploader.after('hard_reset');
+        return 'hard_reset';
     }
 
     // esptool-js 0.5.x expects writeFlash file data as a binary string.
@@ -1363,10 +1390,13 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     }
 
     // Boards the installer cannot tell apart by chip and flash size, so the owner confirms which one this is:
-    // the V4 variants, and the V3 and its twin with no display. In the picker a V3 is asked once the catalog offers that twin.
+    // the 16 MB ESP32-S3 boards (Heltec V4 variants and T-Beam 1W), and the 8 MB ESP32-S3 boards (Heltec V3,
+    // Wireless Stick Lite V3, and T-Beam Supreme). In the picker a V3 is asked once the catalog offers another 8 MB ESP32-S3 board.
     function rsnodeNeedsVariant(id) {
-        if (id === 'heltec-v3' && isRsnodeSelected()) return betaBoards.some(function(board) { return board.id === 'heltec-wsl-v3'; });
-        return id.indexOf('heltec-v4') === 0 || id === 'heltec-v3' || id === 'heltec-wsl-v3';
+        if (id === 'heltec-v3' && isRsnodeSelected()) {
+            return betaBoards.some(function(board) { return board.id === 'heltec-wsl-v3' || board.id === 'tbeam-supreme'; });
+        }
+        return id.indexOf('heltec-v4') === 0 || id === 'heltec-v3' || id === 'heltec-wsl-v3' || id === 'tbeam-supreme' || id === 'tbeam-1w';
     }
 
     // A board with no screen is managed and checked here alone.
@@ -1394,15 +1424,23 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         if (id === 'heltec-v4-r8') return 'V4 R8 (ESP32-S3R8) with the small OLED display';
         if (id === 'heltec-v3') return 'the Heltec V3, with the small OLED display';
         if (id === 'heltec-wsl-v3') return 'the Wireless Stick Lite V3, with no display';
+        if (id === 'tbeam-supreme') return 'the LilyGO T-Beam Supreme (SX1262 / SX1268, not LR1121)';
+        if (id === 'tbeam-1w') return 'the LilyGO T-Beam 1W (SX1262 1W PA with cooling fan)';
         return 'V4 R2 (ESP32-S3R2)';
     }
 
     var RSNODE_V4_NOTE = 'Check the chip marking or your order details: ESP32-S3R2 has 2 MB PSRAM; ESP32-S3R8 has 8 MB. Both V4s have 16 MB flash and need different firmware.';
     var RSNODE_V3_NOTE = 'Check for a display: the Heltec V3 has a small OLED; the Wireless Stick Lite V3 has none. Both have the same chip and 8 MB flash and need different firmware. ' +
         'The wrong one leaves a V3\'s display dark, or gives a Stick Lite firmware that expects a display.';
+    var RSNODE_TBEAM_SUPREME_NOTE = 'Confirm this is a LilyGO T-Beam Supreme with an SX1262 (868/915 MHz) or SX1268 (433 MHz) radio module. LR1121 variants are not supported. ' +
+        'It shares the ESP32-S3 chip and 8 MB flash with Heltec V3 boards, so selecting the wrong image will not boot the display, PMU, or radio.';
+    var RSNODE_TBEAM_1W_NOTE = 'Confirm this is a LilyGO T-Beam 1W (16 MB flash, cooling fan, 1W SX1262 front end) and that a matched antenna is attached before powering on. ' +
+        'It shares 16 MB flash with Heltec V4 boards and uses different pins from the 8 MB T-Beam Supreme.';
 
     // What tells the boards apart, beside the checkbox.
     function rsnodeVariantNote(id) {
+        if (id === 'tbeam-supreme') return RSNODE_TBEAM_SUPREME_NOTE;
+        if (id === 'tbeam-1w') return RSNODE_TBEAM_1W_NOTE;
         return id.indexOf('heltec-v4') === 0 ? RSNODE_V4_NOTE : RSNODE_V3_NOTE;
     }
 
@@ -5478,6 +5516,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                             : rsnodeBoardScreenless(rsnodeBoard(state.rsnodeInstalledBoard))
                             ? 'rsNode is installed. Press RESET on the board, then check it in rsNode live view below.'
                             : 'rsNode is installed. Press RESET on the board; the tools below read and set it up.')
+                        : state.handheldStamps
+                        ? handheldStampsNote(state.handheldStamps.outcome, state.handheldUpToDate)
                         : 'Installed. Restart the device to start using it.';
                 }
             }
@@ -6603,7 +6643,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                     setProgress(12, 'Checking installed firmware...');
                     prepared = await prepareHandheldInstall(esploader, prepared, logMessage, function(stage) { setProgress(12, stage); });
                     if (!prepared) {
-                        try { await esploader.after('hard_reset'); } catch (e) { /* Manual restart remains available. */ }
+                        try { await resetEspAfterFlash(esploader, chipName); } catch (e) { /* Manual restart remains available. */ }
                         await closeFlashTransport(transport);
                         state.transport = null;
                         state.esploader = null;
@@ -6660,10 +6700,16 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
                 // 8. Reboot only when RNode provisioning needs the flashed firmware
                 // running immediately. Otherwise leave reset/manual reconnect to the user.
+                var startHandheld = prepared.product === 'ratspeak-handheld';
                 if (needsRnodeSetup) {
                     setProgress(92, 'Booting RNode firmware...');
                     logMessage('Restarting into RNode firmware for setup...', 'log-orange');
-                    await esploader.after('hard_reset');
+                    await resetEspAfterFlash(esploader, chipName);
+                } else if (startHandheld) {
+                    // Ratspeak starts here, so its stamps can be found while the device is connected.
+                    setProgress(92, 'Starting Ratspeak…');
+                    logMessage('ratspeak: starting', '');
+                    await resetEspAfterFlash(esploader, chipName);
                 } else {
                     setProgress(95, 'Flash written');
                 }
@@ -6673,6 +6719,11 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 state.transport = null;
                 state.esploader = null;
                 if (needsRnodeSetup) await refreshRnodePortAfterReboot(logMessage);
+                if (startHandheld) {
+                    await refreshRnodePortAfterReboot(null);
+                    state.handheldStamps = await provideHandheldStamps(state.port, logMessage, setProgress, null);
+                    state.handheldUpToDate = !prepared.fileArray.length;
+                }
             }
 
             // 10. (Optional) RNode EEPROM + firmware-hash provisioning
@@ -6722,9 +6773,11 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 rnodeSetupCompleted = true;
             } else {
                 setProgress(100, 'Complete');
+                var handheldRunning = state.handheldStamps && state.handheldStamps.outcome !== 'port';
                 logMessage(prepared && prepared.product === 'rsnode'
                     ? 'rsNode installed. Press RESET on the board.'
-                    : (state.device === 'custom' ? 'Firmware flash complete.' : 'Ratspeak flash complete.') + ' Restart the device before using it.', 'log-green');
+                    : (state.device === 'custom' ? 'Firmware flash complete.' : 'Ratspeak flash complete.') +
+                        (handheldRunning ? '' : ' Restart the device before using it.'), 'log-green');
             }
 
             // 11. Hide flash button, show completion
@@ -6736,6 +6789,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             if (state.rsnodeInstalled && rsnodeToolsUnlocked()) focusRsnodeRepeaterNotice();
             updateFlashFlow();
             if (rnodeSetupCompleted) showRnodeSetupComplete();
+            if (state.handheldStamps && state.handheldStamps.outcome === 'port') showHandheldStampsCard(false);
 
         } catch (err) {
             // Clean up transport/esploader on error
@@ -6965,6 +7019,158 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     if (firmwareRetry) firmwareRetry.addEventListener('click', function() {
         if (!state.flashing && state.device && state.device !== 'custom') fetchFirmwareFromRelease(DEVICES[state.device]);
     });
+
+    // The result card that asks for one more step after an install.
+    function showContinueCard(title, text, label, handler) {
+        resetResultAction();
+        var resultEl = document.getElementById('flashResult');
+        resultEl.classList.remove('flash-result--complete');
+        document.getElementById('resultIcon').className = 'flash-result__icon';
+        document.getElementById('resultSvg').innerHTML =
+            '<path d="M8 3v4"/><path d="M16 3v4"/><path d="M6 7h12v4a6 6 0 0 1-12 0V7Z"/><path d="M12 17v4"/><path d="M9 21h6"/>';
+        document.getElementById('resultTitle').textContent = title;
+        document.getElementById('resultDesc').textContent = text;
+        resultEl.classList.add('flash-result--continue', 'active');
+        configureResultAction(label, handler);
+    }
+
+    function handheldStampsNote(outcome, upToDate) {
+        var start = upToDate ? 'Already up to date. ' : 'Installed. ';
+        if (outcome === 'saved' || outcome === 'held') return start + 'Ratspeak is running, ready for networks that require stamps.';
+        if (outcome === 'old') return start + 'Ratspeak is running.';
+        if (outcome === 'self') return start + 'Ratspeak is running and is finding its stamps itself.';
+        return 'Installed. Choose the port again to finish its stamps.';
+    }
+
+    function showHandheldStampsCard(unanswered) {
+        showContinueCard('Firmware installed', unanswered
+            ? 'No Ratspeak answered on that port. Check that the device is on, then choose Finish stamps again.'
+            : 'The board came back on a new port. Choose Finish stamps, then pick it again. It takes seconds. ' +
+                'Or leave it: the device finds them itself, which takes a while.',
+            'Finish stamps', finishHandheldStamps);
+    }
+
+    // The board came back on another port: pick it, then save the stamps (reusing any already found).
+    async function finishHandheldStamps() {
+        var log = document.getElementById('progressLog');
+        var logMessage = function(text, cls) {
+            var entry = document.createElement('span');
+            if (cls) entry.className = cls;
+            entry.textContent = '> ' + text;
+            log.appendChild(entry);
+        };
+        var setProgress = function(pct, text) {
+            document.getElementById('progressBar').style.width = pct + '%';
+            document.getElementById('progressPct').textContent = Math.round(pct) + '%';
+            document.getElementById('progressStatus').textContent = text;
+        };
+        var port;
+        try {
+            port = await navigator.serial.requestPort();
+        } catch (error) {
+            return;
+        }
+        state.port = port;
+        var result = await provideHandheldStamps(port, logMessage, setProgress, state.handheldStamps);
+        state.handheldStamps = result;
+        setProgress(100, 'Complete');
+        if (result.outcome === 'port') {
+            showHandheldStampsCard(true);
+        } else {
+            document.getElementById('flashResult').classList.remove('active', 'flash-result--continue');
+            resetResultAction();
+        }
+        updateFlashFlow();
+    }
+
+    async function openHandheldConsoleWithRetry(port) {
+        var deadline = Date.now() + 10000;
+        for (;;) {
+            try {
+                try { await port.close(); } catch (e) { /* not open */ }
+                return await openHandheldConsole(port);
+            } catch (error) {
+                if (Date.now() >= deadline) return null;
+                await sleepMs(500);
+            }
+        }
+    }
+
+    function sameStampRequests(a, b) {
+        return !!a && a.length === b.length && a.every(function(request, index) {
+            return request.endpoint === b[index].endpoint && request.target === b[index].target &&
+                request.material.every(function(byte, at) { return byte === b[index].material[at]; });
+        });
+    }
+
+    // After a handheld install: wait for Ratspeak to start (its first start creates the identity on
+    // the device), read only its public stamp material, find the stamps here, and hand them back.
+    // Returns { outcome, requests, stamps }; the install never fails because of stamps.
+    async function provideHandheldStamps(port, logMessage, setProgress, previous) {
+        var link = null, job = null, slow = null;
+        try {
+            setProgress(92, 'Starting Ratspeak…');
+            slow = setTimeout(function() { setProgress(92, 'Starting Ratspeak. The first start takes up to a minute.'); }, 20000);
+            link = port && await openHandheldConsoleWithRetry(port);
+            var asked = link && await readHandheldStampRequests(link, HANDHELD_BOOT_MS);
+            clearTimeout(slow);
+            if (!asked) {
+                logMessage('stamps: device did not come back on this port', 'log-orange');
+                return { outcome: 'port', requests: previous && previous.requests, stamps: previous && previous.stamps };
+            }
+            logMessage('ratspeak: running', '');
+            if (!asked.supported) {
+                logMessage('stamps: not supported by this firmware', '');
+                return { outcome: 'old' };
+            }
+            if (!asked.requests.length) {
+                logMessage('stamps: already on the device', '');
+                return { outcome: 'held' };
+            }
+            var stamps = previous && sameStampRequests(previous.requests, asked.requests) ? previous.stamps : null;
+            if (!stamps) {
+                setProgress(95, 'Finding stamps…');
+                job = findHandheldStamps(asked.requests);
+                logMessage('stamps: finding ' + asked.requests.length + ' with ' + job.workers + ' worker' + (job.workers === 1 ? '' : 's'), '');
+                slow = setTimeout(function() { setProgress(95, 'Still finding stamps. Some computers take up to a minute.'); }, STAMP_SLOW_MS);
+                var outcome = await Promise.race([
+                    job.promise.then(function(found) { return { found: found }; }, function(error) { return { error: error }; }),
+                    sleepMs(STAMP_SEARCH_CAP_MS).then(function() { return null; })
+                ]);
+                clearTimeout(slow);
+                if (!outcome) {
+                    logMessage('stamps: stopped after ' + STAMP_SEARCH_CAP_MS / 1000 + ' s; the device finds them itself', 'log-orange');
+                    return { outcome: 'self' };
+                }
+                if (outcome.error || !outcome.found) {
+                    logMessage('stamps: search failed (' + (outcome.error ? outcome.error.message || outcome.error : 'cancelled') +
+                        '); the device finds them itself', 'log-orange');
+                    return { outcome: 'self' };
+                }
+                stamps = outcome.found;
+                logMessage('stamps: found in ' + (stamps.ms / 1000).toFixed(1) + ' s', '');
+            }
+            setProgress(98, 'Saving stamps…');
+            var saved = true;
+            for (var i = 0; i < asked.requests.length; i++) {
+                var endpoint = asked.requests[i].endpoint;
+                saved = await writeHandheldStamp(link, endpoint, stamps[endpoint]) && saved;
+            }
+            if (!saved) {
+                logMessage('stamps: not saved (refused); the device finds them itself', 'log-orange');
+                return { outcome: 'self' };
+            }
+            logMessage('stamps: saved', 'log-green');
+            return { outcome: 'saved' };
+        } catch (error) {
+            logMessage('stamps: device did not come back on this port', 'log-orange');
+            return { outcome: 'port', requests: previous && previous.requests, stamps: previous && previous.stamps };
+        } finally {
+            clearTimeout(slow);
+            if (job) job.cancel();
+            if (link) await link.close();
+        }
+    }
 
     function showRnodeSetupWarning(issue, kind) {
         var resultEl = document.getElementById('flashResult');

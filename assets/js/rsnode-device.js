@@ -46,10 +46,10 @@ const INTERFERENCE_NONE = 0xff;
 export const SCREEN_WIDTH = 128;
 export const SCREEN_HEIGHT = 64;
 const SCREEN_BYTES = SCREEN_WIDTH * SCREEN_HEIGHT / 8;
-const BOARDS = { 0x3a: 'Heltec V3', 0x3c: 'Heltec T114', 0x3f: 'Heltec V4', 0x44: 'T-Echo', 0x51: 'RAK4631' };
-// Heltec V3 and V4 mirror their whole 128x64 UI; T-Echo and T114 return part of a larger panel.
+const BOARDS = { 0x3a: 'Heltec V3', 0x3c: 'Heltec T114', 0x3d: 'LilyGO T-Beam Supreme', 0x3f: 'Heltec V4', 0x44: 'T-Echo', 0x45: 'LilyGO T-Beam 1W', 0x51: 'RAK4631' };
+// Heltec V3, V4, T-Beam Supreme, and T-Beam 1W mirror their whole 128x64 UI; T-Echo and T114 return part of a larger panel.
 // A board with no screen can answer as one of these: rsnodeScreenless reads its STATUS instead.
-const SCREEN_BOARDS = [0x3a, 0x3f];
+const SCREEN_BOARDS = [0x3a, 0x3d, 0x3f, 0x45];
 const PLATFORMS = { 0x70: 'nRF52', 0x80: 'ESP32' };
 const BATTERY_STATES = { 1: 'discharging', 2: 'charging', 3: 'charged' };
 const ROLE_PRIMARY = 1;
