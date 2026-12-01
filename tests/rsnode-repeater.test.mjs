@@ -206,7 +206,9 @@ test('the panel checks region, LIMITS, acceptance, Owner, and Wi-Fi before askin
   assert.equal(checkRepeaterForm(baseForm({ limits: { mode: 'custom', txPower: 14, dutyCycle: true } })), null);
   assert.deepEqual(checkRepeaterForm(baseForm({ accepted: false })),
     { field: 'accepted', message: 'Accept the local rules notice to start the Repeater.' });
-  assert.equal(checkRepeaterForm(baseForm({ owner: ' ' })).message, 'Paste your Ratspeak LXMF address, or scan your contact card.');
+  // The Owner is optional: none is fine, a typed one must be an address.
+  assert.equal(checkRepeaterForm(baseForm({ owner: ' ' })), null);
+  assert.equal(repeaterOwner(baseForm({ owner: ' ' })), null);
   assert.equal(checkRepeaterForm(baseForm({ owner: 'abc' })).message, 'An LXMF address is 32 hexadecimal characters. Copy yours from Ratspeak.');
   assert.equal(checkRepeaterForm(baseForm({ owner: `<${alice.lxmf}>` })), null);
   const card = await parseContactCard(alice.rscp1);

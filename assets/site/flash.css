@@ -1,5 +1,179 @@
-/* Advanced flasher page. The installer itself is styled in download.css. */
-.is-flash-page .flash-interface{padding-top:clamp(32px,4vw,48px)}
+/* Advanced flasher page. The installer engine is styled in download.css; this file lays out the flash page. */
 .is-flash-page .flash-interface.active{animation:none}
-.is-flash-page .browser-warning.show{display:flex;box-sizing:border-box;width:min(calc(100% - 2 * var(--gutter)),calc(1120px - 2 * var(--gutter)));margin:32px auto 0}
+.is-flash-page .browser-warning.show{display:flex;box-sizing:border-box;width:min(calc(100% - 2 * var(--gutter)),calc(840px - 2 * var(--gutter)));margin:32px auto 0}
 .is-flash-page.is-flasher-active .dl-hero{display:block}
+.is-flash-page .dl-hero{padding-bottom:28px}
+
+/* Firmware choice, in the hero band */
+.fw-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 var(--pad-x) 40px}
+.fw-choice{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:20px 20px 18px;text-align:left;background:rgb(7 15 85 / .46);border:2px solid var(--line-band);color:var(--on-band);transition:transform .14s,border-color .14s,background .14s,box-shadow .14s}
+.fw-choice:hover:not(:disabled){border-color:var(--cta);background:rgb(7 15 85 / .72)}
+.fw-choice[aria-selected="true"]{background:var(--cta);color:var(--on-cta);border-color:var(--cta);box-shadow:6px 6px 0 var(--band-deep);transform:translate(-2px,-2px)}
+.fw-choice:focus-visible{outline:3px solid var(--focus-band);outline-offset:3px}
+.fw-choice:disabled{opacity:.6;cursor:not-allowed}
+.fw-choice__icon{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid currentColor}
+.fw-choice__icon svg{width:22px;height:22px}
+.fw-choice__name{font:400 30px/1 Anton,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin-top:6px}
+.fw-choice__desc{font-size:14px;line-height:1.45;opacity:.9}
+.fw-choice[aria-selected="true"] .fw-choice__desc{opacity:1;font-weight:500}
+
+/* The working area */
+.is-flash-page .fx-shell{max-width:840px;padding-top:clamp(24px,3.2vw,40px)}
+.fx-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:16px;min-height:28px}
+.fx-bar:has(.fx-views:not([hidden])){border-bottom:1px solid var(--line)}
+.fx-views{display:flex;gap:4px}
+.fx-views[hidden]{display:none}
+.fx-view{padding:10px 14px;margin-bottom:-1px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:15px;font-weight:700}
+.fx-view[aria-selected="true"]{color:var(--text-strong);border-bottom-color:var(--cta)}
+.fx-view:hover:not(:disabled){color:var(--text-strong)}
+.fx-port{display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding-bottom:8px;font-size:14px;color:var(--text)}
+.fx-port[hidden]{display:none}
+.fx-port .connect-status__text{font-family:var(--mono);font-size:13px}
+.fx-link{padding:2px 4px;border:0;background:none;color:var(--text-strong);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.fx-link:hover:not(:disabled){text-decoration-thickness:2px}
+.fx-link:disabled{color:var(--disabled);text-decoration:none}
+.is-flash-page .connect-help{margin:0 0 16px;font-size:var(--t-small);color:var(--muted)}
+
+.fx-card,.is-flash-page .flash-panel.fx-card{background:var(--surface);border:1px solid var(--line);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px}
+.fx-card[hidden],.fx-manage[hidden],.is-flash-page .flash-panel[hidden]{display:none}
+.fx-pane{display:flex;flex-direction:column;gap:18px}
+.fx-pane[hidden],#firmwareCustom[hidden]{display:none}
+.fx-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px}
+.fx-h2{margin:0;font:400 clamp(28px,3vw,38px)/1 Anton,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;color:var(--text-strong)}
+.fx-h2:focus{outline:0}
+.fx-sub{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--muted)}
+.fx-sub[hidden]{display:none}
+.fx-version .rnode-variant-select{min-height:38px;width:auto;min-width:120px;font-size:14px;font-family:var(--mono)}
+.fx-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fx-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fx-field--check{justify-content:flex-end}
+.fx-label{font-size:14px;font-weight:700;color:var(--text)}
+.fx-mono{font-family:var(--mono)}
+.fx-note{margin:0;font-size:var(--t-small);line-height:1.5;color:var(--muted)}
+.fx-note:empty{display:none}
+.is-flash-page .rnode-source__status{font-size:var(--t-small);color:var(--muted)}
+
+/* Steps, for an rsNode install */
+.fx-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.fx-steps[hidden]{display:none}
+.fx-step{display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line);background:var(--surface-2);font-size:14px;color:var(--muted)}
+.fx-step[data-state="active"]{border:2px solid var(--text-strong);padding:9px 13px;background:var(--surface);color:var(--text);font-weight:700}
+.fx-step[data-state="done"]{border-color:var(--success);color:var(--success);font-weight:700}
+.fx-step__num{width:24px;height:24px;flex:none;display:grid;place-items:center;border:1.5px solid currentColor;font:700 12px/1 var(--mono)}
+.fx-step[data-state="done"] .fx-step__num{background:var(--success);border-color:var(--success);color:var(--surface)}
+
+/* rsNode board tiles: the name, and a second line only where two boards look alike */
+.fx-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fx-tiles:empty{display:none}
+.fx-tile{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:62px;padding:14px 16px;text-align:left;background:var(--surface-2);border:1.5px solid var(--line);color:var(--text);transition:border-color .12s,background .12s}
+.fx-tile:hover:not(:disabled){border-color:var(--text-strong)}
+.fx-tile[aria-checked="true"]{border:2px solid var(--text-strong);padding:13.5px 15.5px;background:var(--tint)}
+.fx-tile:disabled{opacity:.55;cursor:not-allowed}
+.fx-tile__title{font-size:15px;font-weight:700}
+.fx-tile__sub{font-size:13px;color:var(--muted)}
+.is-flash-page #rsnodeBoardPicker{display:flex;flex-direction:column;gap:16px}
+.is-flash-page #rsnodeBoardPicker[hidden]{display:none}
+.is-flash-page .rsnode-beta__links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+
+/* One action row: the note, then the button */
+.is-flash-page .fx-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:16px 0 0;border:0;border-top:1px solid var(--line);background:none}
+.is-flash-page .fx-action[hidden]{display:none}
+.is-flash-page .fx-action .flash-btn{min-height:52px;min-width:0;margin-left:auto;font-size:16px}
+.is-flash-page .fx-action .fx-note{flex:1 1 260px}
+
+/* Progress, with the install output right under the bar */
+.is-flash-page .flash-progress{padding:0;border:0;background:none}
+.is-flash-page .flash-progress.active{display:flex;flex-direction:column;gap:10px}
+.fx-stage{margin:0;font-size:14px;font-weight:700;color:var(--text-strong)}
+.fx-stage[hidden]{display:none}
+.is-flash-page .progress-header{margin-bottom:0}
+.is-flash-page .progress-bar-fill{background:var(--cta)}
+.is-flash-page .progress-details{margin-top:2px;border:1px solid var(--line)}
+.is-flash-page .progress-details>summary{padding:10px 14px;font-size:14px;font-weight:700;color:var(--text-strong);cursor:pointer}
+.is-flash-page .progress-details .progress-log{margin:0;max-height:260px;border-top:1px solid var(--line)}
+.is-flash-page .flash-progress.is-done .progress-header,.is-flash-page .flash-progress.is-done .progress-bar-track,.is-flash-page .flash-progress.is-done .fx-stage,.is-flash-page .flash-progress.is-done #progressHint{display:none}
+.is-flash-page .flash-progress.is-failed .progress-details{border-color:var(--danger)}
+.is-flash-page .flash-progress.is-failed .progress-bar-fill{background:var(--danger)}
+.fx-skip{display:flex;justify-content:flex-end}
+.fx-skip[hidden]{display:none}
+.is-flash-page .flash-result{border-radius:0}
+.is-flash-page .flash-result--complete{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--success)}
+
+/* The finished rsNode install */
+.fx-ready{display:flex;flex-direction:column;gap:20px}
+.fx-ready[hidden]{display:none}
+.fx-ready__head{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 12px 4px;text-align:center}
+.fx-ready__check{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:var(--success-tint);border:1.5px solid var(--success);color:var(--success)}
+.fx-ready__sub{margin:0;max-width:52ch;font-size:16px;line-height:1.5;color:var(--muted)}
+.fx-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fx-roles[hidden]{display:none}
+.fx-role{display:flex;flex-direction:column;gap:10px;padding:22px;text-align:left;background:var(--surface-2);border:1.5px solid var(--line);color:var(--text);transition:border-color .14s,background .14s,box-shadow .14s}
+.fx-role:hover{border-color:var(--text-strong);background:var(--tint)}
+.fx-role[aria-checked="true"]{border:2px solid var(--text-strong);padding:21.5px;background:var(--tint);box-shadow:4px 4px 0 var(--hard-shadow)}
+.fx-role__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fx-role__icon{width:40px;height:40px;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--surface);color:var(--text-strong)}
+.fx-role__icon svg{width:20px;height:20px}
+.fx-role[aria-checked="true"] .fx-role__icon{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+.fx-role__radio{width:18px;height:18px;flex:none;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--control)}
+.fx-role[aria-checked="true"] .fx-role__radio{border-color:var(--text-strong)}
+.fx-role[aria-checked="true"] .fx-role__radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--text-strong)}
+.fx-role__title{font-size:17px;font-weight:700;line-height:1.25}
+.fx-role__desc{font-size:14px;line-height:1.5;color:var(--muted)}
+.fx-role__foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--hairline);font-size:13px;font-weight:700;color:var(--text-strong)}
+.fx-done{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--success)}
+.fx-done[hidden],.fx-ready__slot[hidden],.fx-ready__foot[hidden]{display:none}
+.fx-done strong{display:block;font-size:16px;color:var(--text)}
+.fx-done .fx-note{display:block;margin-top:3px}
+.fx-done__actions{display:flex;flex-wrap:wrap;gap:10px}
+.fx-ready__foot{display:flex;justify-content:center;margin:0}
+
+/* Manage connected node */
+.fx-empty{align-items:center;gap:14px;padding:clamp(32px,5vw,52px) 24px;text-align:center}
+.fx-empty__icon{width:56px;height:56px;display:grid;place-items:center;border:2px solid var(--line);background:var(--surface-2);color:var(--text-strong)}
+.fx-empty .fx-sub{max-width:44ch;margin:0}
+.fx-empty .flash-btn{min-height:52px;min-width:0;margin-top:6px;font-size:16px}
+.fx-tools{padding:0;gap:0}
+.fx-tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.fx-tab{padding:12px 16px;margin-bottom:-1px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font-size:14px;font-weight:700}
+.fx-tab[hidden]{display:none}
+.fx-tab[aria-selected="true"]{background:var(--surface);color:var(--text-strong);border-bottom-color:var(--cta)}
+.fx-tab:hover{color:var(--text-strong)}
+.fx-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:20px 24px 0;padding:12px 16px;background:var(--tint);border:1px solid var(--line);font-size:14px;color:var(--text)}
+.fx-banner[hidden]{display:none}
+.fx-banner .rsnode-beta__button{min-height:38px;padding:0 14px;font-size:14px}
+.fx-panels{padding:8px 24px 24px}
+/* The tools are tab panels here: no accordion header, and one shown at a time. */
+.fx-panels>details.flash-cta__repair,.fx-ready__slot>details.flash-cta__repair{border:0;background:none;padding:0;box-shadow:none}
+.fx-panels>details>summary,.fx-ready__slot>details>summary{display:none}
+.fx-panels>details.fx-off{display:none}
+.fx-panels>details>.flash-cta__repair-body,.fx-ready__slot>details>.flash-cta__repair-body{padding:16px 0 0;border:0}
+.fx-ready__slot{padding-top:4px;border-top:1px solid var(--line)}
+
+/* RNode repair tools stay tucked away */
+.is-flash-page #flashRepair{margin-top:-4px}
+
+@media (max-width:780px){
+  .fw-picker{grid-template-columns:1fr;gap:10px}
+  .fw-choice{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 14px;padding:14px 16px}
+  .fw-choice .fw-choice__icon{grid-row:span 2}
+  .fw-choice .fw-choice__icon svg{display:block}
+  .fw-choice__name{margin-top:0;font-size:24px}
+  .fw-choice__desc{font-size:13px}
+}
+@media (max-width:640px){
+  .fx-grid2,.fx-roles,.fx-steps{grid-template-columns:1fr}
+  .fx-steps{gap:6px}
+  .fx-panels{padding:8px 16px 20px}
+  .fx-banner{margin:16px 16px 0}
+  .is-flash-page .fx-action .flash-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .fw-choice,.fw-choice[aria-selected="true"]{transition:none;transform:none}
+}
+.is-flash-page .rnode-source__status:empty{display:none}
+/* Once an install is done, its output and the repair tools sit at the end of the card. */
+.is-flash-page .flash-progress.is-done{order:5}
+.is-flash-page #flashRepair{order:6}
+.rsnode-uf2__finish{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.rsnode-uf2__finish .flash-btn{min-height:48px;min-width:0;font-size:15px}
+.rsnode-uf2__finish .fx-note{flex:1 1 220px}

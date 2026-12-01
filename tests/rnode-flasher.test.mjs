@@ -520,7 +520,7 @@ test('official RNode release assets are size- and SHA-256-verified before becomi
   assert.ok(verifyCall > downloadStart);
   assert.ok(assetAssignment > verifyCall);
   assert.ok(readyAssignment > assetAssignment);
-  assert.match(extractFunction('updateRnodeReadyStatus'), /publisher SHA-256 verified/);
+  assert.match(extractFunction('updateRnodeReadyStatus'), /matches the publisher\\u2019s SHA-256/);
 });
 
 test('unsigned browser provisioning is explicit and always uses a blank signature', () => {

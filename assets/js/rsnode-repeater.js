@@ -180,17 +180,18 @@ export function checkRepeaterForm(form) {
     return problem('limitsPower', 'Enter a power limit from -9 to 30 dBm.');
   }
   if (!form.accepted) return problem('accepted', 'Accept the local rules notice to start the Repeater.');
-  if (!form.card) {
-    if (!form.owner.trim()) return problem('owner', 'Paste your Ratspeak LXMF address, or scan your contact card.');
+  // The Owner is optional: a Repeater without one is managed from its own menu.
+  if (!form.card && form.owner.trim()) {
     try { parseHash(form.owner); } catch { return problem('owner', 'An LXMF address is 32 hexadecimal characters. Copy yours from Ratspeak.'); }
   }
   if (form.remote) return checkSettingsForm(repeaterSettingsForm(form), BLANK_SETTINGS, true);
   return null;
 }
 
-/** The Owner to enrol: a scanned card's address and key, or a typed address alone. */
+/** The Owner to enrol: a scanned card's address and key, a typed address alone, or null for none. */
 export function repeaterOwner(form) {
   if (form.card) return { address: parseHash(form.card.lxmf), publicKey: form.card.publicKey };
+  if (!form.owner.trim()) return null;
   return { address: parseHash(form.owner), publicKey: null };
 }
 

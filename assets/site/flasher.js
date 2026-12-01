@@ -85,7 +85,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     // ── State ──────────────────────────────────────────
     var state = {
         device: null,       // Handheld board ID or 'custom'
-        customSource: 'upload',
+        customSource: ADVANCED ? 'rnode' : 'upload',
         rsnodeAsset: null,
         rsnodeMetadata: null,
         rsnodeUf2: null,
@@ -140,6 +140,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
     var FLASH_ICON_HTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>';
     function flashButtonLabel() {
+        if (ADVANCED) return advancedButtonLabel();
         if (isRsnodeSelected()) {
             return rsnodeUpdateChosen() ? 'Update rsNode' : state.rsnodeChoice && state.rsnodeChoice.kind === 'current' ? 'Erase and reinstall' : 'Flash rsNode';
         }
@@ -147,7 +148,21 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     }
     function setFlashButtonIdleContent() {
         var btn = document.getElementById('flashBtn');
-        if (btn) btn.innerHTML = FLASH_ICON_HTML + ' ' + flashButtonLabel();
+        if (!btn) return;
+        if (ADVANCED) btn.textContent = flashButtonLabel() + ' \u2192';
+        else btn.innerHTML = FLASH_ICON_HTML + ' ' + flashButtonLabel();
+    }
+    // One button connects and installs: without a port it opens the browser's USB picker first.
+    function advancedButtonLabel() {
+        var action;
+        if (isRsnodeSelected()) {
+            var version = state.rsnodeMetadata && state.rsnodeMetadata.version;
+            action = rsnodeUpdateChosen() ? 'Update rsNode' : state.rsnodeChoice && state.rsnodeChoice.kind === 'current'
+                ? 'Erase and reinstall' : 'Install rsNode' + (version ? ' ' + version : '');
+        } else {
+            action = state.customSource === 'upload' ? 'Write to device' : 'Install RNode';
+        }
+        return state.connected ? action : 'Connect & ' + action.charAt(0).toLowerCase() + action.slice(1);
     }
 
     var DEVICES = {
@@ -284,7 +299,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
         state.firmwareRequestSerial++;
         clearRsnodeFirmware();
-        state.customSource = 'upload';
+        state.customSource = ADVANCED ? 'rnode' : 'upload';
         state.rsnodeInstalled = false;
         state.device = deviceId;
         state.connected = false;
@@ -327,9 +342,11 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         // Update panel content
         panel.setAttribute('data-accent', dev.accent);
         panel.classList.toggle('flash-panel--custom', deviceId === 'custom');
-        document.getElementById('panelName').textContent = dev.name;
-        document.getElementById('panelSub').textContent = dev.sub;
-        document.querySelector('#panelIcon use').setAttribute('href', '/assets/site/devices.svg#device-' + dev.art);
+        if (document.getElementById('panelName')) {
+            document.getElementById('panelName').textContent = dev.name;
+            document.getElementById('panelSub').textContent = dev.sub;
+            document.querySelector('#panelIcon use').setAttribute('href', '/assets/site/devices.svg#device-' + dev.art);
+        }
         if (HANDHELD) {
             m9DriverNotice.hidden = deviceId !== 'm9' || m9DriverNoticeDismissed;
             document.getElementById('legacyRecoveryDownloads').hidden = deviceId === 'm9';
@@ -345,7 +362,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             customEl.style.display = 'block';
             state.firmwareReady = false;
             buildPackagePicker(dev);
-            setCustomSource('upload');
+            setCustomSource(ADVANCED ? 'rnode' : 'upload');
         } else {
             presetEl.style.display = 'block';
             if (customEl) customEl.style.display = 'none';
@@ -850,6 +867,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 txt.className = 'connect-status__text connect-status__text--on';
                 txt.textContent = usbDeviceLabel(port);
 
+                paintPort();
                 updateFlashBtn();
             })
             .catch(function(err) {
@@ -863,9 +881,36 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                     txt2.textContent = 'No device chosen';
                 }
                 showConnectHelp(err.name === 'NotFoundError' ? 'missing' : 'denied');
+                paintPort();
                 updateFlashBtn();
             });
     };
+
+    // The flash page shows the port as one quiet line, with Change to pick another.
+    function paintPort() {
+        if (!ADVANCED) return;
+        var btn = document.getElementById('connectBtn');
+        btn.className = 'fx-link';
+        btn.textContent = 'Change';
+        document.getElementById('deviceInfo').hidden = !state.connected;
+    }
+
+    // The picker the install button opens; false when the visitor closes it without a choice.
+    async function choosePortForInstall() {
+        if (!('serial' in navigator)) {
+            showSerialWarning();
+            return false;
+        }
+        await releaseRsnodeDevice();
+        try {
+            applySelectedSerialPort(await navigator.serial.requestPort({ filters: [] }));
+            showConnectHelp('');
+            return true;
+        } catch (err) {
+            showConnectHelp(err.name === 'NotFoundError' ? 'missing' : 'denied');
+            return false;
+        }
+    }
 
     function applySelectedSerialPort(port) {
         state.port = port;
@@ -886,6 +931,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             txt.style.color = '';
             txt.textContent = usbDeviceLabel(port);
         }
+        paintPort();
         updateFlashBtn();
     }
 
@@ -962,6 +1008,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         txt.style.color = '';
         showConnectHelp('');
         state.connected = false;
+        paintPort();
     }
 
     // ── Custom File Handling ───────────────────────────
@@ -1115,10 +1162,18 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             t.setAttribute('aria-selected', String(on));
             t.tabIndex = on ? 0 : -1;
         });
-        paneUpload.style.display = source === 'upload' ? '' : 'none';
-        paneRnode.style.display = source === 'rnode' ? '' : 'none';
+        paneUpload.hidden = source !== 'upload';
+        paneRnode.hidden = source !== 'rnode';
         paneRsnode.hidden = source !== 'rsnode';
+        document.getElementById('flashInterface').setAttribute('aria-labelledby', 'sourceTab' + source.charAt(0).toUpperCase() + source.slice(1));
         populateRnodeBandSelect(null);
+        // Erase is an Upload choice; it never rides along into another firmware.
+        if (source !== 'upload' && state.eraseAll) {
+            document.getElementById('eraseToggle').checked = false;
+            window.toggleErase(false);
+        }
+        rsnodeView = 'install';
+        hideRsnodeReady();
         if (source === 'upload') {
             state.firmwareReady = !!state.customFile;
         } else {
@@ -1204,6 +1259,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             clearRsnodeFirmware();
             betaBoards = [];
             rsnodeBoardSelect.replaceChildren(new Option('Choose your board', ''));
+            renderRsnodeTiles();
             hearRsnodeBoard(null);
             rsnodeVariantConfirmed.checked = false;
             document.getElementById('rsnodeVariantCheck').hidden = true;
@@ -1250,6 +1306,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             betaBoards.forEach(function(board) {
                 rsnodeBoardSelect.add(new Option(board.label || rsnodeBoard(board.id).label, board.id));
             });
+            renderRsnodeTiles();
             rsnodeVariantConfirmed.checked = false;
             document.getElementById('rsnodeVariantCheck').hidden = true;
             betaStatus(betaBoards.length ? '' : 'No beta builds are available yet. Try again later.');
@@ -1381,8 +1438,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             document.getElementById('rsnodeUf2Named').hidden = !prepared.drive;
             document.getElementById('rsnodeUf2Unnamed').hidden = !!prepared.drive;
             document.getElementById('rsnodeUf2Next').textContent = rsnodeBoardScreenless(rsnodeBoard(prepared.board))
-                ? 'Open rsNode live view below and connect to check that it is running. Then set it up with the tools.'
-                : 'Set it up with the tools below.';
+                ? 'Once it restarts, connect it here to check that it is running and finish its setup.'
+                : 'Once it restarts, connect it here to finish its setup.';
         } else {
             save.removeAttribute('href');
         }
@@ -1805,7 +1862,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             var releases = await resp.json();
             if (!releases.length) throw new Error('No supported RNode releases found');
             rnodeReleaseSelect.innerHTML = releases.map(function (rel) {
-                return '<option value="' + rel.version + '">' + rel.version + ' · ' + rel.variants + ' variants</option>';
+                return '<option value="' + rel.version + '">v' + rel.version + '</option>';
             }).join('');
             rnodeReleaseSelect.value = selectedVersion || releases[0].version;
             rnodeReleaseSelect.disabled = false;
@@ -1832,19 +1889,19 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             var info = await resp.json();
             if (!customRequestIsCurrent(requestSerial, 'rnode')) { rnodeLoaded = false; return; }
             state.rnodeVersion = info.version;
-            rnodeReleaseSub.textContent = 'Release ' + info.version + ' · ' + info.variants.length + ' supported variants';
+            rnodeReleaseSub.textContent = 'Reticulum\u2019s RNode firmware, set up for your board after flashing.';
             await loadRnodeReleases(info.version);
             if (!customRequestIsCurrent(requestSerial, 'rnode')) { rnodeLoaded = false; return; }
             if (rnodeReleaseSelect) rnodeReleaseSelect.value = info.version;
-            var optHtml = '<option value="">Select a device&hellip;</option>';
+            var optHtml = '<option value="">Choose your board</option>';
             info.variants.forEach(function (v) {
-                optHtml += '<option value="' + v.name + '">' + v.label + ' (' + formatBytes(v.size) + ')</option>';
+                optHtml += '<option value="' + v.name + '">' + v.label + '</option>';
             });
             rnodeVariantSelect.innerHTML = optHtml;
             rnodeVariantSelect.disabled = false;
             populateRnodeBandSelect(null);
             rnodeStatus.classList.remove('is-error');
-            rnodeStatus.textContent = 'Pick a supported RNode variant to continue.';
+            rnodeStatus.textContent = '';
         } catch (e) {
             if (!customRequestIsCurrent(requestSerial, 'rnode')) { rnodeLoaded = false; return; }
             rnodeReleaseSub.textContent = 'Could not load RNode releases';
@@ -1867,7 +1924,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             var requestSerial = ++state.firmwareRequestSerial;
             var name = rnodeVariantSelect.value;
             if (!name) {
-                resetRnodeSelection('Pick a device variant to continue.');
+                resetRnodeSelection('');
                 return;
             }
             rnodeStatus.classList.remove('is-ready', 'is-error');
@@ -2160,7 +2217,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     function populateRnodeBandSelect(name) {
         if (!rnodeBandSelect) return;
         if (!name) {
-            rnodeBandSelect.innerHTML = '<option value="">Choose a device variant first</option>';
+            rnodeBandSelect.innerHTML = '<option value="">Choose a board first</option>';
             rnodeBandSelect.disabled = true;
             state.rnodeBand = null;
             return;
@@ -2184,14 +2241,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     function updateRnodeReadyStatus() {
         if (!rnodeStatus || !state.rnodeAsset || !state.rnodeAssetLabel || !state.rnodeAssetSha256) return;
         var band = rnodeBandShortLabel(selectedRnodeBandOption(state.rnodeAssetName));
-        var path = isNrf52RnodeFirmwareSelected()
-            ? 'nRF52 app DFU, bootloader and EEPROM preserved'
-            : 'ESP32 web flash';
         rnodeStatus.classList.add('is-ready');
-        rnodeStatus.textContent = '✓ ' + state.rnodeAssetLabel +
-            (band ? ' · ' + band : '') +
-            ' · ' + formatBytes(state.rnodeAsset.byteLength) +
-            ' · publisher SHA-256 verified · ' + path + ' · ready to flash';
+        rnodeStatus.textContent = '✓ ' + state.rnodeAssetLabel + (band ? ', ' + band : '') + ' · matches the publisher\u2019s SHA-256' +
+            (isNrf52RnodeFirmwareSelected() ? ' · nRF52 app DFU, bootloader and EEPROM preserved' : '');
     }
 
     function productLabelFor(byte) {
@@ -2295,9 +2347,10 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         // path; hide on rsdeck / cardputer presets where Ratspeak firmware
         // is self-contained.
         var onCustom = state.device === 'custom' && !isRsnodeSelected();
-        document.getElementById('flashAdvanced').hidden = isRsnodeSelected();
+        var advanced = document.getElementById('flashAdvanced');
+        if (advanced) advanced.hidden = isRsnodeSelected();
         provOption.style.display = onCustom ? '' : 'none';
-        if (flashRepair) flashRepair.style.display = onCustom ? '' : 'none';
+        if (flashRepair) flashRepair.style.display = onCustom && state.customSource === 'rnode' ? '' : 'none';
         if (!onCustom) {
             state.rnodeProvision = false;
             if (provToggle) provToggle.checked = false;
@@ -3941,6 +3994,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 // The address managers add in Ratspeak; firmware before IDENTITY has none to give.
                 finished: async function(node) {
                     if (node && node.destination) identity = await readRsnodeIdentity(session).catch(function() { return null; });
+                    // A node that has its identity gets its stamps here, so it need not find them itself.
+                    if (!read && identity && identity.present) await saveRsnodeStampsNow(session, ui);
                 }
             });
             result.rsnode = context && context.rsnode;
@@ -4553,10 +4608,10 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
     function renderRsnodeRepeaterCard() {
         var result = rsnodeRepeaterResult;
-        document.getElementById('rsnodeRepeaterCard').hidden = !result;
+        document.getElementById('rsnodeRepeaterCard').hidden = !result || !result.card;
         document.getElementById('rsnodeRepeaterCardText').hidden = true;
         document.getElementById('rsnodeRepeaterCardNote').hidden = true;
-        if (!result) return;
+        if (!result || !result.card) return;
         renderQrCanvas(document.getElementById('rsnodeRepeaterQr'), result.card);
         document.getElementById('rsnodeRepeaterCardName').textContent = result.identity.name || 'RNode ' + result.nodeId;
         document.getElementById('rsnodeRepeaterCardAddress').textContent = result.identity.lxmf;
@@ -4630,6 +4685,20 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         return 'self';
     }
 
+    // Find and save a node's missing stamps while a tool holds its port; never fails the tool.
+    async function saveRsnodeStampsNow(session, ui) {
+        var stamps = await prepareRsnodeStamps(session, ui.log, false);
+        if (!stamps.job) return stamps.state;
+        var job = stamps.job;
+        try {
+            return await finishRsnodeStamps(session, job, ui.log, function(slow) {
+                ui.setStatus(slow ? 'Still finding stamps. Some computers take up to a minute.' : 'Finding stamps\u2026');
+            });
+        } finally {
+            if (!job.settled) job.cancel();
+        }
+    }
+
     // A restart the node announced: wait it out, then for the node to answer again.
     async function followRsnodeRestart(session, restartMs, failure) {
         await sleepMs(restartMs + RSNODE_SETTINGS_RESTART_MS);
@@ -4699,11 +4768,15 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             if (form.remote && !rsnodeBoardHasWifi(board)) {
                 throw new Error(board.label + ' has no Wi-Fi, so it cannot connect to a server. Finish setup again to set it up without one.');
             }
-            ui.setStatus('Adding the Owner to ' + name + '…');
             var owner = repeaterOwner(form);
-            ui.log('owner: ' + bytesToHex(owner.address) + (owner.publicKey ? ' with its key' : ''));
-            await addRsnodeOwner(session, owner.address, owner.publicKey);
-            // The Owner gave the node its identity: its stamps are found while the rest is saved.
+            if (owner) {
+                ui.setStatus('Adding the Owner to ' + name + '…');
+                ui.log('owner: ' + bytesToHex(owner.address) + (owner.publicKey ? ' with its key' : ''));
+                await addRsnodeOwner(session, owner.address, owner.publicKey);
+            } else {
+                ui.log('owner: none');
+            }
+            // A node with an identity (the Owner creates it) has its stamps found while the rest is saved.
             stamps = await prepareRsnodeStamps(session, ui.log, false);
             if (form.remote) {
                 var settings = await readRsnodeSettings(session);
@@ -4751,14 +4824,17 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 });
             }
             var identity = await readRsnodeIdentity(session);
-            if (!identity || !identity.present) throw new Error(name + ' did not report its identity, so there is no contact card to show.');
+            if (owner && (!identity || !identity.present)) throw new Error(name + ' did not report its identity, so there is no contact card to show.');
             await leaveRsnode(session);
-            rsnodeRepeaterResult = { nodeId: nodeId, identity: identity, card: nodeContactCard(identity), repeating: false,
-                repeater: !!(status && status.node && status.node.repeater), board: board || null,
+            // Without an Owner there is no identity yet, so no contact card.
+            // The card is for messaging the node, which needs a manager.
+            var carded = !!(owner && identity && identity.present);
+            rsnodeRepeaterResult = { nodeId: nodeId, identity: carded ? identity : null, card: carded ? nodeContactCard(identity) : null,
+                repeating: false, repeater: !!(status && status.node && status.node.repeater), board: board || null,
                 stamps: stamps.state, platform: platform };
             renderRsnodeRepeaterCard();
-            document.getElementById('rsnodeRepeaterNotice').hidden = true;
-            rsnodeRepeaterMessage(repeaterSavedMessage(nodeId, status, form), false, true);
+            rsnodeRepeaterMessage(repeaterSavedMessage(nodeId, status, form) +
+                (carded ? '' : ' To manage it from Ratspeak, add an Owner under Managers.'), false, true);
         } catch (error) {
             field = error.field || null;
             if (ui) ui.log('Error: ' + error.message, 'log-red');
@@ -4845,26 +4921,13 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         if (exited) showRsnodeDeviceCheck();
     }
 
-    // The next step after an install: the node is an RNode until it is set up here. A board with
-    // no screen is checked in the live view first, so its owner sees that the install worked.
+    // After an install the tools know the board; the ready screen then asks how the node is used.
     function showRsnodeRepeaterStep(board) {
         state.rsnodeInstalled = true;
         state.rsnodeInstalledBoard = board || null;
         if (rsnodeBoard(board)) hearRsnodeBoard(rsnodeBoard(board));
-        var check = rsnodeBoardScreenless(rsnodeBoard(board));
         updateRsnodeRepeaterVisibility();
-        if (check) updateRsnodeDeviceVisibility();
-        document.getElementById('rsnodeRepeaterNotice').hidden = check;
-        document.getElementById('rsnodeDeviceNotice').hidden = !check;
-        document.getElementById(check ? 'rsnodeDevice' : 'rsnodeRepeater').open = true;
-    }
-
-    // The flash button is gone once rsNode is installed; the next step takes focus.
-    function focusRsnodeRepeaterNotice() {
-        var check = document.getElementById('rsnodeDeviceNotice');
-        var notice = check.hidden ? document.getElementById('rsnodeRepeaterNotice') : check;
-        notice.scrollIntoView({ block: 'center' });
-        notice.focus({ preventScroll: true });
+        updateRsnodeDeviceVisibility();
     }
 
     if (ADVANCED) document.getElementById('rsnodeRepeaterForm').addEventListener('submit', function(event) {
@@ -5020,6 +5083,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
     // Connect is the one primary action until a session starts; the rest appear once they have something to act on.
     function syncRsnodeDevice() {
+        syncStampsBanner();
         var device = rsnodeDevice;
         var live = !!(device && device.facts && !device.stopping);
         var connect = document.getElementById('rsnodeConnect');
@@ -5086,6 +5150,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     function showRsnodeDeviceFacts(facts, radio) {
         rsnodeDeviceFacts = facts;
         rsnodeDeviceRadio = radio;
+        syncStampsBanner();
         if (facts) {
             hearRsnodeBoard(rsnodeFactsBoard(facts));
             // A node set up here is as its STATUS now says: a manager may have started, stopped, or exited it since.
@@ -5296,12 +5361,6 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             rsnodeDeviceStamps = device.facts.node && device.facts.node.destination
                 ? await prepareRsnodeStamps(device.session, function() {}, false) : null;
             showRsnodeDeviceFacts(device.facts, await readRsnodeRadio(device.session));
-            // The first check of a board with no screen confirms the install that sent its owner here.
-            var notice = document.getElementById('rsnodeDeviceNotice');
-            if (!notice.hidden && rsnodeScreenless(device.facts.rsnode)) {
-                notice.hidden = true;
-                rsnodeDeviceMessage('RNode ' + device.facts.status.nodeId + ' is running rsNode. Set it up as a Repeater, or keep it as an RNode for one app.');
-            }
             device.stage = 'live';
             await streamRsnodeDevice(device);
         } catch (error) {
@@ -5445,6 +5504,406 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         if (rsnodeDevice && rsnodeDevice.session) leaveRsnode(rsnodeDevice.session).catch(function() {});
     });
 
+    if (navigator.serial && ADVANCED) {
+        // An unplugged board drops out of the port line; a restart mid-install is the installer's own.
+        navigator.serial.addEventListener('disconnect', function(event) {
+            if (event.target !== state.port || state.flashing) return;
+            state.port = null;
+            resetConnectionUI();
+            updateFlashBtn();
+        });
+    }
+
+    // ── Flash page layout ─────────────────────────────
+    // rsNode has two views: Install / Update, and Manage connected node behind a USB connection.
+    var rsnodeView = 'install';
+    var rsnodeManageTab = 'rsnodeDevice';
+    var rsnodeManageShown = '';
+    var rsnodeFinishSkip = null;
+    var SKIPPED = {};
+    var RSNODE_IDENTITY_TRIES = 5;
+    var RSNODE_IDENTITY_WAIT_MS = 2000;
+    // Only boards that look alike get a second line on their tile.
+    var RSNODE_TILE_NOTES = { 'heltec-v4': 'ESP32-S3R2', 'heltec-v4-r8': 'ESP32-S3R8', 'heltec-v4-r8-tft': 'Expansion Kit V2' };
+
+    function renderRsnodeTiles() {
+        var host = document.getElementById('rsnodeBoardTiles');
+        if (!host) return;
+        var options = Array.prototype.filter.call(rsnodeBoardSelect.options, function(option) { return option.value; });
+        host.replaceChildren.apply(host, options.map(function(option) {
+            var tile = document.createElement('button');
+            tile.type = 'button';
+            tile.className = 'fx-tile';
+            tile.dataset.board = option.value;
+            tile.setAttribute('role', 'radio');
+            var title = document.createElement('span');
+            title.className = 'fx-tile__title';
+            title.textContent = option.textContent;
+            tile.append(title);
+            if (RSNODE_TILE_NOTES[option.value]) {
+                var note = document.createElement('span');
+                note.className = 'fx-tile__sub';
+                note.textContent = RSNODE_TILE_NOTES[option.value];
+                tile.append(note);
+            }
+            tile.addEventListener('click', function() { chooseRsnodeTile(option.value); });
+            return tile;
+        }));
+        syncRsnodeTiles();
+    }
+
+    function syncRsnodeTiles() {
+        var tiles = document.querySelectorAll('#rsnodeBoardTiles .fx-tile');
+        var chosen = rsnodeBoardSelect.value;
+        tiles.forEach(function(tile, index) {
+            var on = tile.dataset.board === chosen;
+            tile.setAttribute('aria-checked', String(on));
+            tile.tabIndex = on || (!chosen && index === 0) ? 0 : -1;
+            tile.disabled = rsnodeBoardSelect.disabled;
+        });
+    }
+
+    function chooseRsnodeTile(id) {
+        if (state.flashing || rsnodeBoardSelect.disabled) return;
+        if (rsnodeBoardSelect.value !== id) {
+            rsnodeBoardSelect.value = id;
+            rsnodeBoardSelect.dispatchEvent(new Event('change'));
+        }
+        syncRsnodeTiles();
+    }
+
+    if (ADVANCED) document.getElementById('rsnodeBoardTiles').addEventListener('keydown', function(event) {
+        var tiles = Array.prototype.slice.call(this.querySelectorAll('.fx-tile'));
+        var at = tiles.indexOf(document.activeElement);
+        var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+        if (at < 0 || !step) return;
+        event.preventDefault();
+        var next = tiles[(at + step + tiles.length) % tiles.length];
+        next.focus();
+        chooseRsnodeTile(next.dataset.board);
+    });
+
+    // Step text and hint above the bar; the rsNode install has a second step after writing.
+    function setInstallStage(stage, hint) {
+        var stageEl = document.getElementById('progressStage');
+        if (!stageEl) return;
+        stageEl.textContent = stage || '';
+        stageEl.hidden = !stage;
+        document.getElementById('progressHint').textContent = hint || '';
+    }
+
+    function progressPanel(mode) {
+        var panel = document.getElementById('flashProgress');
+        panel.classList.toggle('is-done', mode === 'done');
+        panel.classList.toggle('is-failed', mode === 'failed');
+        var details = document.getElementById('progressDetails');
+        if (details) details.open = mode !== 'done';
+    }
+
+    // Step 2 of 2: the board restarts into rsNode, answers over USB, and gets its stamps if it has an
+    // identity. Skip for now leaves it running as it is. Returns 'running', 'quiet', or 'skipped'.
+    async function finishRsnodeInstall(logMessage, setProgress) {
+        var skip;
+        var skipped = new Promise(function(resolve) { skip = resolve; });
+        rsnodeFinishSkip = function() { skip(SKIPPED); };
+        document.getElementById('rsnodeFinishSkip').hidden = false;
+        setInstallStage('Step 2 of 2 · Finishing setup', 'Keep USB connected for a few more seconds while setup finishes on your board.');
+        var session = null, stamps = null;
+        try {
+            setProgress(94, 'Finishing setup…');
+            await refreshRnodePortAfterReboot(null);
+            var opening = openRnodeSerialPort(function() {}, RNODE_REPAIR_SETTLE_MS, await rsnodeOtherPorts());
+            var port = await Promise.race([opening, skipped]);
+            if (port === SKIPPED) {
+                opening.then(function(late) { late.close().catch(function() {}); }, function() {});
+                return 'skipped';
+            }
+            session = createRnodeSession(port);
+            var answered = await Promise.race([waitForRsnode(session, { timeoutMs: RSNODE_CHECK_MS }), skipped]);
+            if (answered === SKIPPED) return 'skipped';
+            if (!answered) {
+                logMessage('rsnode: no answer over USB yet', 'log-orange');
+                return 'quiet';
+            }
+            logMessage('rsnode: running', 'log-green');
+            setProgress(97, 'Finishing setup…');
+            // A new node makes its identity once its radio is up, a few seconds after starting.
+            for (var tries = 1; ; tries++) {
+                stamps = await prepareRsnodeStamps(session, logMessage, false);
+                if (stamps.state !== null || tries >= RSNODE_IDENTITY_TRIES) break;
+                if (await Promise.race([sleepMs(RSNODE_IDENTITY_WAIT_MS), skipped]) === SKIPPED) return 'skipped';
+            }
+            if (stamps.job) {
+                var job = stamps.job;
+                stamps.job = null;
+                if (await Promise.race([finishRsnodeStamps(session, job, logMessage, null), skipped]) === SKIPPED) {
+                    job.cancel();
+                    return 'skipped';
+                }
+            }
+            return 'running';
+        } catch (error) {
+            logMessage('rsnode: setup check stopped (' + (error.message || error) + ')', 'log-orange');
+            return 'quiet';
+        } finally {
+            rsnodeFinishSkip = null;
+            document.getElementById('rsnodeFinishSkip').hidden = true;
+            if (stamps && stamps.job) stamps.job.cancel();
+            if (session) await closeRnodeSession(session);
+        }
+    }
+    if (ADVANCED) document.getElementById('rsnodeFinishSkipBtn').addEventListener('click', function() {
+        if (rsnodeFinishSkip) rsnodeFinishSkip();
+    });
+
+    // The finished rsNode install: one clear headline, then how the node is used.
+    function showRsnodeReady(boardId, outcome) {
+        var board = rsnodeBoard(boardId);
+        var name = board ? board.label : 'Your board';
+        var version = state.rsnodeMetadata && state.rsnodeMetadata.version;
+        var updated = outcome === 'updated';
+        document.getElementById('rsnodeReadyTitle').textContent = 'rsNode ' + (version ? version + ' ' : '') + (updated ? 'updated' : 'installed');
+        document.getElementById('rsnodeReadySub').textContent = updated
+            ? name + ' kept its identity and settings.'
+            : outcome === 'running'
+            ? name + ' is ready. Choose how you want to use it:'
+            : name + ' is installed. If it doesn’t start, press RESET on the board. Choose how you want to use it:';
+        document.getElementById('rsnodeRoles').hidden = updated;
+        chooseRsnodeRole(null);
+        document.getElementById('firmwareCustom').hidden = true;
+        document.querySelector('.fx-action').hidden = true;
+        progressPanel('done');
+        document.getElementById('rsnodeReady').hidden = false;
+        var title = document.getElementById('rsnodeReadyTitle');
+        title.focus({ preventScroll: true });
+        document.getElementById('flashPanel').scrollIntoView({ block: 'nearest' });
+    }
+
+    function hideRsnodeReady() {
+        if (!ADVANCED) return;
+        returnRepeaterPanel();
+        document.getElementById('rsnodeReady').hidden = true;
+        document.getElementById('firmwareCustom').hidden = false;
+        document.querySelector('.fx-action').hidden = false;
+    }
+
+    // The Repeater form lives in Manage; the ready screen borrows it.
+    function returnRepeaterPanel() {
+        var panel = document.getElementById('rsnodeRepeater');
+        var panels = document.getElementById('rsnodePanels');
+        if (panel.parentNode === panels) return;
+        panel.classList.remove('is-inline');
+        panels.insertBefore(panel, document.getElementById('rsnodeSettings'));
+        rsnodeManageShown = '';
+    }
+
+    function chooseRsnodeRole(role) {
+        document.getElementById('rsnodeRoleRnode').setAttribute('aria-checked', String(role === 'rnode'));
+        document.getElementById('rsnodeRoleRepeater').setAttribute('aria-checked', String(role === 'repeater'));
+        document.getElementById('rsnodeReadyRnode').hidden = role !== 'rnode';
+        document.getElementById('rsnodeReadyFoot').hidden = !!role;
+        var slot = document.getElementById('rsnodeReadyRepeater');
+        slot.hidden = role !== 'repeater';
+        if (role === 'repeater') {
+            var panel = document.getElementById('rsnodeRepeater');
+            panel.classList.add('is-inline');
+            panel.classList.remove('fx-off');
+            slot.append(panel);
+            panel.open = true;
+            slot.scrollIntoView({ block: 'nearest' });
+        } else {
+            returnRepeaterPanel();
+        }
+    }
+
+    // Flash another: the install view as it started, with the port let go for the next board.
+    async function resetInstallView() {
+        if (state.flashing) return;
+        await releaseRsnodeDevice();
+        state.flashComplete = false;
+        state.rsnodeUpdated = null;
+        state.rsnodeChoice = state.rsnodeNotice = null;
+        state.rsnodeMode = 'install';
+        if (state.port) {
+            try { await state.port.close(); } catch (e) { /* already closed */ }
+        }
+        state.port = null;
+        resetConnectionUI();
+        document.getElementById('flashBtn').style.display = '';
+        document.getElementById('flashProgress').classList.remove('active', 'is-done', 'is-failed');
+        var result = document.getElementById('flashResult');
+        result.classList.remove('active', 'flash-result--complete', 'flash-result--continue');
+        clearRecovery();
+        resetResultAction();
+        hideRsnodeReady();
+        setFlashButtonIdleContent();
+        updateFlashBtn();
+        document.getElementById('flashInterface').scrollIntoView({ block: 'start' });
+    }
+
+    // A finished RNode or Upload install: a calm line and Flash another.
+    function showInstallDone(title, text) {
+        var resultEl = document.getElementById('flashResult');
+        resetResultAction();
+        resultEl.classList.remove('flash-result--continue', 'flash-result--error');
+        resultEl.classList.add('active', 'flash-result--complete');
+        document.getElementById('resultIcon').className = 'flash-result__icon flash-result__icon--success';
+        document.getElementById('resultSvg').innerHTML = '<polyline points="20 6 9 17 4 12"/>';
+        document.getElementById('resultTitle').textContent = title;
+        document.getElementById('resultDesc').textContent = text;
+        configureResultAction('Flash another', resetInstallView);
+    }
+
+    function setRsnodeView(view) {
+        if (state.flashing || view === rsnodeView) return;
+        rsnodeView = view;
+        syncFlashLayout();
+        var tab = document.getElementById(view === 'manage' ? 'rsnodeViewManage' : 'rsnodeViewInstall');
+        if (document.activeElement && document.activeElement.classList.contains('fx-view')) tab.focus();
+    }
+
+    function selectManageTab(id) {
+        rsnodeManageTab = id;
+        syncFlashLayout();
+    }
+
+    function syncFlashLayout() {
+        if (!ADVANCED) return;
+        var rsnode = isRsnodeSelected(), unlocked = rsnode && betaStage === 'ready';
+        if (!unlocked) rsnodeView = 'install';
+        var manage = rsnodeView === 'manage';
+        document.getElementById('rsnodeViews').hidden = !unlocked;
+        [['rsnodeViewInstall', !manage], ['rsnodeViewManage', manage]].forEach(function(entry) {
+            var tab = document.getElementById(entry[0]);
+            tab.setAttribute('aria-selected', String(entry[1]));
+            tab.tabIndex = entry[1] ? 0 : -1;
+            tab.disabled = state.flashing;
+        });
+        document.getElementById('flashPanel').hidden = manage;
+        document.getElementById('rsnodeManage').hidden = !manage;
+        document.getElementById('rsnodeTitle').textContent = unlocked ? 'Pick your board' : 'rsNode';
+        document.getElementById('rsnodeSub').hidden = !unlocked;
+
+        // Steps: pick, install (writing and finishing), ready.
+        var steps = document.getElementById('rsnodeSteps');
+        steps.hidden = !unlocked || manage || !!state.rsnodeUf2;
+        var at = state.flashComplete ? 3 : state.flashing ? 2 : 1;
+        ['rsnodeStepBoard', 'rsnodeStepInstall', 'rsnodeStepReady'].forEach(function(id, index) {
+            var item = document.getElementById(id), n = index + 1;
+            item.dataset.state = n < at ? 'done' : n === at ? 'active' : 'todo';
+            item.querySelector('.fx-step__num').textContent = n < at ? '✓' : String(n);
+            if (n === at) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
+        });
+        syncRsnodeTiles();
+
+        var connected = state.connected && !!state.port;
+        document.getElementById('rsnodeManageEmpty').hidden = connected;
+        document.getElementById('rsnodeManageTools').hidden = !connected;
+        document.getElementById('rsnodeManageConnect').disabled = state.flashing;
+        var live = manage && connected;
+        if (live) returnRepeaterPanel();
+        var tabs = document.querySelectorAll('#rsnodeManageTools .fx-tab');
+        var current = document.getElementById(rsnodeManageTab);
+        if (!current || current.hidden) rsnodeManageTab = 'rsnodeDevice';
+        tabs.forEach(function(tab) {
+            var panel = document.getElementById(tab.dataset.panel), on = tab.dataset.panel === rsnodeManageTab;
+            tab.hidden = panel.hidden;
+            tab.setAttribute('aria-selected', String(on));
+            tab.tabIndex = on ? 0 : -1;
+            if (panel.parentNode === document.getElementById('rsnodePanels')) panel.classList.toggle('fx-off', !on);
+        });
+        // Open state follows the view only when it changes, so a panel the person closed stays closed.
+        var shown = live ? rsnodeManageTab : '';
+        if (shown !== rsnodeManageShown) {
+            rsnodeManageShown = shown;
+            tabs.forEach(function(tab) {
+                var panel = document.getElementById(tab.dataset.panel);
+                if (panel.parentNode === document.getElementById('rsnodePanels')) panel.open = tab.dataset.panel === shown;
+            });
+        }
+        syncStampsBanner();
+    }
+
+    // Shown only when the connected node lacks its stamps; the live view finds and saves them.
+    function syncStampsBanner() {
+        var live = rsnodeView === 'manage' && state.connected && !!state.port;
+        var banner = document.getElementById('rsnodeStampsBanner');
+        var stamps = rsnodeDeviceStamps && rsnodeDeviceStamps.state;
+        var finding = stamps === 'finding', missing = stamps === 'self';
+        banner.hidden = !live || !(finding || missing);
+        document.getElementById('rsnodeStampsBannerText').textContent = finding
+            ? 'Finishing this node’s setup. Keep it plugged in for a few seconds.'
+            : 'This node doesn’t have its Reticulum 1.6.1 stamps yet.';
+        document.getElementById('rsnodeStampsFinish').hidden = !missing;
+    }
+
+    async function finishStampsNow() {
+        if (rsnodeDevice) {
+            var device = rsnodeDevice;
+            stopRsnodeDevice('');
+            await device.done;
+        }
+        selectManageTab('rsnodeDevice');
+        await runRsnodeDevice();
+    }
+
+    if (ADVANCED) {
+        document.getElementById('rsnodeViewInstall').addEventListener('click', function() { setRsnodeView('install'); });
+        document.getElementById('rsnodeViewManage').addEventListener('click', function() { setRsnodeView('manage'); });
+        document.getElementById('rsnodeViews').addEventListener('keydown', function(event) {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            setRsnodeView(rsnodeView === 'manage' ? 'install' : 'manage');
+        });
+        document.querySelectorAll('#rsnodeManageTools .fx-tab').forEach(function(tab) {
+            tab.addEventListener('click', function() { selectManageTab(tab.dataset.panel); });
+            tab.addEventListener('keydown', function(event) {
+                var visible = Array.prototype.filter.call(document.querySelectorAll('#rsnodeManageTools .fx-tab'), function(t) { return !t.hidden; });
+                var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+                if (!step) return;
+                event.preventDefault();
+                var next = visible[(visible.indexOf(tab) + step + visible.length) % visible.length];
+                selectManageTab(next.dataset.panel);
+                next.focus();
+            });
+        });
+        document.getElementById('rsnodeManageConnect').addEventListener('click', async function() {
+            if (state.flashing || !await choosePortForInstall()) return;
+            selectManageTab('rsnodeDevice');
+            showRsnodeDeviceCheck();
+        });
+        document.getElementById('rsnodeStampsFinish').addEventListener('click', finishStampsNow);
+        // A board installed from its drive never had a port open here: connecting finishes its setup.
+        document.getElementById('rsnodeUf2Finish').addEventListener('click', async function() {
+            if (state.flashing || !await choosePortForInstall()) return;
+            setRsnodeView('manage');
+            selectManageTab('rsnodeDevice');
+            showRsnodeDeviceCheck();
+        });
+        document.getElementById('rsnodeRoleRnode').addEventListener('click', function() { chooseRsnodeRole('rnode'); });
+        document.getElementById('rsnodeRoleRepeater').addEventListener('click', function() { chooseRsnodeRole('repeater'); });
+        document.getElementById('rsnodeReadyAnother').addEventListener('click', resetInstallView);
+        document.getElementById('rsnodeReadyBack').addEventListener('click', resetInstallView);
+        document.getElementById('rsnodeReadyPair').addEventListener('click', function() {
+            chooseRsnodeRole(null);
+            setRsnodeView('manage');
+            selectManageTab('rsnodeDevice');
+            showRsnodeDeviceCheck();
+        });
+        document.getElementById('customOffset').addEventListener('input', function() {
+            var text = this.value.trim(), offset = null;
+            if (text) {
+                try { offset = parseFlashOffset(text); } catch (e) { offset = null; }
+            }
+            state.customOffsetInvalid = !!text && offset === null;
+            this.setAttribute('aria-invalid', String(state.customOffsetInvalid));
+            document.getElementById('customOffsetHelp').textContent = text && offset === null
+                ? 'Use a number like 0x10000.' : 'For a single .bin. Leave it empty to detect it from the file.';
+            state.customOffsets = offset === null ? null : [offset];
+            updateFlashBtn();
+        });
+    }
+
     // ── Flash Button / Step State ──────────────────────
     function setFlowItem(id, status, stateText) {
         var item = document.getElementById(id);
@@ -5481,6 +5940,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             rsnodeBoardSelect.disabled = state.flashing;
             rsnodeVariantConfirmed.disabled = state.flashing;
             document.getElementById('rsnodeLock').disabled = state.flashing || betaAuthBusy || rsnodeOwnerBusy || rsnodeSettingsBusy || rsnodeRepeaterBusy;
+            syncFlashLayout();
         }
         document.getElementById('eraseToggle').disabled = state.flashing;
         var retry = document.getElementById('firmwareRetry');
@@ -5491,7 +5951,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             : state.firmwareProgress !== null ? 'Downloading ' + state.firmwareProgress + '%' : 'Not started';
         var noteEl = document.getElementById('flashBtnNote');
         var primary = document.querySelector('.flash-primary-action');
-        if (primary) primary.hidden = !!state.failure;
+        if (primary) primary.hidden = !!state.failure || (ADVANCED && (state.flashComplete || (isRsnodeSelected() && betaStage !== 'ready')));
 
         if (state.flashComplete) {
             setFlowItem('flowConnect', 'is-done', 'Selected');
@@ -5545,6 +6005,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         setFlowItem('flowFlash', failedAt === 'install' ? 'is-warning' : ready && !failedAt ? 'is-active' : 'is-blocked',
             failedAt === 'install' ? 'Stopped' : ready && !failedAt ? 'Ready' : 'Not started');
 
+        if (noteEl && ADVANCED && !note) {
+            noteEl.textContent = advancedFlowNote();
+            updateAdvancedMeta();
+            return;
+        }
+
         if (noteEl) {
             if (note) {
                 noteEl.textContent = note;
@@ -5575,25 +6041,35 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         updateAdvancedMeta();
     }
 
+    // The flash page asks for the port only when Install is pressed.
+    function advancedFlowNote() {
+        if (state.firmwareError) return 'Firmware could not be loaded. Choose it again to retry.';
+        if (isRsnodeSelected() && !state.firmwareReady) return rsnodeFlowNote();
+        if (!state.firmwareReady) return state.customSource === 'upload' ? 'Choose a .bin or .zip file.' : 'Choose your board and band.';
+        if (state.customSource === 'upload' && state.customOffsetInvalid) return 'Check the flash offset.';
+        if (isRsnodeSelected() && rsnodeUpdateChosen()) return 'Identity, managers, and settings stay. Keep this tab open until the node confirms the update.';
+        return state.connected ? 'Keep this tab open until it finishes.' : 'You\u2019ll choose your USB device next.';
+    }
+
     // The rsNode source names the first step still open.
     function rsnodeFlowNote() {
         if (betaStage === 'locked') return 'Unlock the rsNode beta to continue.';
         if (betaStage === 'terms') return 'Accept the beta terms to continue.';
-        if (!rsnodeBoardSelect.value) return 'Choose your board to flash. To manage a node that already runs rsNode, use the tools below.';
+        if (!rsnodeBoardSelect.value) return 'Choose your board. To manage a node that already runs rsNode, open Manage connected node.';
         if (state.rsnodeLoading) return 'Loading the firmware for your board…';
         if (state.rsnodeLoadFailed) return 'Firmware could not be loaded. Choose the board again to retry.';
         if (state.rsnodeUf2) {
-            return 'Copy the firmware file to the board, as the steps above show. ' +
-                (rsnodeBoardScreenless(rsnodeBoard(state.rsnodeUf2.board)) ? 'Then check it in rsNode live view below.' : 'Then use the tools below.');
+            return 'Copy the firmware file to the board, as the steps above show, then connect it to finish its setup.';
         }
         if (!rsnodeVariantIsConfirmed()) return rsnodeVariantPrompt(rsnodeBoardSelect.value);
-        return 'Select a USB device to continue.';
+        return 'You\u2019ll choose your USB device next.';
     }
 
     function updateFlashBtn() {
         var btn = document.getElementById('flashBtn');
         if (!btn) return;
-        var ready = state.connected && state.firmwareReady;
+        var ready = (state.connected || ADVANCED) && state.firmwareReady && !(ADVANCED && state.customSource === 'upload' && state.customOffsetInvalid);
+        if (ADVANCED && !state.flashing) setFlashButtonIdleContent();
 
         if (ready && !state.flashing && !state.flashComplete && !rsnodeOwnerBusy && !rsnodeSettingsBusy && !rsnodeRepeaterBusy && !rsnodeChecking) {
             btn.className = 'flash-btn flash-btn--ready';
@@ -6492,6 +6968,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     }
 
     window.startFlash = async function() {
+        if (ADVANCED && !state.connected && state.firmwareReady && !state.flashing) {
+            if (!await choosePortForInstall()) return;
+        }
         if (!state.connected || !state.firmwareReady || state.flashing || rsnodeOwnerBusy || rsnodeSettingsBusy || rsnodeRepeaterBusy || rsnodeChecking) return;
 
         state.flashing = true;
@@ -6503,7 +6982,6 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         state.handheldStamps = null;
         state.handheldUpToDate = false;
         clearRecovery();
-        if (ADVANCED) document.getElementById('rsnodeRepeaterNotice').hidden = document.getElementById('rsnodeDeviceNotice').hidden = true;
         state.rnodeSetupVerified = false;
         state.rnodeSetupIssue = null;
         state.rnodeSetupIssueKind = null;
@@ -6518,6 +6996,14 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         var result = document.getElementById('flashResult');
         progress.classList.add('active');
         result.classList.remove('active');
+        if (ADVANCED) {
+            // The install output stays in view while it runs.
+            progressPanel('running');
+            state.rsnodeFinish = null;
+            var twoSteps = isRsnodeSelected() && !rsnodeUpdateChosen();
+            setInstallStage(twoSteps ? 'Step 1 of 2 \u00b7 Writing firmware' : '',
+                twoSteps ? 'Keep USB connected. Your board restarts by itself when writing finishes.' : 'Keep USB connected until it finishes.');
+        }
 
         var log = document.getElementById('progressLog');
         log.innerHTML = '';
@@ -6563,6 +7049,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 state.rsnodeMode = 'install';
                 btn.style.display = 'none';
                 updateFlashFlow();
+                if (ADVANCED) showRsnodeReady(state.rsnodeMetadata && state.rsnodeMetadata.id, 'updated');
                 return;
             }
             var flashStrategy = selectedFlashStrategy();
@@ -6704,6 +7191,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 // 8. Reboot only when RNode provisioning needs the flashed firmware
                 // running immediately. Otherwise leave reset/manual reconnect to the user.
                 var startHandheld = prepared.product === 'ratspeak-handheld';
+                // The flash page restarts a new rsNode and finishes its setup while USB is still connected.
+                var finishRsnode = ADVANCED && prepared.product === 'rsnode';
                 if (needsRnodeSetup) {
                     setProgress(92, 'Booting RNode firmware...');
                     logMessage('Restarting into RNode firmware for setup...', 'log-orange');
@@ -6712,6 +7201,10 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                     // Ratspeak starts here, so its stamps can be found while the device is connected.
                     setProgress(92, 'Starting Ratspeak…');
                     logMessage('ratspeak: starting', '');
+                    await resetEspAfterFlash(esploader, chipName);
+                } else if (finishRsnode) {
+                    setProgress(92, 'Restarting into rsNode\u2026');
+                    logMessage('rsnode: restarting', '');
                     await resetEspAfterFlash(esploader, chipName);
                 } else {
                     setProgress(95, 'Flash written');
@@ -6727,6 +7220,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                     state.handheldStamps = await provideHandheldStamps(state.port, logMessage, setProgress, null);
                     state.handheldUpToDate = !prepared.fileArray.length;
                 }
+                if (finishRsnode) state.rsnodeFinish = await finishRsnodeInstall(logMessage, setProgress);
             }
 
             // 10. (Optional) RNode EEPROM + firmware-hash provisioning
@@ -6778,7 +7272,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 setProgress(100, 'Complete');
                 var handheldRunning = state.handheldStamps && state.handheldStamps.outcome !== 'port';
                 logMessage(prepared && prepared.product === 'rsnode'
-                    ? 'rsNode installed. Press RESET on the board.'
+                    ? (state.rsnodeFinish === 'running' ? 'rsNode installed and running.' : 'rsNode installed. Press RESET on the board.')
                     : (state.device === 'custom' ? 'Firmware flash complete.' : 'Ratspeak flash complete.') +
                         (handheldRunning ? '' : ' Restart the device before using it.'), 'log-green');
             }
@@ -6789,8 +7283,13 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             state.rnodeSetupVerified = rnodeSetupCompleted;
             btn.style.display = 'none';
             if (prepared && prepared.product === 'rsnode') showRsnodeRepeaterStep(prepared.board);
-            if (state.rsnodeInstalled && rsnodeToolsUnlocked()) focusRsnodeRepeaterNotice();
             updateFlashFlow();
+            if (ADVANCED && prepared && prepared.product === 'rsnode') {
+                showRsnodeReady(prepared.board, state.rsnodeFinish);
+            } else if (ADVANCED && !rnodeSetupIssue && !rnodeSetupCompleted) {
+                progressPanel('done');
+                showInstallDone('Firmware written', 'Restart the board to run it.');
+            }
             if (rnodeSetupCompleted) showRnodeSetupComplete();
             if (state.handheldStamps && state.handheldStamps.outcome === 'port') showHandheldStampsCard(false);
 
@@ -6823,7 +7322,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             }
 
             showResult(false, errorMsg);
-            document.getElementById('flashProgress').classList.remove('active');
+            // The flash page keeps the output open beside the failure; elsewhere the card replaces it.
+            if (ADVANCED) progressPanel('failed');
+            else document.getElementById('flashProgress').classList.remove('active');
             // Restore flash button for retry
             state.flashing = false;
             state.flashComplete = false;
@@ -6887,6 +7388,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         svgEl.innerHTML = '<polyline points="20 6 9 17 4 12"/>';
         titleEl.textContent = 'RNode Ready';
         descEl.textContent = '';
+        if (ADVANCED) {
+            titleEl.textContent = 'RNode ready';
+            descEl.textContent = 'Safe to unplug, or connect it in Ratspeak.';
+            progressPanel('done');
+            configureResultAction('Flash another', resetInstallView);
+        }
         updateFlashFlow();
     }
 

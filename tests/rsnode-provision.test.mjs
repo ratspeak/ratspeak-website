@@ -383,58 +383,39 @@ test('the Step 03 hint names the first rsNode step still open', () => {
     notes.push(rsnodeFlowNote());
   }
   assert.deepEqual(notes, ['Unlock the rsNode beta to continue.', 'Accept the beta terms to continue.',
-    'Choose your board to flash. To manage a node that already runs rsNode, use the tools below.',
+    'Choose your board. To manage a node that already runs rsNode, open Manage connected node.',
     'Loading the firmware for your board…', 'Firmware could not be loaded. Choose the board again to retry.',
     'Confirm the V4 variant to continue.', 'Confirm your board to continue.', 'Confirm your board to continue.',
-    'Select a USB device to continue.']);
+    'You\u2019ll choose your USB device next.']);
 });
 
-test('the owner panel appears only with beta access; an rsNode install opens Set up as a Repeater next', () => {
-  const owner = { hidden: true, open: false }, repeater = { hidden: true, open: false }, notice = { hidden: true };
-  const device = { hidden: true, open: false }, check = { hidden: true }, settings = { hidden: true }, meta = { textContent: '' };
-  const elements = { rsnodeOwner: owner, rsnodeRepeater: repeater, rsnodeRepeaterNotice: notice, rsnodeDevice: device, rsnodeDeviceNotice: check,
-    rsnodeSettings: settings, rsnodeRepeaterMeta: meta };
+test('the owner panel appears only with beta access; an rsNode install leads to the ready screen', () => {
+  const owner = { hidden: true, open: false }, repeater = { hidden: true, open: false };
+  const device = { hidden: true, open: false }, settings = { hidden: true }, meta = { textContent: '' };
+  const elements = { rsnodeOwner: owner, rsnodeRepeater: repeater, rsnodeDevice: device, rsnodeSettings: settings, rsnodeRepeaterMeta: meta };
   const context = { state: { device: 'custom', rsnodeInstalled: false }, betaStage: 'locked', rsnodeRepeaterStopScan: null,
     isRsnodeSelected: () => true, document: { getElementById: id => elements[id], querySelectorAll: () => [] }, rsnodeBoard,
     stopRsnodeDevice: () => {} };
-  const { updateRsnodeOwnerVisibility, showRsnodeRepeaterStep, focusRsnodeRepeaterNotice } = pageFunctions(['rsnodeHeardBoard', 'rsnodeToolsUnlocked',
+  const { updateRsnodeOwnerVisibility, showRsnodeRepeaterStep } = pageFunctions(['rsnodeHeardBoard', 'rsnodeToolsUnlocked',
     'updateRsnodeOwnerVisibility', 'updateRsnodeRepeaterVisibility', 'updateRsnodeDeviceVisibility', 'updateRsnodeSettingsVisibility',
-    'stopRsnodeRepeaterScan', 'rsnodeBoardScreenless', 'rsnodeBoardHasWifi', 'hearRsnodeBoard', 'showRsnodeRepeaterStep',
-    'focusRsnodeRepeaterNotice'], context);
+    'stopRsnodeRepeaterScan', 'rsnodeBoardScreenless', 'rsnodeBoardHasWifi', 'hearRsnodeBoard', 'showRsnodeRepeaterStep'], context);
   updateRsnodeOwnerVisibility();
   assert.equal(owner.hidden, true);
   context.betaStage = 'ready';
   updateRsnodeOwnerVisibility();
   assert.equal(owner.hidden, false);
-  // An uploaded rsNode package gets the next step, but only while the beta is unlocked.
+  // An uploaded rsNode package makes the tools available, but only while the beta is unlocked; nothing opens by itself.
   Object.assign(context, { betaStage: 'locked', isRsnodeSelected: () => false });
   showRsnodeRepeaterStep();
-  assert.deepEqual([context.state.rsnodeInstalled, repeater.hidden], [true, true]);
+  assert.deepEqual([context.state.rsnodeInstalled, repeater.hidden, device.hidden], [true, true, true]);
   context.betaStage = 'ready';
-  showRsnodeRepeaterStep();
-  assert.deepEqual([repeater.hidden, repeater.open, notice.hidden, owner.open], [false, true, false, false]);
-  assert.deepEqual([device.open, check.hidden], [false, true]);
-  // A board with a screen, picked or uploaded, keeps that next step.
-  for (const board of ['heltec-v3', 'thinknode-m1', 'not-a-board']) {
+  for (const board of ['heltec-v3', 'thinknode-m1', 'not-a-board', 'heltec-wsl-v3']) {
     showRsnodeRepeaterStep(board);
-    assert.deepEqual([notice.hidden, check.hidden, context.state.rsnodeInstalledBoard], [false, true, board], board);
+    assert.deepEqual([repeater.hidden, device.hidden, repeater.open, device.open, context.state.rsnodeInstalledBoard],
+      [false, false, false, false, board], board);
   }
   // The tools hear which board was installed; a package for no known board leaves what they knew.
-  assert.equal(context.rsnodeHeardBoard.id, 'thinknode-m1');
-  assert.deepEqual([settings.hidden, meta.textContent], [true, 'Region and Owner over USB']);
-  // A board with no screen is checked first: the live view opens with its own next step, which takes focus.
-  repeater.open = false;
-  showRsnodeRepeaterStep('heltec-wsl-v3');
-  assert.deepEqual([device.hidden, device.open, check.hidden, notice.hidden, repeater.open], [false, true, false, true, false]);
   assert.deepEqual([context.rsnodeHeardBoard.id, settings.hidden, meta.textContent], ['heltec-wsl-v3', false, 'Region, Owner, and Wi-Fi over USB']);
-  const focused = [];
-  Object.assign(check, { scrollIntoView: () => focused.push('check'), focus: () => {} });
-  Object.assign(notice, { scrollIntoView: () => focused.push('repeater'), focus: () => {} });
-  focusRsnodeRepeaterNotice();
-  check.hidden = true;
-  focusRsnodeRepeaterNotice();
-  assert.deepEqual(focused, ['check', 'repeater']);
-  assert.match(html, /id="rsnodeDeviceNotice" tabindex="-1" hidden>Next: press RESET on the board, then connect here to check that rsNode is running\. After that, set it up as a Repeater, or keep it as an RNode for one app\.</);
   context.state.device = 'tdeck';
   updateRsnodeOwnerVisibility();
   assert.equal(owner.hidden, true);
@@ -442,28 +423,30 @@ test('the owner panel appears only with beta access; an rsNode install opens Set
   const start = html.indexOf('window.startFlash = async function()');
   const flash = html.slice(start, html.indexOf('function isRnodeReconnectSetupIssue', start));
   assert.match(flash, /state\.flashing \|\| rsnodeOwnerBusy \|\| rsnodeSettingsBusy \|\| rsnodeRepeaterBusy \|\| rsnodeChecking\) return;/);
-  assert.ok(flash.indexOf("if (prepared && prepared.product === 'rsnode') showRsnodeRepeaterStep(prepared.board);") > flash.indexOf('await esploader.writeFlash('));
-  // A new install clears both next steps.
-  assert.match(flash, /getElementById\('rsnodeRepeaterNotice'\)\.hidden = document\.getElementById\('rsnodeDeviceNotice'\)\.hidden = true;/);
+  const step = flash.indexOf("if (prepared && prepared.product === 'rsnode') showRsnodeRepeaterStep(prepared.board);");
+  assert.ok(step > flash.indexOf('await esploader.writeFlash('));
+  // The install restarts the node, finishes its setup over USB, then shows the ready screen.
+  assert.ok(flash.indexOf('await finishRsnodeInstall(logMessage, setProgress)') > flash.indexOf('await esploader.writeFlash('));
+  assert.ok(flash.indexOf('showRsnodeReady(prepared.board, state.rsnodeFinish)') > step);
 });
 
 test('the device management row says owner and admin, as the docs define them', () => {
-  const panel = /id="rsnodeOwner"[\s\S]*?id="flashRepair"/.exec(html);
+  const panel = /id="rsnodeOwner"[\s\S]*?<\/details>/.exec(html);
   assert.ok(panel, 'missing device management panel');
   assert.doesNotMatch(panel[0].replace(/<[^>]+>/g, ' '), /helper|primary/i);
 });
 
 test('the tools ask for a Ratspeak LXMF address, say managers are optional, and never send testers to EXIT the Repeater', () => {
-  const tools = /id="rsnodeRepeater"[\s\S]*?id="flashRepair"/.exec(html)[0];
+  const tools = /id="rsnodeRepeater"[\s\S]*?id="rsnodeOwner"[\s\S]*?<\/details>/.exec(html)[0];
   assert.doesNotMatch(allFlasherPages(), /rsnode-client whoami/);
   assert.doesNotMatch(tools, /EXIT a running Repeater/);
   const text = tools.replace(/<[^>]+>/g, ' ');
   assert.match(text, /your Ratspeak LXMF address/);
   assert.match(text, /The Owner changes settings and managers\. Admins read status and settings and install updates\./);
-  assert.match(text, /USB Repeater setup requires one Owner\. You can add Admins here/);
-  assert.match(text, /Next: press RESET on the board\. Then set it up as a Repeater here, or keep it as an RNode for one app\./);
+  assert.match(text, /Managers are optional\. An Owner manages the Repeater from Ratspeak; Admins can too, with fewer rights\./);
+  assert.doesNotMatch(text, /requires (one|an) Owner|Owner \(required\)/);
   assert.match(text, /A Repeater answers status over USB/);
-  assert.match(text, /If you just installed, press RESET on the board first\./);
+  assert.match(text, /If the node doesn&rsquo;t answer, press RESET on the board\./);
 });
 
 test('a node another app holds is left untouched: the save stops once STATUS says so', async () => {

@@ -205,18 +205,18 @@ test('the UF2 steps name a drive only when one is recorded, and send a board wit
   const shown = () => [elements.rsnodeUf2Named.hidden, elements.rsnodeUf2Unnamed.hidden, elements.rsnodeUf2Drive.textContent,
     elements.rsnodeUf2Next.textContent];
   showRsnodeUf2(prepared('t-echo', 'TECHOBOOT'));
-  assert.deepEqual(shown(), [false, true, 'TECHOBOOT', 'Set it up with the tools below.']);
+  assert.deepEqual(shown(), [false, true, 'TECHOBOOT', 'Once it restarts, connect it here to finish its setup.']);
   showRsnodeUf2(prepared('thinknode-m1', null));
-  assert.deepEqual(shown(), [true, false, '', 'Set it up with the tools below.']);
+  assert.deepEqual(shown(), [true, false, '', 'Once it restarts, connect it here to finish its setup.']);
   showRsnodeUf2(prepared('rak4631', 'RAK4631'));
   assert.deepEqual(shown(), [false, true, 'RAK4631',
-    'Open rsNode live view below and connect to check that it is running. Then set it up with the tools.']);
+    'Once it restarts, connect it here to check that it is running and finish its setup.']);
   assert.equal(elements.rsnodeUf2.hidden, false);
   // Either wording reads as one sentence after the reset step.
   assert.match(html, /press RESET twice quickly\. <span id="rsnodeUf2Named">A drive named <strong id="rsnodeUf2Drive"><\/strong> appears\.<\/span><span id="rsnodeUf2Unnamed" hidden>A new drive appears\.<\/span><\/li>/);
   const note = vm.runInNewContext([extractFunction('rsnodeBoardScreenless'), extractFunction('rsnodeFlowNote'), '(rsnodeFlowNote)'].join('\n'),
     { betaStage: 'ready', rsnodeBoardSelect: { value: 'rak4631' }, rsnodeBoard, state: { rsnodeUf2: { board: 'rak4631' } } });
-  assert.equal(note(), 'Copy the firmware file to the board, as the steps above show. Then check it in rsNode live view below.');
+  assert.equal(note(), 'Copy the firmware file to the board, as the steps above show, then connect it to finish its setup.');
 });
 
 test('a board may carry a signed update for its own target; boards without one are unchanged', async () => {
@@ -511,16 +511,18 @@ test('the picker, the install dialog and the package name each board the same wa
 
 test('the page names the private boards only in the unlocked picker: its own text names the Heltec V3 and V4 alone', () => {
   const page = readFileSync(new URL('../flash.html', import.meta.url), 'utf8');
-  assert.match(page, /<p class="rsnode-beta__note">rsNode is LoRa firmware for Heltec V3 and V4 boards, in private beta\.<\/p>/);
+  assert.match(page, /<p class="rsnode-beta__note">rsNode is in private beta\./);
   assert.doesNotMatch(page, /T114|T-Echo|ThinkNode M1|RAK4631|Wireless Stick|TECHOBOOT|HT-n5262/i);
 });
 
-test('the rsNode pane says what Install erases, what the two modes are, and when an Owner is required', () => {
-  const pane = /id="customSourceRsnode"[\s\S]*?<!-- Mode B/.exec(html)[0].replace(/<[^>]+>/g, '');
+test('the rsNode pane says what Install erases and what the two modes are, and the Owner is optional everywhere', () => {
+  const pane = /id="customSourceRsnode"[\s\S]*?<!-- Upload/.exec(html)[0].replace(/<[^>]+>/g, '');
   assert.match(pane, /Install erases the node: identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings\./);
   assert.match(pane, /Update requires a compatible package and firmware that supports USB updates\./);
-  assert.match(pane, /As an RNode, it is the radio for one app, over USB, Bluetooth, or Wi-Fi\. As a Repeater, it forwards traffic on its own\./);
-  assert.match(pane, /Bluetooth is off while Wi-Fi is on\. You can set up a Repeater without managers from its screen\. The USB setup form requires an Owner\./);
+  assert.match(pane, /It runs as an RNode, the radio for one app, or as a Repeater that forwards traffic on its own\./);
+  const page = readFileSync(new URL('../flash.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(page, /Owner \(required\)|requires (an|one) Owner/);
+  assert.match(page, /<legend class="rnode-source__label">Owner \(optional\)<\/legend>/);
   assert.doesNotMatch(pane, /signed OTA/);
   assert.match(extractFunction('confirmFactoryInstall'), /identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings/);
 });
@@ -548,11 +550,11 @@ test('the pane offers Update only for a board with an update, and the flash butt
   const state = { flashing: false, rsnodeMetadata: { id: 'heltec-v4', label: 'Heltec V4 · R2' }, rsnodeChoice: null,
     rsnodeMode: 'install', rsnodeBundle: null };
   const context = { state, betaStage: 'ready', rsnodeChecking: false, rsnodeOwnerBusy: false, rsnodeSettingsBusy: false, rsnodeRepeaterBusy: false,
-    FLASH_ICON_HTML: '', isRsnodeSelected: () => true,
+    FLASH_ICON_HTML: '', isRsnodeSelected: () => true, ADVANCED: true,
     document: { getElementById: element, querySelectorAll: () => radios } };
   const constant = name => new RegExp(`var ${name} = '(?:[^'\\\\]|\\\\.)*';`).exec(html)[0];
   const source = [constant('RSNODE_INSTALL_NOTE'), constant('RSNODE_UPDATE_NOTE'),
-    ...['rsnodeUpdateChosen', 'flashButtonLabel', 'setFlashButtonIdleContent', 'renderRsnodeUpdate'].map(extractFunction),
+    ...['rsnodeUpdateChosen', 'flashButtonLabel', 'advancedButtonLabel', 'setFlashButtonIdleContent', 'renderRsnodeUpdate'].map(extractFunction),
     '({ renderRsnodeUpdate })'].join('\n');
   const { renderRsnodeUpdate } = vm.runInNewContext(source, context);
   element('flashBtn').textContent = 'Flash rsNode';
@@ -575,15 +577,18 @@ test('the pane offers Update only for a board with an update, and the flash butt
   assert.equal(elements.rsnodeUpdateStatus.textContent, 'Update to 1.0.0-beta.20261102.1.');
   assert.equal(elements.rsnodeUpdateModes.hidden, false);
   assert.deepEqual(radios.map(radio => radio.checked), [true, false]);
-  assert.match(elements.flashBtn.innerHTML, /Update rsNode/);
+  assert.equal(elements.flashBtn.textContent, 'Connect & update rsNode \u2192');
+  state.connected = true;
+  renderRsnodeUpdate();
+  assert.equal(elements.flashBtn.textContent, 'Update rsNode \u2192');
   assert.equal(elements.rsnodeUpdateCheck.textContent, 'Check again');
   state.rsnodeMode = 'install';
   elements.flashBtn.textContent = 'Update rsNode';
   renderRsnodeUpdate();
-  assert.match(elements.flashBtn.innerHTML, /Flash rsNode/);
+  assert.equal(elements.flashBtn.textContent, 'Install rsNode \u2192');
   Object.assign(state, { rsnodeChoice: { kind: 'current', update: false }, rsnodeMode: 'install' });
   elements.flashBtn.textContent = 'Flash rsNode';
   renderRsnodeUpdate();
   assert.equal(elements.rsnodeUpdateModes.hidden, true);
-  assert.match(elements.flashBtn.innerHTML, /Erase and reinstall/);
+  assert.equal(elements.flashBtn.textContent, 'Erase and reinstall \u2192');
 });

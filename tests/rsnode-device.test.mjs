@@ -357,7 +357,7 @@ function devicePage(port, overrides = {}) {
   const calls = [];
   const context = {
     document, betaStage: 'ready', rsnodeOwnerBusy: false, rsnodeSettingsBusy: false, rsnodeRepeaterBusy: false, rsnodeChecking: false, navigator: { serial: {} },
-    state: { flashing: false, device: 'custom', rsnodeInstalled: false }, isRsnodeSelected: () => true,
+    state: { flashing: false, device: 'custom', rsnodeInstalled: false }, isRsnodeSelected: () => true, syncStampsBanner() {},
     rsnodeBoardForTarget, rsnodeRepeaterResult: null,
     showSerialWarning: () => calls.push('serial warning'), syncRsnodeRepeaterForm: () => {},
     rsnodeToolPortFromUser: async () => calls.push('port'),
@@ -1037,36 +1037,25 @@ test('before connecting, the panel follows the board chosen or installed above; 
   // The picker and an install both report the board, and locking forgets it.
   assert.match(html, /var metadata = betaBoards\.find\(function\(board\) \{ return board\.id === rsnodeBoardSelect\.value; \}\);\s+hearRsnodeBoard\(rsnodeBoard\(rsnodeBoardSelect\.value\)\);/);
   assert.match(extract('showRsnodeRepeaterStep'), /if \(rsnodeBoard\(board\)\) hearRsnodeBoard\(rsnodeBoard\(board\)\);/);
-  assert.match(extract('applyBetaSession'), /rsnodeBoardSelect\.replaceChildren\(new Option\('Choose your board', ''\)\);\s+hearRsnodeBoard\(null\);/);
+  assert.match(extract('applyBetaSession'), /rsnodeBoardSelect\.replaceChildren\(new Option\('Choose your board', ''\)\);\s+renderRsnodeTiles\(\);\s+hearRsnodeBoard\(null\);/);
 });
 
-test('after an install, the first check of a board with no screen confirms it and says what comes next', async () => {
+test('a board with no screen is confirmed by its status check, with no leftover next-step text', async () => {
   const port = nodePort(v3, { status: liteStatus({ node: [0, 1, 1, 1, 0] }) });
   const page = devicePage(port);
   const { elements } = page.document;
   page.hearRsnodeBoard(rsnodeBoard('heltec-wsl-v3'));
-  elements.rsnodeDeviceNotice.hidden = false;
   const run = page.runRsnodeDevice();
   try {
     await until(() => /^Checked at /.test(elements.rsnodeScreenState.textContent));
-    assert.equal(elements.rsnodeDeviceNotice.hidden, true);
-    assert.equal(elements.rsnodeDeviceStatus.textContent, 'RNode 0F3C is running rsNode. Set it up as a Repeater, or keep it as an RNode for one app.');
     assert.equal(page.document.check()[0][1], 'RNode 0F3C answered over USB.');
+    assert.equal(elements.rsnodeDeviceStatus.textContent, '');
   } finally {
     await page.stopRsnodeDevice('');
     await run;
   }
-  // A board with a screen on the port leaves that next step where it is.
-  const other = devicePage(nodePort(v4));
-  other.document.elements.rsnodeDeviceNotice.hidden = false;
-  const second = other.runRsnodeDevice();
-  try {
-    await until(() => other.document.painted.length >= 1);
-    assert.deepEqual([other.document.elements.rsnodeDeviceNotice.hidden, other.document.elements.rsnodeDeviceStatus.textContent], [false, '']);
-  } finally {
-    await other.stopRsnodeDevice('');
-    await second;
-  }
+  // The ready screen after an install replaced the old press-RESET notices.
+  assert.doesNotMatch(flasherPage('flash.html'), /id="rsnode(Device|Repeater)Notice"/);
 });
 
 test('a board with no screen that another app holds is not sent to a menu it does not have', async () => {
