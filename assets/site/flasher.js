@@ -5505,7 +5505,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                         : 'Firmware was written, but RNode setup needs attention.';
                 }
             } else {
-                setFlowItem('flowFlash', 'is-done', 'Complete');
+                if (state.handheldStamps && state.handheldStamps.outcome === 'port') setFlowItem('flowFlash', 'is-active', 'Finish stamps');
+                else setFlowItem('flowFlash', 'is-done', 'Complete');
                 if (noteEl) {
                     noteEl.textContent = state.rnodeSetupVerified
                         ? 'Firmware flash complete. RNode setup was verified.'
@@ -6499,6 +6500,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         state.flashComplete = false;
         state.rsnodeInstalled = false;
         state.rsnodeUpdated = null;
+        state.handheldStamps = null;
+        state.handheldUpToDate = false;
         clearRecovery();
         if (ADVANCED) document.getElementById('rsnodeRepeaterNotice').hidden = document.getElementById('rsnodeDeviceNotice').hidden = true;
         state.rnodeSetupVerified = false;
@@ -7107,12 +7110,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     // the device), read only its public stamp material, find the stamps here, and hand them back.
     // Returns { outcome, requests, stamps }; the install never fails because of stamps.
     async function provideHandheldStamps(port, logMessage, setProgress, previous) {
-        var link = null, job = null, slow = null;
+        var link = null, job = null, slow = null, asked = null, stamps = null;
         try {
             setProgress(92, 'Starting Ratspeak…');
             slow = setTimeout(function() { setProgress(92, 'Starting Ratspeak. The first start takes up to a minute.'); }, 20000);
             link = port && await openHandheldConsoleWithRetry(port);
-            var asked = link && await readHandheldStampRequests(link, HANDHELD_BOOT_MS);
+            asked = link && await readHandheldStampRequests(link, HANDHELD_BOOT_MS);
             clearTimeout(slow);
             if (!asked) {
                 logMessage('stamps: device did not come back on this port', 'log-orange');
@@ -7127,7 +7130,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 logMessage('stamps: already on the device', '');
                 return { outcome: 'held' };
             }
-            var stamps = previous && sameStampRequests(previous.requests, asked.requests) ? previous.stamps : null;
+            stamps = previous && sameStampRequests(previous.requests, asked.requests) ? previous.stamps : null;
             if (!stamps) {
                 setProgress(95, 'Finding stamps…');
                 job = findHandheldStamps(asked.requests);
@@ -7164,7 +7167,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             return { outcome: 'saved' };
         } catch (error) {
             logMessage('stamps: device did not come back on this port', 'log-orange');
-            return { outcome: 'port', requests: previous && previous.requests, stamps: previous && previous.stamps };
+            // Stamps already found stay with their requests for Finish stamps.
+            return stamps && asked ? { outcome: 'port', requests: asked.requests, stamps: stamps }
+                : { outcome: 'port', requests: previous && previous.requests, stamps: previous && previous.stamps };
         } finally {
             clearTimeout(slow);
             if (job) job.cancel();
@@ -7212,6 +7217,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         state.rnodeSetupIssue = null;
         state.rnodeSetupIssueKind = null;
         state.rnodeHostControlledMode = false;
+        state.handheldStamps = null;
+        state.handheldUpToDate = false;
         state.transport = null;
         state.esploader = null;
         // Keep state.port valid for re-flash

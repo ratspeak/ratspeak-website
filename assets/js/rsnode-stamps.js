@@ -77,10 +77,11 @@ function workerCount() {
 }
 
 /**
- * Find both stamps for an IDENTITY reply in Web Workers. Returns { workers, promise, cancel }:
- * promise resolves { lxmf, manage, ms } or null once cancelled; it rejects when the search fails.
+ * Find a stamp for each { key, material } in Web Workers, one search at a time. Returns
+ * { workers, promise, cancel }: promise resolves { [key]: stamp, ms } or null once cancelled;
+ * it rejects when the search fails.
  */
-export function findRsnodeStamps(identity, bits = STAMP_BITS) {
+export function findStamps(searches, bits = STAMP_BITS) {
   const count = workerCount();
   const workers = [];
   let cancelled = false, settle = null;
@@ -90,8 +91,7 @@ export function findRsnodeStamps(identity, bits = STAMP_BITS) {
     settle = resolve;
     (async () => {
       const found = {};
-      for (const [key, name, destination] of [['lxmf', 'lxmf.delivery', identity.lxmf], ['manage', 'rsnode.manage', identity.manage]]) {
-        const material = await stampMaterial(destination, identity.publicKey, name);
+      for (const { key, material } of searches) {
         found[key] = await new Promise((done, fail) => {
           for (let i = 0; i < count; i++) {
             const worker = new Worker(new URL('./rsnode-stamps-worker.js', import.meta.url), { type: 'module' });
@@ -102,9 +102,9 @@ export function findRsnodeStamps(identity, bits = STAMP_BITS) {
           }
         });
         if (cancelled) return;
-        if (!await stampHolds(material, found[key], bits)) throw new Error(`${name} stamp failed its check`);
+        if (!await stampHolds(material, found[key], bits)) throw new Error(`stamp ${key} failed its check`);
       }
-      resolve({ lxmf: found.lxmf, manage: found.manage, ms: performance.now() - started });
+      resolve({ ...found, ms: performance.now() - started });
     })().catch(error => { stop(); if (!cancelled) reject(error); });
   });
   return {
@@ -112,6 +112,26 @@ export function findRsnodeStamps(identity, bits = STAMP_BITS) {
     promise,
     cancel() { if (cancelled) return; cancelled = true; stop(); settle(null); }
   };
+}
+
+/** Both rsNode stamps for an IDENTITY reply: resolves { lxmf, manage, ms }. */
+export function findRsnodeStamps(identity, bits = STAMP_BITS) {
+  const searches = [['lxmf', 'lxmf.delivery', identity.lxmf], ['manage', 'rsnode.manage', identity.manage]];
+  let inner = null, cancelled = false;
+  const job = { workers: workerCount(), cancel() { cancelled = true; if (inner) inner.cancel(); } };
+  job.promise = (async () => {
+    const materials = await Promise.all(searches.map(async ([key, name, destination]) =>
+      ({ key, material: await stampMaterial(destination, identity.publicKey, name) })));
+    if (cancelled) return null;
+    inner = findStamps(materials, bits);
+    return inner.promise;
+  })();
+  return job;
+}
+
+/** A device's 8.8 fixed-point target as whole leading zero bits; a stamp meeting them meets it. */
+export function targetBits(targetFp) {
+  return Math.min(32, Math.max(1, Math.ceil(targetFp / 256)));
 }
 
 /** STAMPS read: the `held` bits, or null on firmware that predates stamps. */
