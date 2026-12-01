@@ -9,6 +9,9 @@ import { HOST_OWNERS, SCREEN_HEIGHT, SCREEN_WIDTH, leaveRsnode, parseRsnodeStatu
 import { rsnodeBoard, rsnodeBoardForTarget } from '../assets/js/rsnode-beta.js';
 import { renderNode } from '../assets/js/rsnode-provision.js';
 import { flasherPage } from './flasher-page.mjs';
+import { readRsnodeIdentity } from '../assets/js/rsnode-repeater.js';
+import { STAMP_SEARCH_CAP_MS, STAMP_SLOW_MS, findRsnodeStamps, readRsnodeStamps, stampsCheckItem, stampsFact, stampsHeld,
+  writeRsnodeStamps } from '../assets/js/rsnode-stamps.js';
 
 // rsNode's own answers, recorded from its code by scripts/rsnode-device-vectors.py.
 const vectors = JSON.parse(readFileSync(new URL('./fixtures/rsnode-device-vectors.json', import.meta.url), 'utf8'));
@@ -90,9 +93,13 @@ const OLDER_BETA = 'c09007c0';
 // A port that answers as the recorded node. Every frame the page writes must be one of the frames
 // rsNode's scripts write; the screen steps through the node's recorded screens. port.restart(entry)
 // reboots it into entry: quiet for restartMs, then answering as entry, with USB never dropped.
-function nodePort(entry, { silent = false, early = [], unanswered = [], dark = false, restartMs = 1500, status = OLDER_BETA } = {}) {
+// STAMPS read (CMD_RSNODE sub 0x08); the node answers with its held bits, both by default.
+const STAMPS_REQUEST = hex(bytes(kissHex(0x7a, [0x08])));
+function nodePort(entry, { silent = false, early = [], unanswered = [], dark = false, restartMs = 1500, status = OLDER_BETA,
+  stamps = kissHex(0x7a, [0x08, 0x00, 0x03]) } = {}) {
   const names = new Map(Object.entries(entry.requests).map(([name, request]) => [request.host, name]));
   names.set(STATUS_REQUEST, 'status');
+  names.set(STAMPS_REQUEST, 'stamps');
   let controller, screen = 0, quietUntil = 0;
   const port = {
     written: [],
@@ -111,6 +118,7 @@ function nodePort(entry, { silent = false, early = [], unanswered = [], dark = f
         const answer = typeof status === 'function' ? status(entry) : status;
         return answer ? controller.enqueue(bytes(answer)) : undefined;
       }
+      if (name === 'stamps') return stamps ? controller.enqueue(bytes(stamps)) : undefined;
       // What the node sent unasked arrives ahead of the first answer.
       for (const frame of early.splice(0)) controller.enqueue(bytes(frame));
       const answer = name === 'disp_read' ? entry.screens[screen++ % entry.screens.length]?.device : entry.requests[name].device;
@@ -234,12 +242,12 @@ test('summarizes the node for the panel and for a bug report', async () => {
   }
   assert.deepEqual(lines['heltec-v4'], {
     node: 'RNode 887A', board: 'Heltec V4 · ESP32', firmware: `RNode 1.86 · image ${v4.device.firmwareHash.slice(0, 8)}`,
-    owners: 'Owner and 1 admin', repeater: 'Not set up', forwarding: null, wifi: null,
+    owners: 'Owner and 1 admin', repeater: 'Not set up', forwarding: null, stamps: null, wifi: null,
     radio: 'Off · not configured', packets: 'RX 0 · TX 0', channel: null, battery: '84% · discharging'
   });
   assert.deepEqual(lines['heltec-v3'], {
     node: 'RNode 0F3C', board: 'Heltec V3 · ESP32', firmware: `RNode 1.86 · image ${v3.device.firmwareHash.slice(0, 8)}`,
-    owners: 'None yet', repeater: 'Not set up · IFAC on (8)', forwarding: null, wifi: null,
+    owners: 'None yet', repeater: 'Not set up · IFAC on (8)', forwarding: null, stamps: null, wifi: null,
     radio: 'On · 915.000 MHz · 250 kHz · SF9 · CR 4/5 · 14 dBm', packets: 'RX 2 · TX 3 · last -117 dBm, -4.5 dB',
     channel: 'Airtime 1.2% · load 2.3% · noise -121 dBm', battery: '76% · charging'
   });
@@ -341,7 +349,8 @@ const PANEL = ['rsnodeHeardBoard', 'rsnodeDevice', 'rsnodeDeviceFacts', 'rsnodeD
   'setRsnodeScreenState', 'clearRsnodeScreen', 'paintRsnodeScreen', 'showRsnodeDeviceFacts', 'rsnodeDeviceError',
   'rsnodePortError', 'rsnodeDeviceWatched', 'rsnodeCheckedAt', 'recheckRsnodeDevice', 'showRsnodePairing', 'followRsnodePairing',
   'streamRsnodeDevice', 'resumeRsnodeDevice', 'runRsnodeDevice', 'stopRsnodeDevice', 'releaseRsnodeDevice',
-  'pairRsnodeDevice', 'syncRsnodePort'];
+  'pairRsnodeDevice', 'syncRsnodePort', 'rsnodeDeviceStamps', 'prepareRsnodeStamps', 'finishRsnodeStamps',
+  'serviceRsnodeDeviceStamps'];
 
 function devicePage(port, overrides = {}) {
   const document = panelDocument();
@@ -358,7 +367,8 @@ function devicePage(port, overrides = {}) {
     sleepMs: () => new Promise(resolve => setTimeout(resolve, 0)),
     SCREEN_WIDTH, SCREEN_HEIGHT, leaveRsnode, readRsnodeFacts, readRsnodePairingCode, readRsnodeRadio, readRsnodeScreen, restartRsnode,
     rsnodeSummary, rsnodeBluetoothOff, rsnodeLights, rsnodeScreenless, rsnodeStatusCheck, screenSupported, startRsnodePairing,
-    waitForRsnode, ...overrides
+    waitForRsnode, readRsnodeIdentity, readRsnodeStamps, writeRsnodeStamps, findRsnodeStamps, stampsFact, stampsCheckItem,
+    stampsHeld, STAMP_SEARCH_CAP_MS, STAMP_SLOW_MS, ...overrides
   };
   return { ...pageFunctions(PANEL, context), context, document, calls };
 }
@@ -956,9 +966,10 @@ test('a RAK4631 running as a Repeater shows forwarding in its check and both lig
   await withPanel(port, async page => {
     const { elements } = page.document;
     await until(() => /^Checked at /.test(elements.rsnodeScreenState.textContent));
-    assert.deepEqual(page.document.check().slice(1, 4), [
+    assert.deepEqual(page.document.check().slice(1, 5), [
       [true, 'It runs rsNode 1.2.0-test and has been up for 1 day.'],
       [true, 'It is running as a Repeater and forwarding.'],
+      [true, 'It has its stamps.'],
       [true, 'Its radio is on at 869.525 MHz.']
     ]);
     assert.deepEqual(page.document.lights(), RAK_LIGHTS);
@@ -1174,4 +1185,28 @@ test('a node set up here is as the live view next reads it: started, stopped, or
     await run;
   }
   assert.deepEqual([other.repeater, other.repeating], [true, true]);
+});
+
+test('the live view finds and saves the stamps of a node that lacks them, and names firmware too old for them', async () => {
+  let release;
+  const found = new Promise(resolve => { release = resolve; });
+  const saved = [];
+  const port = nodePort(v4, { stamps: kissHex(0x7a, [0x08, 0x00, 0x01]) });
+  await withPanel(port, async page => {
+    await until(() => page.document.fact('stamps').dd.textContent === 'Finding them here…');
+    assert.equal(page.document.fact('stamps').hidden, false);
+    release({ lxmf: new Uint8Array(14).fill(1), manage: new Uint8Array(14).fill(2), ms: 3000 });
+    await until(() => page.document.fact('stamps').dd.textContent === 'Ready for networks that require them');
+    assert.equal(page.document.elements.rsnodeDeviceStatus.textContent, 'Saved stamps to RNode 887A.');
+  }, {
+    readRsnodeIdentity: async () => ({ present: true, lxmf: '00'.repeat(16), manage: '11'.repeat(16), publicKey: new Uint8Array(64) }),
+    findRsnodeStamps: () => ({ workers: 3, promise: found, cancel: () => {} }),
+    writeRsnodeStamps: async (session, stamps) => { saved.push(stamps); return 'saved'; }
+  });
+  assert.equal(saved.length, 1);
+
+  const old = nodePort(v4, { stamps: kissHex(0x7a, [0x08, 0x06]) });
+  await withPanel(old, async page => {
+    await until(() => page.document.fact('stamps').dd.textContent === 'Needs a newer rsNode');
+  });
 });

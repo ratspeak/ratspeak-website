@@ -12,6 +12,8 @@ import { HOST_OWNERS, SCREEN_HEIGHT, SCREEN_WIDTH, leaveRsnode, readRsnodeFacts,
     readRsnodeScreen, readRsnodeStatus, restartRsnode, rsnodeBluetoothOff, rsnodeDetails, rsnodeLights, rsnodeScreenless,
     rsnodeStatusCheck, rsnodeSummary, screenSupported, startRsnodePairing, waitForRsnode } from '/assets/js/rsnode-device.js';
 import { chooseRsnodeInstall, streamRsnodeUpdate, verifyRsnodeBundle } from '/assets/js/rsnode-update.js';
+import { STAMP_SEARCH_CAP_MS, STAMP_SLOW_MS, findRsnodeStamps, readRsnodeStamps, stampsCheckItem, stampsFact, stampsHeld,
+    writeRsnodeStamps } from '/assets/js/rsnode-stamps.js';
 import { handheldBoard, handheldCapabilities, handheldRelease, HANDHELD_REPOSITORY, verifyHandheldDownload, validateHandheldManifest, identifyHandheldImage, validateHandheldImage } from '/assets/js/handheld-release.js';
 import { md5Bytes } from '/assets/js/md5.js';
 import { closeFlashTransport } from '/assets/js/esp-serial.js';
@@ -1589,11 +1591,13 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         btn.textContent = 'Checking device...';
         setProgress(5, 'Connecting to rsNode...');
         var session = createRnodeSession(await openRnodeSerialPort(logMessage, RNODE_REPAIR_SETTLE_MS, await rsnodeOtherPorts()));
-        var result;
+        var result, stamps = null;
         try {
             if (!await waitForRsnode(session, { timeoutMs: RSNODE_CHECK_MS })) {
                 throw new Error('The node did not answer over USB. Check the cable, or press RESET on the board, then update again.');
             }
+            // The update keeps the identity: its stamps are found while the image streams.
+            stamps = await prepareRsnodeStamps(session, logMessage, true);
             state.flashStage = 'writing';
             btn.textContent = 'Updating...';
             updateFlashFlow();
@@ -1624,7 +1628,14 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 session = createRnodeSession(await openRnodeSerialPort(logMessage, 0, [], selectedPort));
                 return session;
             } });
+            if (result.kind === 'updated' && stamps.job) {
+                var job = stamps.job;
+                stamps.job = null;
+                setProgress(98, 'Saving stamps...');
+                await finishRsnodeStamps(session, job, logMessage, null);
+            }
         } finally {
+            if (stamps && stamps.job) stamps.job.cancel();
             await closeRnodeSession(session);
         }
         if (result.kind !== 'updated') throw new Error(result.message);
@@ -4511,6 +4522,74 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         renderQrCanvas(document.getElementById('rsnodeRepeaterQr'), result.card);
         document.getElementById('rsnodeRepeaterCardName').textContent = result.identity.name || 'RNode ' + result.nodeId;
         document.getElementById('rsnodeRepeaterCardAddress').textContent = result.identity.lxmf;
+        // A node that cannot take stamps shows no row.
+        var stamps = result.stamps === 'old' ? null : stampsFact(result.stamps, result.platform);
+        document.getElementById('rsnodeRepeaterCardStampsRow').hidden = !stamps;
+        document.getElementById('rsnodeRepeaterCardStamps').textContent = stamps || '';
+    }
+
+    // Stamps (Reticulum 1.6.1) are found here in Web Workers, so the node never mines them itself.
+    // { state, job }: state 'ready' or 'old' needs nothing more; a job is a search to finish.
+    // anyFirmware starts one even when the node predates stamps, for the firmware an update brings.
+    async function prepareRsnodeStamps(session, log, anyFirmware) {
+        var held = await readRsnodeStamps(session).catch(function() { return null; });
+        if (held !== null && stampsHeld(held)) {
+            log('stamps: already on the node');
+            return { state: 'ready', job: null };
+        }
+        if (held === null && !anyFirmware) {
+            log('stamps: not supported by this firmware');
+            return { state: 'old', job: null };
+        }
+        var identity = await readRsnodeIdentity(session).catch(function() { return null; });
+        if (!identity || !identity.present) return { state: null, job: null };
+        var job = findRsnodeStamps(identity);
+        job.started = Date.now();
+        job.result = job.promise.then(function(stamps) { return { stamps: stamps }; },
+            function(error) { return { error: error }; });
+        job.result.then(function() { job.settled = true; });
+        log('stamps: finding them with ' + job.workers + ' worker' + (job.workers === 1 ? '' : 's'));
+        return { state: 'finding', job: job };
+    }
+
+    // Wait for a search, at most to its cap, then save what it found. waiting(slow) says so while
+    // it runs. Returns the node's stamps state; setup and updates never fail on stamps.
+    async function finishRsnodeStamps(session, job, log, waiting) {
+        var slowTimer = null, outcome = null;
+        job.result.then(function(value) { outcome = value; });
+        await Promise.resolve();
+        if (!outcome && waiting) {
+            var elapsed = Date.now() - job.started;
+            waiting(elapsed >= STAMP_SLOW_MS);
+            if (elapsed < STAMP_SLOW_MS) slowTimer = setTimeout(function() { waiting(true); }, STAMP_SLOW_MS - elapsed);
+        }
+        if (!outcome) {
+            outcome = await Promise.race([job.result,
+                sleepMs(Math.max(0, STAMP_SEARCH_CAP_MS - (Date.now() - job.started))).then(function() { return null; })]);
+        }
+        clearTimeout(slowTimer);
+        if (!outcome) {
+            job.cancel();
+            log('stamps: stopped after ' + STAMP_SEARCH_CAP_MS / 1000 + ' s; the node finds them itself');
+            return 'self';
+        }
+        if (outcome.error) {
+            log('stamps: search failed (' + (outcome.error.message || outcome.error) + '); the node finds them itself');
+            return 'self';
+        }
+        if (!outcome.stamps) return 'self';
+        log('stamps: found in ' + (outcome.stamps.ms / 1000).toFixed(1) + ' s');
+        var saved = await writeRsnodeStamps(session, outcome.stamps).catch(function(error) { return error.message; });
+        if (saved === 'saved') {
+            log('stamps: saved');
+            return 'ready';
+        }
+        if (saved === 'unsupported') {
+            log('stamps: not supported by this firmware');
+            return null;
+        }
+        log('stamps: not saved (' + saved + '); the node finds them itself');
+        return 'self';
     }
 
     // A restart the node announced: wait it out, then for the node to answer again.
@@ -4541,7 +4620,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             showSerialWarning();
             return;
         }
-        var ui = null, session = null, field = null, stage = 'input', nodeId = null;
+        var ui = null, session = null, field = null, stage = 'input', nodeId = null, stamps = null;
         setRsnodeRepeaterBusy(true);
         rsnodeRepeaterMessage('');
         try {
@@ -4570,6 +4649,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             var status = await readRsnodeStatus(session);
             if (!status || !status.node) throw new Error(name + ' cannot set up a Repeater over USB. Update it first.');
             var screenless = rsnodeScreenless(status);
+            var platform = status.board ? status.board.platform : null;
             var held = rsnodeHeldElsewhere(status);
             if (held) throw new Error(rsnodeHeldMessage(nodeId, held, screenless));
             var board = status.board && rsnodeBoardForTarget(status.board.board);
@@ -4585,6 +4665,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             var owner = repeaterOwner(form);
             ui.log('owner: ' + bytesToHex(owner.address) + (owner.publicKey ? ' with its key' : ''));
             await addRsnodeOwner(session, owner.address, owner.publicKey);
+            // The Owner gave the node its identity: its stamps are found while the rest is saved.
+            stamps = await prepareRsnodeStamps(session, ui.log, false);
             if (form.remote) {
                 var settings = await readRsnodeSettings(session);
                 if (!settings) throw new Error(name + ' did not report its settings.');
@@ -4623,11 +4705,19 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             }
             if (form.remote) ui.setStatus('Waiting for Wi-Fi…');
             status = form.remote ? await waitForRsnodeWifi(session, WIFI_MODES.join, RSNODE_WIFI_WAIT_MS) : await readRsnodeStatus(session);
+            if (stamps.job) {
+                var job = stamps.job;
+                stamps.job = null;
+                stamps.state = await finishRsnodeStamps(session, job, ui.log, function(slow) {
+                    ui.setStatus(slow ? 'Still finding stamps. Some computers take up to a minute.' : 'Finding stamps for ' + name + '…');
+                });
+            }
             var identity = await readRsnodeIdentity(session);
             if (!identity || !identity.present) throw new Error(name + ' did not report its identity, so there is no contact card to show.');
             await leaveRsnode(session);
             rsnodeRepeaterResult = { nodeId: nodeId, identity: identity, card: nodeContactCard(identity), repeating: false,
-                repeater: !!(status && status.node && status.node.repeater), board: board || null };
+                repeater: !!(status && status.node && status.node.repeater), board: board || null,
+                stamps: stamps.state, platform: platform };
             renderRsnodeRepeaterCard();
             document.getElementById('rsnodeRepeaterNotice').hidden = true;
             rsnodeRepeaterMessage(repeaterSavedMessage(nodeId, status, form), false, true);
@@ -4636,6 +4726,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             if (ui) ui.log('Error: ' + error.message, 'log-red');
             rsnodeRepeaterMessage(rsnodeRepeaterError(error, stage, field), true);
         } finally {
+            if (stamps && stamps.job) stamps.job.cancel();
             await closeRnodeSession(session);
             setRsnodeRepeaterBusy(false);
         }
@@ -4808,6 +4899,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     // ── rsNode live view: the node's screen and status over Web Serial ──
     var rsnodeDevice = null;
     var rsnodeDeviceFacts = null;
+    // The connected node's stamps, as prepareRsnodeStamps left them; kept with its facts.
+    var rsnodeDeviceStamps = null;
     var rsnodeDeviceRadio = null;
     var rsnodeScreenPixels = null;
     var rsnodeScreenImage = null;
@@ -4860,7 +4953,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     // A board with no screen gets a status check where the mirror would be, and a legend for its lights.
     function renderRsnodeCheck() {
         var board = rsnodeDeviceBoard(), screenless = rsnodeBoardScreenless(board), facts = rsnodeDeviceFacts;
-        var items = !screenless ? [] : facts ? rsnodeStatusCheck(facts, rsnodeDeviceRadio)
+        var items = !screenless ? [] : facts ? rsnodeStatusCheck(facts, rsnodeDeviceRadio,
+            stampsCheckItem(rsnodeDeviceStamps && rsnodeDeviceStamps.state))
             : [{ ok: false, text: rsnodeDevice ? 'Reading the node…' : 'Connect to check the node.' }];
         var lights = screenless ? rsnodeLights(board) : null;
         var legend = lights ? lights.legend : [];
@@ -4963,7 +5057,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 if (node.forwarding !== null) result.repeating = node.repeater && node.forwarding;
             }
         }
-        var summary = facts && rsnodeSummary(facts, radio);
+        var summary = facts && rsnodeSummary(facts, radio,
+            rsnodeDeviceStamps && stampsFact(rsnodeDeviceStamps.state, facts.platform));
         document.getElementById('rsnodeFactsEmpty').hidden = !!summary;
         document.getElementById('rsnodeFacts').hidden = !summary;
         if (summary) {
@@ -5043,6 +5138,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             var quiet = false, dark = false, radio = null;
             followRsnodePairing(device, await readRsnodePairingCode(session), screenless);
             if (device.stopping) return;
+            await serviceRsnodeDeviceStamps(device);
+            if (device.stopping) return;
             if (device.recheck) {
                 device.recheck = false;
                 try {
@@ -5095,6 +5192,16 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         }
     }
 
+    // Save the stamps once the search is done or past its cap; never holds up the view.
+    async function serviceRsnodeDeviceStamps(device) {
+        var stamps = rsnodeDeviceStamps, job = stamps && stamps.job;
+        if (!job || (!job.settled && Date.now() - job.started < STAMP_SEARCH_CAP_MS)) return;
+        stamps.job = null;
+        stamps.state = await finishRsnodeStamps(device.session, job, function() {}, null);
+        if (stamps.state === 'ready') rsnodeDeviceMessage('Saved stamps to RNode ' + device.facts.status.nodeId + '.');
+        showRsnodeDeviceFacts(device.facts, rsnodeDeviceRadio);
+    }
+
     // A restart or a switch between RNode and Repeater reboots the node without dropping USB:
     // wait for it to answer again, then read it afresh, since its mode may have changed.
     async function resumeRsnodeDevice(device) {
@@ -5125,6 +5232,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             return;
         }
         var device = rsnodeDevice = { session: null, facts: null, stage: 'open', stopping: false, restart: false, reason: '' };
+        rsnodeDeviceStamps = null;
         device.done = new Promise(function(resolve) { device.finish = resolve; });
         var failure = null;
         showRsnodeDeviceFacts(null, null);
@@ -5146,6 +5254,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             rsnodeDeviceMessage('');
             device.stage = 'facts';
             device.facts = await readRsnodeFacts(device.session);
+            // A node with an identity gets its stamps found here and saved while the view runs.
+            rsnodeDeviceStamps = device.facts.node && device.facts.node.destination
+                ? await prepareRsnodeStamps(device.session, function() {}, false) : null;
             showRsnodeDeviceFacts(device.facts, await readRsnodeRadio(device.session));
             // The first check of a board with no screen confirms the install that sent its owner here.
             var notice = document.getElementById('rsnodeDeviceNotice');
@@ -5158,6 +5269,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         } catch (error) {
             failure = error;
         } finally {
+            if (rsnodeDeviceStamps && rsnodeDeviceStamps.job) {
+                rsnodeDeviceStamps.job.cancel();
+                rsnodeDeviceStamps.job = null;
+                // Stopped before saving: the node finds them itself.
+                rsnodeDeviceStamps.state = 'self';
+            }
             if (device.session) {
                 try {
                     if (!device.restart) await leaveRsnode(device.session);

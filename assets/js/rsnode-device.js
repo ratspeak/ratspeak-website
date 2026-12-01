@@ -393,7 +393,7 @@ function wifiLine(wifi) {
 }
 
 /** The panel's lines; Wi-Fi, channel and battery are null when the node has nothing to report, Wi-Fi also on a board without it. */
-export function rsnodeSummary(facts, radio) {
+export function rsnodeSummary(facts, radio, stamps = null) {
   const channel = radio.channel;
   const rsnode = facts.rsnode;
   const variant = rsnode && rsnode.board && rsnodeBoardForTarget(rsnode.board.board);
@@ -404,6 +404,7 @@ export function rsnodeSummary(facts, radio) {
     owners: ownersLine(facts.node),
     repeater: repeaterLine(facts.transport),
     forwarding: forwardingLine(rsnode),
+    stamps,
     wifi: rsnode && !(variant && variant.wifi === false) ? wifiLine(rsnode.wifi) : null,
     radio: radioLine(radio),
     packets: `RX ${radio.rx} · TX ${radio.tx}` + (radio.rssi === null ? '' : ` · last ${radio.rssi} dBm, ${radio.snr} dB`),
@@ -433,9 +434,9 @@ function managersItem(node) {
 
 /**
  * A node with no screen, as a short checklist of { ok, text }: what readRsnodeFacts and the radio
- * say it is doing. ok is false for what is off, waiting, or paused.
+ * say it is doing. ok is false for what is off, waiting, or paused. stamps is the stamps item, if shown.
  */
-export function rsnodeStatusCheck(facts, radio = null) {
+export function rsnodeStatusCheck(facts, radio = null, stamps = null) {
   const rsnode = facts.rsnode, node = rsnode && rsnode.node;
   const repeater = node ? node.repeater : facts.transport.bootMode;
   const items = [{ ok: true, text: `RNode ${facts.status.nodeId} answered over USB.` }];
@@ -454,6 +455,7 @@ export function rsnodeStatusCheck(facts, radio = null) {
   } else {
     add(false, 'It is a Repeater, paused. Start repeating in Set up as a Repeater.');
   }
+  if (stamps) items.push(stamps);
   if (radio) {
     if (radio.online) add(true, radioConfigured(radio) ? `Its radio is on at ${(radio.frequency / 1e6).toFixed(3)} MHz.` : 'Its radio is on.');
     else add(false, repeater ? 'Its radio is off.' : 'Its radio is off until an app turns it on.');

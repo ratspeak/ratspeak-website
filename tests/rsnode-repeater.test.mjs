@@ -303,13 +303,21 @@ function repeaterTask(node, form, overrides = {}) {
     showSerialWarning: () => {},
     checkRepeaterForm, repeaterRegions, repeaterOwner, repeaterSettingsForm, checkSettingsForm, settingsChanges, repeaterSetupEntries,
     nodeContactCard, repeaterSavedMessage, controlRepeater, rsnodeLights, rsnodeScreenless,
+    // Stamps: firmware that predates them unless a test says otherwise.
+    readRsnodeStamps: async () => node.stamps === undefined ? null : node.stamps,
+    writeRsnodeStamps: async (session, stamps) => { calls.push(['stamps', hex(stamps.lxmf), hex(stamps.manage)]); return node.stampsSaved || 'saved'; },
+    findRsnodeStamps: () => {
+      calls.push(['find stamps']);
+      return { workers: 3, promise: node.found ? Promise.resolve(node.found) : new Promise(() => {}), cancel: () => calls.push(['cancel stamps']) };
+    },
+    stampsHeld: held => held === 3, STAMP_SEARCH_CAP_MS: 60000, STAMP_SLOW_MS: 10000,
     ...overrides
   };
   const page = pageFunctions(['RSNODE_SETTINGS_RESTART_MS', 'RSNODE_WIFI_WAIT_MS', 'RSNODE_WIFI_POLL_MS', 'RSNODE_CLI_WORDS',
     'rsnodePortError', 'rsnodeHeldElsewhere', 'rsnodeHeldMessage', 'waitForRsnodeWifi', 'followRsnodeRestart', 'rsnodeRepeaterRefusal',
     'rsnodeRepeaterError', 'rsnodeRepeaterNode', 'rsnodeRepeaterTarget', 'rsnodeRepeaterControls', 'noteRsnodeRepeater',
     'rsnodeBoardScreenless', 'rsnodeBoardHasWifi', 'hearRsnodeBoard', 'rsnodeIsRepeater', 'RSNODE_REPEATER_CONTROLS',
-    'runRsnodeRepeaterTask', 'runRsnodeRepeaterControl'], context);
+    'runRsnodeRepeaterTask', 'runRsnodeRepeaterControl', 'prepareRsnodeStamps', 'finishRsnodeStamps'], context);
   return { ...page, context, calls };
 }
 
@@ -684,4 +692,43 @@ test('flash.html alone may use the camera: its header rule comes after the site-
   assert.match(site.value, /camera=\(\)/);
   const others = config.headers.filter(rule => rule.source !== '/flash.html' && rule.source !== '/(.*)');
   assert.ok(others.every(rule => !rule.headers.some(header => header.key === 'Permissions-Policy')));
+});
+
+test('Finish setup finds the stamps while it saves, and saves them before leaving the node', async () => {
+  const identity = await parseRsnodeIdentity(identityBody(node));
+  const found = { lxmf: new Uint8Array(14).fill(1), manage: new Uint8Array(14).fill(2), ms: 4200 };
+  const setupNode = { nodeId: '887A', setup: { kind: 'done' }, identity, stamps: 0, found, status: [statusOf(false, 1), statusOf(true, 0)] };
+  const task = repeaterTask(setupNode, baseForm());
+  await task.runRsnodeRepeaterTask();
+  const flow = task.calls.filter(call => !['busy', 'message', 'card'].includes(call[0])).map(call => call[0]);
+  assert.deepEqual(flow, ['port', 'owner', 'find stamps', 'setup', 'stamps', 'leave', 'close']);
+  assert.deepEqual(task.calls.find(call => call[0] === 'stamps'), ['stamps', '01'.repeat(14), '02'.repeat(14)]);
+  assert.equal(task.context.rsnodeRepeaterResult.stamps, 'ready');
+  assert.equal(task.context.rsnodeRepeaterResult.platform, 0x80);
+  // The success sentence is unchanged by stamps.
+  assert.deepEqual(task.calls.filter(call => call[0] === 'message').at(-1), ['message',
+    'RNode 887A is set up as a Repeater and is not repeating yet.', false, true]);
+});
+
+test('Finish setup leaves stamps the node holds, and never waits past the cap for a search', async () => {
+  const identity = await parseRsnodeIdentity(identityBody(node));
+  let task = repeaterTask({ nodeId: '887A', setup: { kind: 'done' }, identity, stamps: 3, status: [statusOf(false, 1), statusOf(true, 0)] },
+    baseForm());
+  await task.runRsnodeRepeaterTask();
+  assert.ok(!task.calls.some(call => ['find stamps', 'stamps'].includes(call[0])));
+  assert.equal(task.context.rsnodeRepeaterResult.stamps, 'ready');
+
+  // A search that never ends is stopped at the cap: setup succeeds and the node finds them itself.
+  task = repeaterTask({ nodeId: '887A', setup: { kind: 'done' }, identity, stamps: 0, status: [statusOf(false, 1), statusOf(true, 0)] },
+    baseForm());
+  await task.runRsnodeRepeaterTask();
+  assert.ok(task.calls.some(call => call[0] === 'cancel stamps'));
+  assert.ok(!task.calls.some(call => call[0] === 'stamps'));
+  assert.equal(task.context.rsnodeRepeaterResult.stamps, 'self');
+
+  // Firmware without stamps gets no row and no search.
+  task = repeaterTask({ nodeId: '887A', setup: { kind: 'done' }, identity, status: [statusOf(false, 1), statusOf(true, 0)] }, baseForm());
+  await task.runRsnodeRepeaterTask();
+  assert.ok(!task.calls.some(call => call[0] === 'find stamps'));
+  assert.equal(task.context.rsnodeRepeaterResult.stamps, 'old');
 });
