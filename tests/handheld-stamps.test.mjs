@@ -8,7 +8,7 @@ import { targetBits } from '../assets/js/rsnode-stamps.js';
 const MATERIAL = 'ab'.repeat(90);
 
 // A handheld's USB console: `answer(line)` returns what the app prints for each line the page sends.
-function handheld(answer) {
+function handheld(answer, { stuckWrites = false } = {}) {
   let controller;
   const sent = [], signals = [];
   const encoder = new TextEncoder(), decoder = new TextDecoder();
@@ -18,13 +18,19 @@ function handheld(answer) {
     async open() {},
     async setSignals(value) { signals.push(value); },
     readable: new ReadableStream({ start(value) { controller = value; } }),
+    // The device leaving USB ends its stream; a stuck port never finishes a write.
+    leave() { try { controller.close(); } catch { /* closed */ } },
     writable: new WritableStream({ write(chunk) {
+      if (stuckWrites) return new Promise(() => {});
       pending += decoder.decode(chunk);
       const lines = pending.split('\n');
       pending = lines.pop();
       for (const line of lines.filter(Boolean)) {
         sent.push(line);
-        for (const reply of answer(line)) controller.enqueue(encoder.encode(reply + '\r\n'));
+        for (const reply of answer(line, port)) {
+          if (reply === 'LEAVE') port.leave();
+          else controller.enqueue(encoder.encode(reply + '\r\n'));
+        }
       }
     } }),
     async close() { port.closed = true; }
@@ -132,6 +138,7 @@ function installStep(port, found, overrides = {}) {
     openHandheldConsole, readHandheldStampRequests, writeHandheldStamp, HANDHELD_BOOT_MS: 5000,
     STAMP_SEARCH_CAP_MS: 60000, STAMP_SLOW_MS: 10000, setTimeout, clearTimeout,
     sleepMs: ms => new Promise(resolve => setTimeout(resolve, Math.min(ms, 5))),
+    state: {}, refreshRnodePortAfterReboot: async () => {},
     findHandheldStamps: requests => {
       searches.push(requests.map(request => request.endpoint));
       return { workers: 3, promise: found ? Promise.resolve(found) : new Promise(() => {}), cancel: () => {} };
@@ -140,7 +147,7 @@ function installStep(port, found, overrides = {}) {
   };
   const page = vm.runInNewContext(names.map(extract).join('\n') + `\n({ ${names.join(', ')} })`, context);
   return {
-    page, logs, progress, searches,
+    page, context, logs, progress, searches,
     run: previous => page.provideHandheldStamps(port, (text, cls) => logs.push(text), (pct, text) => progress.push([pct, text]), previous)
   };
 }
@@ -189,4 +196,31 @@ test('Finish stamps reuses stamps already found for the same requests', async ()
   assert.equal(result.outcome, 'saved');
   assert.deepEqual(step.searches, []);
   assert.deepEqual(port.sent.filter(line => line !== 'S'), ['S0 ' + '03'.repeat(14), 'S1 ' + '04'.repeat(14)]);
+});
+
+test('the Full launcher restarting into Ratspeak is waited out, and its RNode choice needs no stamps', async () => {
+  // The launcher ignores S, counts down, says what it boots, and leaves USB; Ratspeak then answers.
+  const launcher = handheld(line => line === 'S' ? ['[LAUNCHER] booting Standalone', 'LEAVE'] : []);
+  const ratspeak = handheld(needsBoth);
+  const found = { 0: new Uint8Array(14).fill(5), 1: new Uint8Array(14).fill(6), ms: 3000 };
+  const step = installStep(launcher, found);
+  step.context.refreshRnodePortAfterReboot = async () => { step.context.state.port = ratspeak; };
+  const result = await step.run(null);
+  assert.equal(result.outcome, 'saved');
+  assert.ok(step.logs.includes('ratspeak: restarting'));
+  assert.deepEqual(ratspeak.sent.filter(line => line !== 'S'), ['S0 ' + '05'.repeat(14), 'S1 ' + '06'.repeat(14)]);
+  assert.equal(launcher.closed, true);
+
+  // The launcher's own words (launcher/src/*/main.cpp).
+  const rnode = installStep(handheld(line => line === 'S' ? ['[LAUNCHER] booting RNode'] : []), null);
+  assert.equal((await rnode.run(null)).outcome, 'rnode');
+  assert.equal(rnode.page.handheldStampsNote('rnode', false), 'Installed. The device is running as an RNode.');
+});
+
+test('a port that stops taking writes ends the step instead of hanging it', async () => {
+  const step = installStep(handheld(() => [], { stuckWrites: true }), null, { HANDHELD_BOOT_MS: 300 });
+  const started = Date.now();
+  const result = await step.run(null);
+  assert.equal(result.outcome, 'port');
+  assert.ok(Date.now() - started < 15000);
 });

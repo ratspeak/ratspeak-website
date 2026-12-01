@@ -7548,6 +7548,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         var start = upToDate ? 'Already up to date. ' : 'Installed. ';
         if (outcome === 'saved' || outcome === 'held') return start + 'Ratspeak is running, ready for networks that require stamps.';
         if (outcome === 'old') return start + 'Ratspeak is running.';
+        if (outcome === 'rnode') return start + 'The device is running as an RNode.';
         if (outcome === 'self') return start + 'Ratspeak is running and is finding its stamps itself.';
         return 'Installed. Choose the port again to finish its stamps.';
     }
@@ -7621,10 +7622,26 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         try {
             setProgress(92, 'Starting Ratspeak…');
             slow = setTimeout(function() { setProgress(92, 'Starting Ratspeak. The first start takes up to a minute.'); }, 20000);
-            link = port && await openHandheldConsoleWithRetry(port);
-            asked = link && await readHandheldStampRequests(link, HANDHELD_BOOT_MS);
+            // The Full package's launcher restarts into Ratspeak after its countdown, so the device
+            // may leave USB and come back before Ratspeak answers.
+            var bootDeadline = Date.now() + HANDHELD_BOOT_MS;
+            for (;;) {
+                link = port && await openHandheldConsoleWithRetry(port);
+                asked = link && await readHandheldStampRequests(link, Math.max(1, bootDeadline - Date.now()));
+                if (!asked || !asked.gone || Date.now() >= bootDeadline) break;
+                logMessage('ratspeak: restarting', '');
+                await link.close();
+                link = null;
+                await sleepMs(1500);
+                await refreshRnodePortAfterReboot(null);
+                port = state.port || port;
+            }
             clearTimeout(slow);
-            if (!asked) {
+            if (asked && asked.rnode) {
+                logMessage('rnode: running; stamps are for Ratspeak', '');
+                return { outcome: 'rnode' };
+            }
+            if (!asked || asked.gone) {
                 logMessage('stamps: device did not come back on this port', 'log-orange');
                 return { outcome: 'port', requests: previous && previous.requests, stamps: previous && previous.stamps };
             }
