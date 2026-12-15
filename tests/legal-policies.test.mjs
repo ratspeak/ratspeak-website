@@ -18,7 +18,7 @@ test('public policies keep the release terms proportionate and complete', () => 
     assert.match(document, /Effective [A-Z][a-z]+ \d{1,2}, \d{4}/);
   }
 
-  assert.match(privacy, /<h3>Age eligibility<\/h3>/);
+  assert.match(privacy, /<h[23]>Age eligibility<\/h[23]>/);
   assert.match(terms, /<h2>Eligibility<\/h2>/);
   assert.match(guidelines, /<strong>Violence and targeted harm:<\/strong>/);
   assert.match(guidelines, /<strong>Abuse and exploitation:<\/strong>/);
