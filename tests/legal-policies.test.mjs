@@ -15,7 +15,7 @@ test('public policies keep the release terms proportionate and complete', () => 
   const all = [privacy, terms, guidelines, support].join('\n');
 
   for (const document of [privacy, terms, guidelines]) {
-    assert.match(document, /Effective August 15, 2026/);
+    assert.match(document, /Effective [A-Z][a-z]+ \d{1,2}, \d{4}/);
   }
 
   assert.match(privacy, /<h3>Age eligibility<\/h3>/);

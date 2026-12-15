@@ -299,7 +299,7 @@ async function mailboxReport(body, blobToken, secret) {
     const since = new Date(oldest * 1000).toISOString().slice(11, 16);
     alerts.push({
       address,
-      body: `You have ${waiting} message${waiting === 1 ? '' : 's'} waiting on your Ratspeak relay (oldest since ${since} UTC). Open Ratspeak and sync to receive ${waiting === 1 ? 'it' : 'them'}. — ratspeak.org portal`
+      body: `You have ${waiting} message${waiting === 1 ? '' : 's'} waiting in your Offline Inbox (oldest since ${since} UTC). Open Ratspeak and sync to receive ${waiting === 1 ? 'it' : 'them'}. — ratspeak.org portal`
     });
     nextState[address] = { alertedOldestTs: oldest, alertedAt: receivedAt };
   }

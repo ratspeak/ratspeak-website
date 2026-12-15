@@ -228,7 +228,7 @@ function onClick(event) {
   if (action === 'alerts-off') setAlerts(false, perks?.alerts?.thresholdMin ?? 15);
   if (action === 'threshold') setAlerts(true, Number(target.dataset.min));
   if (action === 'copy-relay' && perks?.goldRelay) {
-    navigator.clipboard?.writeText(perks.goldRelay).then(() => toast('Relay address copied.')).catch(() => {});
+    navigator.clipboard?.writeText(perks.goldRelay).then(() => toast('Inbox address copied.')).catch(() => {});
   }
 }
 
@@ -257,7 +257,7 @@ function perkGrid() {
   return `<div class="pk-grid">
     ${perkCard('database', 'Holder storage', 'Your badge tier is shared with inbox infrastructure for its holder storage policy. Capacity and expiry limits apply.')}
     ${perkCard('mail', 'Mailbox Status', 'See how much mail is waiting for you, right here in the portal.')}
-    ${perkCard('inbox', 'VIP Inbox', 'An offline inbox for enrolled holders. Message size and access limits follow the node’s policy.')}
+    ${perkCard('inbox', 'VIP Inbox', 'An offline inbox for enrolled holders. Message size and access limits follow the inbox’s policy.')}
     ${perkCard('bell', 'Arrival Alerts', 'A message over the mesh nudges you when mail waits too long.')}
   </div>`;
 }
@@ -288,9 +288,9 @@ function consentModal() {
       <h3>Enable network perks</h3>
       <p>You’ll sign a gas-free enrollment for:</p>
       ${addressBlock}
-      <p><strong style="color: var(--text-primary)">What this shares:</strong> your address and badge tier go to our relay
-      infrastructure so it can prioritize, store, and watch mail for you. Your wallet pairing is
-      never published — but relay behavior could let an observer infer this address belongs
+      <p><strong style="color: var(--text-primary)">What this shares:</strong> your address and badge tier go to our Offline Inbox
+      service so it can prioritize, store, and watch mail for you. Your wallet pairing is
+      never published — but inbox traffic could let an observer infer this address belongs
       to a badge holder.</p>
       <p>Unenroll any time to remove the address from the perk systems.</p>
       <div class="id-btn-row" style="margin-top: 14px">
@@ -349,7 +349,7 @@ function goldRelayRow() {
       <div class="pk-row-sub" style="margin-bottom: 8px">Your holder inbox. In Ratspeak: Settings &rarr; Offline Inbox &rarr; Manual. Paste this hash, choose Set, announce your identity, then choose Check Now.</div>
       <div class="pk-hash">${escapeHtml(perks.goldRelay)}</div>
       <div class="id-btn-row" style="margin-top: 10px">
-        <button class="secondary-btn" type="button" data-pk-action="copy-relay">Copy relay address</button>
+        <button class="secondary-btn" type="button" data-pk-action="copy-relay">Copy inbox address</button>
       </div>
     </div>`;
   }

@@ -552,7 +552,7 @@ const VIEWS = {
           <button class="secondary-btn" type="button" data-id-action="resend" ${canResend(pending) && !busy ? '' : 'disabled'}>${icon('refresh')}Resend</button>
           <button class="secondary-btn" type="button" data-id-action="cancel" ${busyAttr()}>Cancel</button>
         </div>
-        <p class="id-btn-note"><span id="idCodeCountdown"></span>${pending.status === 'propagated' ? ' An inbox node accepted the code; delivery to your device is not confirmed. If it does not arrive, reconnect to the verification network and resend.' : ''}</p>
+        <p class="id-btn-note"><span id="idCodeCountdown"></span>${pending.status === 'propagated' ? ' An Offline Inbox accepted the code; delivery to your device is not confirmed. If it does not arrive, reconnect to the verification network and resend.' : ''}</p>
         ${errorBanner()}`
     });
   },
@@ -648,7 +648,7 @@ function deliveryTimeline(pending) {
     },
     {
       key: 'arrived',
-      label: pending.status === 'propagated' ? 'Stored on an inbox node' : 'Delivered',
+      label: pending.status === 'propagated' ? 'Stored in an Offline Inbox' : 'Delivered',
       sub: pending.status === 'propagated' ? 'Delivery to your device is not confirmed.' : ''
     }
   ];
