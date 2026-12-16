@@ -18,7 +18,7 @@
   <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-map.png"><meta name="twitter:image:alt" content="Ratspeak network map preview from a published snapshot; locations may be approximate.">
   <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="/assets/vendor/maplibre/maplibre-gl.mjs"><link rel="modulepreload" href="/assets/vendor/maplibre/maplibre-gl-shared.mjs">
-  <link rel="stylesheet" href="/assets/vendor/maplibre/maplibre-gl.css?v=6.3.0"><link rel="stylesheet" href="/assets/map.css?v=maplibre-1"><link rel="stylesheet" href="/assets/site/site.css"><link rel="stylesheet" href="/assets/site/pages.css">
+  <link rel="stylesheet" href="/assets/vendor/maplibre/maplibre-gl.css?v=6.3.0"><link rel="stylesheet" href="/assets/map.css?v=notice-1"><link rel="stylesheet" href="/assets/site/site.css"><link rel="stylesheet" href="/assets/site/pages.css">
   <script src="/assets/site/pages.js" defer></script>
   <script src="/assets/site/theme.js" defer></script>
 </head>
@@ -89,6 +89,14 @@
     </div>
 
     <section class="node-detail" id="nodeDetail" aria-live="polite" aria-label="Selected node details" hidden></section>
+    <div class="map-notice-scrim" id="mapNotice" role="dialog" aria-modal="true" aria-labelledby="mapNoticeTitle" aria-describedby="mapNoticeText" hidden>
+        <div class="map-notice">
+            <p class="map-notice-eyebrow"><span class="map-notice-dot" aria-hidden="true"></span>Network upgrade · December 2026</p>
+            <h2 class="map-notice-title" id="mapNoticeTitle">Node count is temporarily low</h2>
+            <p class="map-notice-text" id="mapNoticeText">The network is moving to a new proof-of-work system. Until nodes finish updating, many won't appear here, so the number of opt-in nodes shown is temporarily reduced.</p>
+            <button class="map-notice-ok" id="mapNoticeOk" type="button">Got it</button>
+        </div>
+    </div>
 </main>
   </div>
   <footer class="site-foot">
@@ -108,7 +116,7 @@
         <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
       </div>
   </footer>
-<script type="module" src="/assets/map.js"></script>
+<script type="module" src="/assets/map.js?v=notice-2"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

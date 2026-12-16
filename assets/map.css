@@ -414,6 +414,105 @@ a {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--map-accent) 14%, transparent);
 }
 
+.map-notice-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: color-mix(in srgb, #05081f 52%, transparent);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+:root[data-theme="light"] .map-notice-scrim {
+    background: color-mix(in srgb, #0b1446 28%, transparent);
+}
+
+.map-notice-scrim[hidden] {
+    display: none;
+}
+
+.map-notice {
+    display: grid;
+    gap: 10px;
+    width: min(420px, 100%);
+    padding: 22px 22px 20px;
+    border: 1px solid color-mix(in srgb, var(--map-accent) 45%, var(--map-border));
+    border-radius: 10px;
+    background: var(--map-bg-panel-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), var(--map-shadow);
+}
+
+.map-notice-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: var(--map-accent-strong);
+    font-family: var(--font-code);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.map-notice-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 999px;
+    background: var(--map-accent-strong);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--map-accent) 18%, transparent);
+}
+
+.map-notice-title {
+    margin: 0;
+    color: var(--map-text);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: normal;
+    line-height: 1.25;
+    text-transform: none;
+}
+
+.map-notice-text {
+    margin: 0;
+    color: var(--map-text-soft);
+    font-size: 15px;
+    line-height: 1.55;
+}
+
+.map-notice-ok {
+    justify-self: end;
+    min-height: 38px;
+    margin-top: 6px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--map-accent-strong);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+:root[data-theme="dark"] .map-notice-ok {
+    color: #0b1030;
+}
+
+.map-notice-ok:hover {
+    filter: brightness(1.08);
+}
+
+.map-notice-ok:focus-visible {
+    outline: 2px solid var(--map-text);
+    outline-offset: 2px;
+}
+
 .map-left-stack,
 .node-detail {
     position: absolute;

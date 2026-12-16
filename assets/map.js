@@ -14,6 +14,7 @@ import {
 } from './map-basemap.js';
 
 const API_URL = '/api/map-nodes';
+const NOTICE_KEY = 'ratspeak-map-notice-pow-2026-12';
 // /api/map-nodes is CDN-cached for 60s, so a fresh tab is current; open tabs
 // re-poll every 5 min and pause while hidden (refresh on return).
 const SNAPSHOT_REFRESH_MS = 5 * 60_000;
@@ -171,6 +172,8 @@ const els = {
   kindSelect: document.getElementById('kindFilter'),
   statusSelect: document.getElementById('statusFilter'),
   snapshotStatus: document.getElementById('mapSnapshotStatus'),
+  notice: document.getElementById('mapNotice'),
+  noticeOk: document.getElementById('mapNoticeOk'),
   navbar: document.getElementById('navbar'),
   navHamburger: document.getElementById('navHamburger'),
   navMobileMenu: document.getElementById('navMobileMenu'),
@@ -181,6 +184,7 @@ init();
 
 function init() {
   bindChrome();
+  bindNotice();
   bindControls();
   initMap();
   document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -196,6 +200,28 @@ async function loadInitialSnapshot() {
   state.snapshot = await loadSnapshot();
   applyFilters();
   scheduleSnapshotRefresh();
+}
+
+function bindNotice() {
+  if (!els.notice || !els.noticeOk) return;
+  try {
+    if (localStorage.getItem(NOTICE_KEY)) return;
+  } catch {}
+  // The rest of the map stays inert while the notice is up
+  const behind = [...els.app.children].filter((child) => child !== els.notice);
+  const close = () => {
+    els.notice.hidden = true;
+    behind.forEach((child) => { child.inert = false; });
+    document.removeEventListener('keydown', onKey);
+    try { localStorage.setItem(NOTICE_KEY, '1'); } catch {}
+  };
+  const onKey = (event) => { if (event.key === 'Escape') close(); };
+  els.notice.hidden = false;
+  behind.forEach((child) => { child.inert = true; });
+  els.noticeOk.addEventListener('click', close);
+  els.notice.addEventListener('click', (event) => { if (event.target === els.notice) close(); });
+  document.addEventListener('keydown', onKey);
+  els.noticeOk.focus();
 }
 
 function bindChrome() {
