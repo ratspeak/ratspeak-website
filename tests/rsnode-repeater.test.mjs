@@ -593,7 +593,7 @@ test('a board with no Wi-Fi is not offered Reach it from anywhere, and a setup t
       page.readRsnodeRepeaterForm().remote];
   };
   for (const id of ['rak4631', 'thinknode-m1', 't-echo', 'heltec-t114']) {
-    assert.deepEqual(heard(id), [true, id === 'rak4631', 'Region and Owner over USB', true, false], id);
+    assert.deepEqual(heard(id), [true, id === 'rak4631', 'Region and Owner over USB', false, false], id);
   }
   for (const id of ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3', null]) {
     assert.deepEqual(heard(id), [false, id === 'heltec-wsl-v3', 'Region, Owner, and Wi-Fi over USB', false, true], String(id));

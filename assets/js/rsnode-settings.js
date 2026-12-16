@@ -13,8 +13,10 @@ export const SETTING = Object.freeze({
   txPower: 0x17, preamble: 0x18, syncWord: 0x19, crc: 0x1a, explicitHeader: 0x1b, loraIfacEnabled: 0x1c,
   loraIfacSize: 0x1d, loraIfacKey: 0x1e, peersEnabled: 0x20, peersPort: 0x21, peersMax: 0x22,
   peersIfacEnabled: 0x23, peersIfacSize: 0x24, peersIfacKey: 0x25, uplinkEnabled: 0x28, uplinkHost: 0x29,
-  uplinkPort: 0x2a, uplinkIfacEnabled: 0x2b, uplinkIfacSize: 0x2c, uplinkIfacKey: 0x2d
+  uplinkPort: 0x2a, uplinkIfacEnabled: 0x2b, uplinkIfacSize: 0x2c, uplinkIfacKey: 0x2d, stampCostMax: 0x30
 });
+/** The highest message stamp cost a node makes for its replies; every board has it. */
+export const STAMP_COST = Object.freeze({ min: 8, max: 20 });
 /** WIFI_MODE wire values. */
 export const WIFI_MODES = Object.freeze({ off: 0, join: 1, own: 2 });
 const MODE_NAMES = ['off', 'join', 'own'];
@@ -32,7 +34,7 @@ const HTTP_PORT = 80;
 // The form field an entry's id names.
 const FIELDS = { 0x01: 'wifiMode', 0x02: 'channel', 0x03: 'name', 0x04: 'password', 0x05: 'address', 0x06: 'gateway',
   0x07: 'dns', 0x20: 'peersEnabled', 0x21: 'peersPort', 0x22: 'peersEnabled', 0x28: 'uplinkEnabled', 0x29: 'uplinkHost',
-  0x2a: 'uplinkPort' };
+  0x2a: 'uplinkPort', 0x30: 'stampCostMax' };
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -99,7 +101,9 @@ export function decodeSettings(body) {
       port: map.has(SETTING.peersPort) ? u16(get(SETTING.peersPort)) : PEERS_PORT_DEFAULT,
       max: get(SETTING.peersMax)[0] ?? 2, ifac: ifac(map, SETTING.peersIfacEnabled) },
     uplink: { enabled: get(SETTING.uplinkEnabled)[0] === 1, host: String.fromCharCode(...get(SETTING.uplinkHost)),
-      port: map.has(SETTING.uplinkPort) ? u16(get(SETTING.uplinkPort)) : 0, ifac: ifac(map, SETTING.uplinkIfacEnabled) }
+      port: map.has(SETTING.uplinkPort) ? u16(get(SETTING.uplinkPort)) : 0, ifac: ifac(map, SETTING.uplinkIfacEnabled) },
+    // Null on firmware without the setting.
+    stampCostMax: get(SETTING.stampCostMax)[0] ?? null
   };
 }
 
@@ -111,9 +115,15 @@ export function settingsForm(settings) {
     fixed: !!wifi.address, address: wifi.address ? wifi.address.address : '', netmask: wifi.address ? wifi.address.netmask : '255.255.255.0',
     gateway: wifi.gateway || '', dns: wifi.dns || '',
     peersEnabled: settings.peers.enabled, peersPort: String(settings.peers.port || PEERS_PORT_DEFAULT),
-    uplinkEnabled: settings.uplink.enabled, uplinkHost: settings.uplink.host, uplinkPort: settings.uplink.port ? String(settings.uplink.port) : ''
+    uplinkEnabled: settings.uplink.enabled, uplinkHost: settings.uplink.host, uplinkPort: settings.uplink.port ? String(settings.uplink.port) : '',
+    stampCostMax: settings.stampCostMax === null ? null : String(settings.stampCostMax)
   };
 }
+
+const stampCost = text => {
+  const cost = /^\s*\d{1,2}\s*$/.test(text ?? '') ? Number(text) : NaN;
+  return cost >= STAMP_COST.min && cost <= STAMP_COST.max ? cost : null;
+};
 
 export function parseIpv4(text) {
   const match = /^\s*(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\s*$/.exec(text || '');
@@ -203,6 +213,9 @@ export function checkSettingsForm(form, settings, repeater) {
       if (!parsePort(form.uplinkPort)) return problem('uplinkPort', 'Choose an uplink port from 1 to 65535.');
     }
   }
+  if (settings.stampCostMax !== null && stampCost(form.stampCostMax) === null) {
+    return problem('stampCostMax', `Choose a cost from ${STAMP_COST.min} to ${STAMP_COST.max}.`);
+  }
   return null;
 }
 
@@ -239,6 +252,9 @@ export function settingsChanges(form, settings, repeater) {
       if (parsePort(form.uplinkPort) !== uplink.port) put(SETTING.uplinkPort, be16(parsePort(form.uplinkPort)));
     }
   }
+  if (settings.stampCostMax !== null && stampCost(form.stampCostMax) !== settings.stampCostMax) {
+    put(SETTING.stampCostMax, [stampCost(form.stampCostMax)]);
+  }
   return entries;
 }
 
@@ -259,7 +275,7 @@ const VALUE_TEXT = {
   address: 'The node refused this fixed address.', gateway: 'The node refused this gateway.', dns: 'The node refused this DNS server.',
   peersEnabled: 'The node refused the peer settings.', peersPort: 'The node refused this peer port.',
   uplinkEnabled: 'The node refused the uplink settings.', uplinkHost: 'The node refused this uplink host.',
-  uplinkPort: 'The node refused this uplink port.'
+  uplinkPort: 'The node refused this uplink port.', stampCostMax: 'The node refused this stamp cost.'
 };
 
 /** An Invalid reply's [id, reason] as { field, message }; id 0 is the request as a whole. */
@@ -302,8 +318,9 @@ export async function writeRsnodeSettings(session, entries, mode) {
 }
 
 /** What a saved change did, once the node is back and its STATUS says where Wi-Fi stands. */
-export function settingsSavedMessage(nodeId, settings, status, repeater) {
+export function settingsSavedMessage(nodeId, settings, status, repeater, hasWifi = true) {
   const name = `RNode ${nodeId}`;
+  if (!hasWifi) return `Saved. ${name} restarted with a highest message stamp cost of ${settings.stampCostMax}.`;
   const mode = settings.wifi.mode;
   const wifi = status && status.wifi;
   if (mode === WIFI_MODES.off) return `Saved. ${name} restarted with Wi-Fi off.` + (repeater ? '' : ' Bluetooth is available again.');

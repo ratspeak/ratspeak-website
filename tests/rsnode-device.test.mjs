@@ -1105,7 +1105,7 @@ test('a board with no Wi-Fi shows no Wi-Fi line, and the tools hear of it from t
   for (const board of [0x3a, 0x3f, 0xbf, 0xc0, 0xba]) assert.deepEqual(await wifi(v3, statusReply({ board })), ['Off', true], board.toString(16));
   assert.deepEqual(await wifi(v3, liteStatus({ wifi: [1, 1, 192, 168, 1, 23] })), ['Joined a network · 192.168.1.23', true]);
 
-  // A RAK4631 on the port: the Wi-Fi row goes, and so do the other tools' Wi-Fi parts and the settings panel.
+  // A RAK4631 on the port: the Wi-Fi row goes, and so do the other tools' Wi-Fi parts; settings keep message stamps.
   const port = nodePort(echo, { status: rakStatus({ node: [0, 1, 1, 1, 0] }) });
   const page = await withPanel(port, async page => {
     const { elements } = page.document;
@@ -1114,7 +1114,7 @@ test('a board with no Wi-Fi shows no Wi-Fi line, and the tools hear of it from t
     assert.equal(page.context.rsnodeHeardBoard.id, 'rak4631');
     assert.equal(page.document.wifiOnly.length, 2);
     assert.ok(page.document.wifiOnly.every(part => part.hidden) && page.document.screenOnly.every(part => part.hidden));
-    assert.deepEqual([elements.rsnodeRepeaterMeta.textContent, elements.rsnodeSettings.hidden], ['Region and Owner over USB', true]);
+    assert.deepEqual([elements.rsnodeRepeaterMeta.textContent, elements.rsnodeSettings.hidden], ['Region and Owner over USB', false]);
   });
   // What the tools heard outlives the connection, until a board with Wi-Fi is chosen or read.
   assert.equal(page.context.rsnodeHeardBoard.id, 'rak4631');

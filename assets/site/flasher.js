@@ -1,7 +1,7 @@
 // Flasher engine shared by download.html (handheld installer) and flash.html (advanced flasher). Ported from the live download.html module.
 import { betaRequest, rsnodeBoard, rsnodeBoardForTarget, validateBetaCatalog, verifyBetaDownload, validateBetaManifest } from '/assets/js/rsnode-beta.js';
 import { addRsnodeOwner, parseHash, provisionRsnode, readManagementStatus } from '/assets/js/rsnode-provision.js';
-import { APP_PORT as RSNODE_APP_PORT, WIFI_MODES, checkSettingsForm, readRsnodeSettings, settingsChanges, settingsForm,
+import { APP_PORT as RSNODE_APP_PORT, STAMP_COST, WIFI_MODES, checkSettingsForm, readRsnodeSettings, settingsChanges, settingsForm,
     settingsRadioLines, settingsSavedMessage, writeRsnodeSettings } from '/assets/js/rsnode-settings.js';
 import { REPEATER_PRESETS, checkRepeaterForm, controlRepeater, readRsnodeIdentity, repeaterOwner, repeaterRadioLine, repeaterRegions,
     repeaterSavedMessage, repeaterSettingsForm, repeaterSetupEntries, repeaterSummary, writeRepeaterSetup } from '/assets/js/rsnode-repeater.js';
@@ -4110,12 +4110,16 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     var RSNODE_SETTINGS_FIELDS = { wifiMode: 'rsnodeWifiModeOff', name: 'rsnodeWifiName', password: 'rsnodeWifiPassword',
         channel: 'rsnodeWifiChannel', address: 'rsnodeWifiAddress', netmask: 'rsnodeWifiNetmask', gateway: 'rsnodeWifiGateway',
         dns: 'rsnodeWifiDns', peersEnabled: 'rsnodePeersEnabled', peersPort: 'rsnodePeersPort', uplinkEnabled: 'rsnodeUplinkEnabled',
-        uplinkHost: 'rsnodeUplinkHost', uplinkPort: 'rsnodeUplinkPort' };
+        uplinkHost: 'rsnodeUplinkHost', uplinkPort: 'rsnodeUplinkPort', stampCostMax: 'rsnodeStampCostMax' };
 
-    // Wi-Fi, peers, and the uplink all need Wi-Fi: a board known to have none has nothing to set here.
+    // Every board has the message stamp setting; a board known to have no Wi-Fi is offered only that.
     function updateRsnodeSettingsVisibility() {
         var panel = document.getElementById('rsnodeSettings');
-        if (panel) panel.hidden = !rsnodeToolsUnlocked() || !rsnodeBoardHasWifi(rsnodeHeardBoard);
+        if (panel) panel.hidden = !rsnodeToolsUnlocked();
+        var wifi = rsnodeBoardHasWifi(rsnodeHeardBoard), tab = document.getElementById('rsnodeSettingsTab');
+        if (tab) tab.textContent = wifi ? 'Wi-Fi & Hub' : 'Settings';
+        var meta = document.getElementById('rsnodeSettingsMeta');
+        if (meta) meta.textContent = (wifi ? 'Wi-Fi, peers, uplink, and message stamps' : 'Message stamps') + ' over USB · saving restarts the node';
     }
 
     function rsnodeSettingsField(key) {
@@ -4134,7 +4138,8 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             fixed: checked('rsnodeWifiFixed'), address: value('rsnodeWifiAddress'), netmask: value('rsnodeWifiNetmask'),
             gateway: value('rsnodeWifiGateway'), dns: value('rsnodeWifiDns'),
             peersEnabled: checked('rsnodePeersEnabled'), peersPort: value('rsnodePeersPort'),
-            uplinkEnabled: checked('rsnodeUplinkEnabled'), uplinkHost: value('rsnodeUplinkHost'), uplinkPort: value('rsnodeUplinkPort')
+            uplinkEnabled: checked('rsnodeUplinkEnabled'), uplinkHost: value('rsnodeUplinkHost'), uplinkPort: value('rsnodeUplinkPort'),
+            stampCostMax: value('rsnodeStampCostMax')
         };
     }
 
@@ -4148,8 +4153,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         document.getElementById('rsnodeSettingsRead').classList.toggle('rsnode-beta__button--primary', !node);
         if (!node) return;
         var form = settingsForm(node.settings);
-        document.getElementById('rsnodeSettingsPersona').textContent = 'RNode ' + node.nodeId + (node.repeater
-            ? ' runs as a Repeater. Wi-Fi carries its uplink and the peers it accepts.'
+        document.getElementById('rsnodeSettingsPersona').textContent = 'RNode ' + node.nodeId + (!node.wifi
+            ? (node.repeater ? ' runs as a Repeater.' : ' runs as an RNode.')
+            : node.repeater ? ' runs as a Repeater. Wi-Fi carries its uplink and the peers it accepts.'
             : ' runs as an RNode. Wi-Fi carries the app link: apps connect over TCP port ' + RSNODE_APP_PORT + '.');
         document.querySelectorAll('input[name="rsnodeWifiMode"]').forEach(function(input) { input.checked = input.value === form.wifiMode; });
         var channel = document.getElementById('rsnodeWifiChannel');
@@ -4165,6 +4171,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         document.getElementById('rsnodeUplinkEnabled').checked = form.uplinkEnabled;
         document.getElementById('rsnodeUplinkHost').value = form.uplinkHost;
         document.getElementById('rsnodeUplinkPort').value = form.uplinkPort;
+        var cost = document.getElementById('rsnodeStampCostMax');
+        if (!cost.options.length) for (var k = STAMP_COST.min; k <= STAMP_COST.max; k++) cost.add(new Option(String(k), String(k)));
+        if (form.stampCostMax !== null) cost.value = form.stampCostMax;
         var radio = settingsRadioLines(node.settings);
         document.getElementById('rsnodeSettingsRegion').textContent = radio.region;
         document.getElementById('rsnodeSettingsRadio').textContent = radio.radio;
@@ -4184,7 +4193,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         syncRsnodePort();
         if (!node) return;
         document.getElementById('rsnodeSettingsFields').disabled = !idle;
-        var form = readRsnodeSettingsForm(), mode = form.wifiMode, repeater = node.repeater;
+        var form = readRsnodeSettingsForm(), mode = form.wifiMode, repeater = node.repeater && node.wifi;
         var stored = RSNODE_WIFI_MODE_NAMES[node.settings.wifi.mode];
         // Switching between joining and hosting needs the other network's password; switching back
         // closes an editor that opened itself and is still empty, so the stored password stays.
@@ -4214,7 +4223,10 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         document.getElementById('rsnodeWifiPasswordHelp').textContent = mode === 'own'
             ? '8 to 32 characters. Devices joining the node\'s network need it.'
             : '8 to 32 characters, or empty for an open network.';
-        ['rsnodePeersGroup', 'rsnodeUplinkGroup', 'rsnodeRadioGroup'].forEach(function(id) { document.getElementById(id).hidden = !repeater; });
+        document.getElementById('rsnodeWifiGroup').hidden = !node.wifi;
+        ['rsnodePeersGroup', 'rsnodeUplinkGroup'].forEach(function(id) { document.getElementById(id).hidden = !repeater; });
+        document.getElementById('rsnodeRadioGroup').hidden = !node.repeater;
+        document.getElementById('rsnodeStampsGroup').hidden = node.settings.stampCostMax === null;
         document.getElementById('rsnodePeersPort').disabled = !form.peersEnabled;
         document.getElementById('rsnodeUplinkHost').disabled = !form.uplinkEnabled;
         document.getElementById('rsnodeUplinkPort').disabled = !form.uplinkEnabled;
@@ -4285,9 +4297,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         try {
             if (save) {
                 var form = readRsnodeSettingsForm();
-                var problem = checkSettingsForm(form, before.settings, before.repeater);
+                var problem = checkSettingsForm(form, before.settings, before.repeater && before.wifi);
                 if (problem) throw rsnodeFieldError(rsnodeSettingsField(problem.field), problem.message);
-                entries = settingsChanges(form, before.settings, before.repeater);
+                entries = settingsChanges(form, before.settings, before.repeater && before.wifi);
                 if (!entries.length) {
                     rsnodeSettingsMessage('Nothing to save yet.');
                     return;
@@ -4314,8 +4326,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             if (!status || !status.node) {
                 throw new Error('RNode ' + nodeId + ' did not report USB settings support. Check the connection and use the instructions for its firmware version. The Install action erases the node.');
             }
-            // A node whose STATUS names a board with no Wi-Fi is told so, not shown settings it cannot use.
-            if (!rsnodeBoardHasWifi(status.board && rsnodeBoardForTarget(status.board.board))) {
+            // A board with no Wi-Fi has only the message stamp setting; firmware without it has none here.
+            var wifi = rsnodeBoardHasWifi(status.board && rsnodeBoardForTarget(status.board.board));
+            if (!wifi && (save ? before.settings : await readRsnodeSettings(session) || { stampCostMax: null }).stampCostMax === null) {
                 await leaveRsnode(session);
                 rsnodeSettingsNode = null;
                 renderRsnodeSettings();
@@ -4346,19 +4359,23 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                     if (!await waitForRsnode(session, { timeoutMs: RSNODE_RESUME_MS })) {
                         throw new Error('RNode ' + nodeId + ' saved the settings but did not answer after restarting. Press RESET on the board, then read again.');
                     }
-                    ui.setStatus('Waiting for Wi-Fi…');
-                    status = await waitForRsnodeWifi(session, WIFI_MODES[form.wifiMode], RSNODE_WIFI_WAIT_MS);
+                    if (wifi) {
+                        ui.setStatus('Waiting for Wi-Fi…');
+                        status = await waitForRsnodeWifi(session, WIFI_MODES[form.wifiMode], RSNODE_WIFI_WAIT_MS);
+                    } else {
+                        status = await readRsnodeStatus(session);
+                    }
                 }
             }
             var settings = await readRsnodeSettings(session);
             if (!settings) throw new Error('RNode ' + nodeId + ' did not report its settings.');
             await leaveRsnode(session);
             var repeater = !!(status && status.node ? status.node.repeater : before && before.repeater);
-            rsnodeSettingsNode = { nodeId: nodeId, repeater: repeater, settings: settings };
+            rsnodeSettingsNode = { nodeId: nodeId, repeater: repeater, wifi: wifi, settings: settings };
             renderRsnodeSettings();
             rsnodeSettingsMessage(!save ? 'Showing RNode ' + nodeId + '.' + rsnodePersonaNote(status)
                 : outcome.kind === 'unchanged' ? 'Nothing changed: RNode ' + nodeId + ' already had these settings.'
-                : settingsSavedMessage(nodeId, settings, status, repeater), false, true);
+                : settingsSavedMessage(nodeId, settings, status, repeater, wifi), false, true);
         } catch (error) {
             field = error.field || null;
             if (ui) ui.log('Error: ' + error.message, 'log-red');

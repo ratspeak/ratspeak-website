@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { RSNODE_RESULT, rsnodeScreenless } from '../assets/js/rsnode-device.js';
-import { SETTING, WIFI_MODES, checkSettingsForm, decodeEntries, decodeSettings, encodeEntries, readRsnodeSettings,
+import { SETTING, STAMP_COST, WIFI_MODES, checkSettingsForm, decodeEntries, decodeSettings, encodeEntries, readRsnodeSettings,
   settingsChanges, settingsForm, settingsOutcome, settingsRadioLines, settingsRefusal, settingsSavedMessage,
   writeRsnodeSettings } from '../assets/js/rsnode-settings.js';
 import { rsnodeBoard, rsnodeBoardForTarget } from '../assets/js/rsnode-beta.js';
@@ -49,8 +49,34 @@ test('the ids are rsNode settings.rs ids', () => {
   assert.deepEqual([SETTING.wifiMode, SETTING.wifiChannel, SETTING.wifiName, SETTING.wifiPassword, SETTING.wifiAddress,
     SETTING.wifiGateway, SETTING.wifiDns, SETTING.region, SETTING.frequency, SETTING.txPower, SETTING.loraIfacKey,
     SETTING.peersEnabled, SETTING.peersPort, SETTING.peersMax, SETTING.peersIfacKey, SETTING.uplinkEnabled, SETTING.uplinkHost,
-    SETTING.uplinkPort, SETTING.uplinkIfacKey], [1, 2, 3, 4, 5, 6, 7, 0x10, 0x13, 0x17, 0x1e, 0x20, 0x21, 0x22, 0x25, 0x28, 0x29, 0x2a, 0x2d]);
+    SETTING.uplinkPort, SETTING.uplinkIfacKey, SETTING.stampCostMax],
+  [1, 2, 3, 4, 5, 6, 7, 0x10, 0x13, 0x17, 0x1e, 0x20, 0x21, 0x22, 0x25, 0x28, 0x29, 0x2a, 0x2d, 0x30]);
   assert.deepEqual(WIFI_MODES, { off: 0, join: 1, own: 2 });
+  assert.deepEqual(STAMP_COST, { min: 8, max: 20 });
+});
+
+// Firmware with the highest message stamp cost ends its get with entry 0x30.
+const stamped = (body, cost = 20) => decodeSettings([...body, ...entry(0x30, [cost])]);
+
+test('the highest message stamp cost reads, checks, and saves on its own', () => {
+  assert.equal(fresh.stampCostMax, null);
+  assert.equal(settingsForm(fresh).stampCostMax, null);
+  const node = stamped(FRESH_GET);
+  assert.equal(node.stampCostMax, 20);
+  assert.equal(settingsForm(node).stampCostMax, '20');
+  assert.deepEqual(settingsChanges(form(node), node, false), []);
+  assert.equal(entriesHex(settingsChanges(form(node, { stampCostMax: '16' }), node, false)), '300110');
+  assert.equal(entriesHex(settingsChanges(form(stamped(REPEATER_GET, 12), { stampCostMax: '8' }), stamped(REPEATER_GET, 12), true)), '300108');
+  for (const bad of ['7', '21', '', 'x']) {
+    assert.deepEqual(checkSettingsForm(form(node, { stampCostMax: bad }), node, false),
+      { field: 'stampCostMax', message: 'Choose a cost from 8 to 20.' }, bad);
+  }
+  assert.equal(checkSettingsForm(form(node, { stampCostMax: '8' }), node, false), null);
+  // Firmware without it is never sent one.
+  assert.deepEqual(settingsChanges(form(fresh, { stampCostMax: '16' }), fresh, false), []);
+  assert.deepEqual(settingsRefusal([0x30, 4]), { field: 'stampCostMax', message: 'The node refused this stamp cost.' });
+  assert.equal(settingsSavedMessage('887A', stamped(FRESH_GET, 16), null, true, false),
+    'Saved. RNode 887A restarted with a highest message stamp cost of 16.');
 });
 
 test('a get reads as the node holds it, with secrets only as set or not set', () => {
@@ -327,7 +353,7 @@ test('Save sends the change, follows the restart, waits for Wi-Fi, then shows th
   assert.ok(task.calls.some(call => call[0] === 'message' && call[1] === 'Restarting…'));
   assert.deepEqual(task.calls.filter(call => call[0] === 'message').at(-1),
     ['message', 'Saved. RNode 887A joined “Home” at 192.168.1.50. Apps connect to 192.168.1.50, port 7633.', false, true]);
-  assert.deepEqual(JSON.parse(JSON.stringify(task.context.rsnodeSettingsNode)), { nodeId: '887A', repeater: false, settings: joined });
+  assert.deepEqual(JSON.parse(JSON.stringify(task.context.rsnodeSettingsNode)), { nodeId: '887A', repeater: false, wifi: true, settings: joined });
 });
 
 test('Save stops before writing when the form, the node or another app says no', async () => {
@@ -398,24 +424,29 @@ test('a board with no screen is never told to hold its USB button or look at a h
   assert.equal(task.calls.filter(call => call[0] === 'message').at(-1)[1], 'Showing RNode 887A.');
 });
 
-test('a board with no Wi-Fi has no settings here: the panel is hidden for one, and a node that turns out to be one is told so', async () => {
-  // Known up front, from the picker or the live view's node: the panel is not offered.
-  const panel = { hidden: false };
+test('a board with no Wi-Fi is offered only its message stamp setting, and older firmware none', async () => {
+  // Every board has the panel once the tools are unlocked; a board known to have no Wi-Fi names it Settings.
+  const parts = { rsnodeSettings: { hidden: true }, rsnodeSettingsTab: {}, rsnodeSettingsMeta: {} };
   const context = { state: { device: 'custom', rsnodeInstalled: false }, betaStage: 'ready', isRsnodeSelected: () => true,
-    document: { getElementById: () => panel } };
+    document: { getElementById: id => parts[id] } };
   const { updateRsnodeSettingsVisibility } = pageFunctions(['rsnodeHeardBoard', 'rsnodeToolsUnlocked', 'rsnodeBoardHasWifi',
     'updateRsnodeSettingsVisibility'], context);
-  const hidden = id => {
+  const shown = id => {
     context.rsnodeHeardBoard = id ? rsnodeBoard(id) : null;
     updateRsnodeSettingsVisibility();
-    return panel.hidden;
+    return [parts.rsnodeSettings.hidden, parts.rsnodeSettingsTab.textContent];
   };
-  assert.deepEqual(['rak4631', 'thinknode-m1', 't-echo', 'heltec-t114'].map(hidden), [true, true, true, true]);
-  assert.deepEqual(['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3', null].map(hidden), [false, false, false, false, false, false]);
+  for (const id of ['rak4631', 'thinknode-m1', 't-echo', 'heltec-t114']) assert.deepEqual(shown(id), [false, 'Settings'], id);
+  for (const id of ['heltec-v3', 'heltec-v4', 'heltec-v4-r8', 'heltec-v4-r8-tft', 'heltec-wsl-v3', null]) {
+    assert.deepEqual(shown(id), [false, 'Wi-Fi & Hub'], id);
+  }
+  assert.equal(parts.rsnodeSettingsMeta.textContent, 'Wi-Fi, peers, uplink, and message stamps over USB · saving restarts the node');
+  shown('rak4631');
+  assert.equal(parts.rsnodeSettingsMeta.textContent, 'Message stamps over USB · saving restarts the node');
   context.betaStage = 'locked';
-  assert.equal(hidden('heltec-v4'), true);
+  assert.equal(shown('heltec-v4')[0], true);
 
-  // Not known until the node says which board it is: nothing is written, and the form stays away.
+  // Firmware without the setting on a board with no Wi-Fi: told so, nothing written.
   const nrf = (board, repeater = false) => ({ ...statusOf(repeater, 1), board: { platform: 0x70, mcu: 0x71, board } });
   for (const [target, save] of [[0x51, false], [0x44, false], [0x3c, false], [0xc4, false], [0x51, true]]) {
     const task = settingsTask({ nodeId: '887A', settings: fresh, form: form(fresh, { wifiMode: 'join', name: 'Home', password: '' }),
@@ -427,6 +458,20 @@ test('a board with no Wi-Fi has no settings here: the panel is hidden for one, a
     assert.equal(task.context.rsnodeSettingsNode, null);
     assert.deepEqual(task.calls.filter(call => ['leave', 'render', 'close'].includes(call[0])).map(call => call[0]), ['leave', 'render', 'close']);
   }
+  // Firmware with it: read, then save the cost alone, with no wait for Wi-Fi.
+  const node = stamped(FRESH_GET);
+  let task = settingsTask({ nodeId: '887A', settings: node, status: [nrf(0x51, true)] });
+  await task.runRsnodeSettingsTask(false);
+  assert.deepEqual(JSON.parse(JSON.stringify(task.context.rsnodeSettingsNode)), { nodeId: '887A', repeater: true, wifi: false, settings: node });
+  const saved = stamped(FRESH_GET, 16);
+  task = settingsTask({ nodeId: '887A', settings: saved, outcome: { kind: 'restart', restartMs: 250 },
+    form: form(node, { stampCostMax: '16' }), status: [nrf(0x51, true), nrf(0x51, true)] },
+  { rsnodeSettingsNode: { nodeId: '887A', repeater: true, wifi: false, settings: node } });
+  await task.runRsnodeSettingsTask(true);
+  assert.deepEqual(task.calls.filter(call => call[0] === 'write'), [['write', '300110', 'off']]);
+  assert.ok(!task.calls.some(call => call[0] === 'status' && call[1] === 'Waiting for Wi-Fi…'));
+  assert.deepEqual(task.calls.filter(call => call[0] === 'message').at(-1),
+    ['message', 'Saved. RNode 887A restarted with a highest message stamp cost of 16.', false, true]);
   // A Stick Lite V3 has Wi-Fi and is read like a V3.
   const lite = settingsTask({ nodeId: '887A', settings: fresh, status: [{ ...statusOf(false, 1), board: { platform: 0x80, mcu: 0x81, board: 0xba } }] });
   await lite.runRsnodeSettingsTask(false);
@@ -437,18 +482,18 @@ test('a board with no Wi-Fi has no settings here: the panel is hidden for one, a
 test('Read shows a Repeater as it runs, and the panel sits with the other rsNode tools', async () => {
   const task = settingsTask({ nodeId: 'B44E', settings: repeater, status: [statusOf(true, 0)] });
   await task.runRsnodeSettingsTask(false);
-  assert.deepEqual(JSON.parse(JSON.stringify(task.context.rsnodeSettingsNode)), { nodeId: 'B44E', repeater: true, settings: repeater });
+  assert.deepEqual(JSON.parse(JSON.stringify(task.context.rsnodeSettingsNode)), { nodeId: 'B44E', repeater: true, wifi: true, settings: repeater });
   assert.deepEqual(task.calls.filter(call => call[0] === 'message').at(-1), ['message', 'Showing RNode B44E. The node keeps running as a Repeater.', false, true]);
   assert.match(html, /<details class="flash-cta__repair rsnode-settings" id="rsnodeSettings" name="rsnode-tools" hidden>/);
   const panel = /id="rsnodeSettings"[\s\S]*?id="rsnodeOwner"/.exec(html)[0];
   for (const id of ['rsnodeWifiName', 'rsnodeWifiPassword', 'rsnodeWifiChannel', 'rsnodeWifiAddress', 'rsnodeWifiNetmask', 'rsnodeWifiGateway',
-    'rsnodeWifiDns', 'rsnodePeersEnabled', 'rsnodePeersPort', 'rsnodeUplinkEnabled', 'rsnodeUplinkHost', 'rsnodeUplinkPort']) {
+    'rsnodeWifiDns', 'rsnodePeersEnabled', 'rsnodePeersPort', 'rsnodeUplinkEnabled', 'rsnodeUplinkHost', 'rsnodeUplinkPort', 'rsnodeStampCostMax']) {
     assert.match(panel, new RegExp(`id="${id}"`), id);
   }
   // Every field the codec can name has a control.
   const fields = extract('RSNODE_SETTINGS_FIELDS');
   for (const key of ['wifiMode', 'name', 'password', 'channel', 'address', 'netmask', 'gateway', 'dns', 'peersEnabled', 'peersPort',
-    'uplinkEnabled', 'uplinkHost', 'uplinkPort']) assert.match(fields, new RegExp(`\\b${key}:`), key);
+    'uplinkEnabled', 'uplinkHost', 'uplinkPort', 'stampCostMax']) assert.match(fields, new RegExp(`\\b${key}:`), key);
   // A stored password is never shown: only whether it is set.
   assert.doesNotMatch(extract('renderRsnodeSettings'), /\.value = [^;]*password/i);
   assert.match(panel, /autocomplete="new-password"/);

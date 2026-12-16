@@ -412,7 +412,7 @@
                 <div class="fx-tabs" role="tablist" aria-label="Node tools">
                     <button type="button" class="fx-tab" role="tab" data-panel="rsnodeDevice" aria-controls="rsnodeDevice" aria-selected="true">Live screen</button>
                     <button type="button" class="fx-tab" role="tab" data-panel="rsnodeRepeater" aria-controls="rsnodeRepeater" aria-selected="false" tabindex="-1">Repeater</button>
-                    <button type="button" class="fx-tab" role="tab" data-panel="rsnodeSettings" aria-controls="rsnodeSettings" aria-selected="false" tabindex="-1">Wi-Fi &amp; Hub</button>
+                    <button type="button" class="fx-tab" role="tab" id="rsnodeSettingsTab" data-panel="rsnodeSettings" aria-controls="rsnodeSettings" aria-selected="false" tabindex="-1">Wi-Fi &amp; Hub</button>
                     <button type="button" class="fx-tab" role="tab" data-panel="rsnodeOwner" aria-controls="rsnodeOwner" aria-selected="false" tabindex="-1">Managers</button>
                 </div>
                 <div class="fx-banner" id="rsnodeStampsBanner" role="status" hidden>
@@ -606,7 +606,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
                         rsNode settings
                     </span>
-                    <span class="flash-cta__repair-meta">Wi-Fi, peers, and uplink over USB &middot; saving restarts the node</span>
+                    <span class="flash-cta__repair-meta" id="rsnodeSettingsMeta">Wi-Fi, peers, uplink, and message stamps over USB &middot; saving restarts the node</span>
                     <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
                 </summary>
                 <div class="flash-cta__repair-body">
@@ -614,7 +614,7 @@
                     <form id="rsnodeSettingsForm" novalidate hidden>
                         <fieldset class="rsnode-owner__fields" id="rsnodeSettingsFields">
                             <p class="rsnode-settings__persona" id="rsnodeSettingsPersona"></p>
-                            <fieldset class="rsnode-settings__group">
+                            <fieldset class="rsnode-settings__group" id="rsnodeWifiGroup">
                                 <legend class="rnode-source__label">Wi-Fi</legend>
                                 <div class="rsnode-settings__choices">
                                     <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="off"><span>Off</span></label>
@@ -664,6 +664,14 @@
                                     <label class="rsnode-settings__field" for="rsnodeUplinkPort"><span class="rsnode-settings__label">Port</span>
                                         <input class="rsnode-owner__input" id="rsnodeUplinkPort" type="text" inputmode="numeric" autocomplete="off" placeholder="4242"></label>
                                 </div>
+                            </fieldset>
+                            <fieldset class="rsnode-settings__group" id="rsnodeStampsGroup">
+                                <legend class="rnode-source__label">Message stamps</legend>
+                                <div class="rsnode-settings__grid">
+                                    <label class="rsnode-settings__field" for="rsnodeStampCostMax"><span class="rsnode-settings__label">Highest message stamp cost</span>
+                                        <select class="rnode-variant-select" id="rsnodeStampCostMax" aria-describedby="rsnodeStampCostHelp"></select></label>
+                                </div>
+                                <p class="rsnode-tools__help" id="rsnodeStampCostHelp">The node stamps its replies to managers whose app asks for a stamp, up to this cost. The default is 20.</p>
                             </fieldset>
                             <div class="rsnode-settings__group" id="rsnodeRadioGroup">
                                 <span class="rnode-source__label">Radio</span>
