@@ -19,7 +19,7 @@ const announce = text => { $('demo-status').textContent = text; };
 // Tasks queued before your address changed are dropped; a running one stops touching the page.
 const enqueue = task => { const e = epoch; return (queue = queue.then(() => e === epoch && task(e)).catch(err => console.error(err))); };
 
-/* Hero download: send each visitor to the matching download panel so both apps are visible. */
+/* Hero download: the visitor's platform first, on the download page. */
 const ALSO = {
   macIntel: [t('home.also.macIntel', 'macOS (Intel)'), href('/download.html#desktop')], macSilicon: [t('home.also.macSilicon', 'macOS (Silicon)'), href('/download.html#desktop')],
   mac: ['macOS', href('/download.html#desktop')], windows: [t('home.also.windows', 'Windows'), href('/download.html#desktop')],
@@ -33,7 +33,7 @@ const HERO = {
   windows: {label: t('home.cta.windows', 'Download for Windows'), page: href('/download.html#desktop'), also: ['android', 'iphone', 'more']},
   linux: {label: t('home.cta.linux', 'Download for Linux'), page: href('/download.html#desktop'), also: ['mac', 'windows', 'android', 'iphone', 'more']},
   android: {label: t('home.cta.android', 'Get the Android app'), page: href('/download.html#mobile'), also: ['iphone', 'desktop', 'handhelds']},
-  ios: {label: t('home.cta.download-for-ios', 'Download for iOS'), page: href('/download.html#mobile'), also: ['android', 'desktop', 'handhelds']},
+  ios: {label: t('home.cta.ios', 'Get the iPhone app'), page: href('/download.html#mobile'), also: ['android', 'desktop', 'handhelds']},
 };
 
 function detectDevice() {
@@ -53,10 +53,9 @@ function renderHero(kind) {
   const also = $('hero-also');
   if (!plan || !link || !also) return;
   link.querySelector('.hero-get-label').textContent = plan.label;
-  link.querySelector('.hero-get-arrow').textContent = arrow('→');
-  link.href = plan.page;
-  link.removeAttribute('target');
-  link.removeAttribute('rel');
+  link.querySelector('.hero-get-arrow').textContent = arrow(plan.external ? '↗' : '→');
+  link.href = plan.href || plan.page;
+  if (plan.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
   const links = plan.also.map(key => {
     const a = document.createElement('a');
     [a.textContent, a.href] = ALSO[key];
@@ -69,7 +68,7 @@ function renderHero(kind) {
 const device = detectDevice();
 renderHero(device);
 // The demo's closing chip opens the download page for this device, never a file.
-const downloadPage = HERO[device]?.page || href('/download.html');
+const downloadPage = HERO[device]?.page || href(device === 'ios' ? '/download.html#mobile' : '/download.html');
 if (device === 'macos' && navigator.userAgentData?.getHighEntropyValues) {
   navigator.userAgentData.getHighEntropyValues(['architecture'])
     .then(v => { if (v.architecture === 'x86') renderHero('intelMac'); })

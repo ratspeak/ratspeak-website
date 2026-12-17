@@ -17,7 +17,7 @@ const announce = text => { $('demo-status').textContent = text; };
 // Tasks queued before your address changed are dropped; a running one stops touching the page.
 const enqueue = task => { const e = epoch; return (queue = queue.then(() => e === epoch && task(e)).catch(err => console.error(err))); };
 
-/* Hero download: send each visitor to the matching download panel so both apps are visible. */
+/* Hero download: the visitor's platform first, on the download page. */
 const ALSO = {
   macIntel: ['macOS (Intel)', '/download.html#desktop'], macSilicon: ['macOS (Silicon)', '/download.html#desktop'],
   mac: ['macOS', '/download.html#desktop'], windows: ['Windows', '/download.html#desktop'],
@@ -31,7 +31,7 @@ const HERO = {
   windows: {label: 'Download for Windows', page: '/download.html#desktop', also: ['android', 'iphone', 'more']},
   linux: {label: 'Download for Linux', page: '/download.html#desktop', also: ['mac', 'windows', 'android', 'iphone', 'more']},
   android: {label: 'Get the Android app', page: '/download.html#mobile', also: ['iphone', 'desktop', 'handhelds']},
-  ios: {label: 'Download for iOS', page: '/download.html#mobile', also: ['android', 'desktop', 'handhelds']},
+  ios: {label: 'Get the iPhone app', page: '/download.html#mobile', also: ['android', 'desktop', 'handhelds']},
 };
 
 function detectDevice() {
@@ -51,10 +51,9 @@ function renderHero(kind) {
   const also = $('hero-also');
   if (!plan || !link || !also) return;
   link.querySelector('.hero-get-label').textContent = plan.label;
-  link.querySelector('.hero-get-arrow').textContent = '→';
-  link.href = plan.page;
-  link.removeAttribute('target');
-  link.removeAttribute('rel');
+  link.querySelector('.hero-get-arrow').textContent = plan.external ? '↗' : '→';
+  link.href = plan.href || plan.page;
+  if (plan.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
   const parts = ['Also on: '];
   plan.also.forEach((key, i) => {
     const [text, href] = ALSO[key];
@@ -71,7 +70,7 @@ function renderHero(kind) {
 const device = detectDevice();
 renderHero(device);
 // The demo's closing chip opens the download page for this device, never a file.
-const downloadPage = HERO[device]?.page || '/download.html';
+const downloadPage = HERO[device]?.page || (device === 'ios' ? '/download.html#mobile' : '/download.html');
 if (device === 'macos' && navigator.userAgentData?.getHighEntropyValues) {
   navigator.userAgentData.getHighEntropyValues(['architecture'])
     .then(v => { if (v.architecture === 'x86') renderHero('intelMac'); })
