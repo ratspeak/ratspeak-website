@@ -17,14 +17,7 @@ const announce = text => { $('demo-status').textContent = text; };
 // Tasks queued before your address changed are dropped; a running one stops touching the page.
 const enqueue = task => { const e = epoch; return (queue = queue.then(() => e === epoch && task(e)).catch(err => console.error(err))); };
 
-/* Hero download: the visitor's platform first, a direct release file when GitHub answers. */
-const RELEASE_API = 'https://api.github.com/repos/ratspeak/Ratspeak/releases/latest';
-const RELEASE_ASSET_SUFFIX = {
-  'macos-arm64': '-macos-arm64.dmg', 'macos-x64': '-macos-x64.dmg',
-  'windows-msi': '-windows-x64.msi', 'linux-appimage': '-linux-x86_64.appimage',
-  'android-arm64': '-android-arm64.apk',
-};
-const TESTFLIGHT = 'https://testflight.apple.com/join/AzzW4Jg6';
+/* Hero download: send each visitor to the matching download panel so both apps are visible. */
 const ALSO = {
   macIntel: ['macOS (Intel)', '/download.html#desktop'], macSilicon: ['macOS (Silicon)', '/download.html#desktop'],
   mac: ['macOS', '/download.html#desktop'], windows: ['Windows', '/download.html#desktop'],
@@ -33,12 +26,12 @@ const ALSO = {
   handhelds: ['handhelds', '#devices'], more: ['more', '/download.html'],
 };
 const HERO = {
-  macos: {label: 'Download for macOS', asset: 'macos-arm64', page: '/download.html#desktop', also: ['macIntel', 'windows', 'iphone', 'android', 'more']},
-  intelMac: {label: 'Download for macOS', asset: 'macos-x64', page: '/download.html#desktop', also: ['macSilicon', 'windows', 'iphone', 'android', 'more']},
-  windows: {label: 'Download for Windows', asset: 'windows-msi', page: '/download.html#desktop', also: ['android', 'iphone', 'more']},
-  linux: {label: 'Download for Linux', asset: 'linux-appimage', page: '/download.html#desktop', also: ['mac', 'windows', 'android', 'iphone', 'more']},
-  android: {label: 'Get the Android app', asset: 'android-arm64', page: '/download.html#mobile', also: ['iphone', 'desktop', 'handhelds']},
-  ios: {label: 'Join the iPhone beta', href: TESTFLIGHT, external: true, also: ['android', 'desktop', 'handhelds']},
+  macos: {label: 'Download for macOS', page: '/download.html#desktop', also: ['macIntel', 'windows', 'iphone', 'android', 'more']},
+  intelMac: {label: 'Download for macOS', page: '/download.html#desktop', also: ['macSilicon', 'windows', 'iphone', 'android', 'more']},
+  windows: {label: 'Download for Windows', page: '/download.html#desktop', also: ['android', 'iphone', 'more']},
+  linux: {label: 'Download for Linux', page: '/download.html#desktop', also: ['mac', 'windows', 'android', 'iphone', 'more']},
+  android: {label: 'Get the Android app', page: '/download.html#mobile', also: ['iphone', 'desktop', 'handhelds']},
+  ios: {label: 'Download for iOS', page: '/download.html#mobile', also: ['android', 'desktop', 'handhelds']},
 };
 
 function detectDevice() {
@@ -58,9 +51,10 @@ function renderHero(kind) {
   const also = $('hero-also');
   if (!plan || !link || !also) return;
   link.querySelector('.hero-get-label').textContent = plan.label;
-  link.querySelector('.hero-get-arrow').textContent = plan.external ? '↗' : '→';
-  link.href = plan.href || plan.page;
-  if (plan.external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+  link.querySelector('.hero-get-arrow').textContent = '→';
+  link.href = plan.page;
+  link.removeAttribute('target');
+  link.removeAttribute('rel');
   const parts = ['Also on: '];
   plan.also.forEach((key, i) => {
     const [text, href] = ALSO[key];
@@ -72,25 +66,12 @@ function renderHero(kind) {
   });
   parts.push('.');
   also.replaceChildren(...parts);
-  if (!plan.asset || typeof fetch !== 'function') return;
-  fetch(RELEASE_API, {headers: {Accept: 'application/vnd.github+json'}})
-    .then(r => { if (!r.ok) throw new Error('release lookup'); return r.json(); })
-    .then(release => {
-      const suffix = RELEASE_ASSET_SUFFIX[plan.asset];
-      const asset = (release.assets || []).find(a => {
-        const name = String(a.name || '').toLowerCase();
-        return name.startsWith('ratspeak-') && name.endsWith(suffix) && a.browser_download_url;
-      });
-      // Without a file the button keeps pointing at the matching download panel.
-      if (asset && HERO[kind] === plan) link.href = asset.browser_download_url;
-    })
-    .catch(() => {});
 }
 
 const device = detectDevice();
 renderHero(device);
 // The demo's closing chip opens the download page for this device, never a file.
-const downloadPage = HERO[device]?.page || (device === 'ios' ? '/download.html#mobile' : '/download.html');
+const downloadPage = HERO[device]?.page || '/download.html';
 if (device === 'macos' && navigator.userAgentData?.getHighEntropyValues) {
   navigator.userAgentData.getHighEntropyValues(['architecture'])
     .then(v => { if (v.architecture === 'x86') renderHero('intelMac'); })

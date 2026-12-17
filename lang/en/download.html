@@ -73,40 +73,44 @@
                     <h2 class="dl-spotlight__title" id="dl-title-desktop" data-i18n="dl.apps.desktop">Desktop</h2>
                     <p class="dl-spotlight__lede" data-i18n="dl.apps.ratspeak-for-macos-windows">Ratspeak for macOS, Windows, and Linux.</p>
                     <div class="dl-cta-row" id="dlDesktopCtas">
-                        <a href="https://github.com/ratspeak/Ratspeak/releases/latest" class="nr-btn nr-btn-lg dl-cta-primary" data-ratspeak-release-asset="macos-arm64">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-                            <span class="dl-cta-primary__text">
-                                <span class="dl-cta-primary__line" data-i18n="dl.apps.download-for-macos">Download for macOS</span>
-                                <span class="dl-cta-primary__meta" data-release-meta="Apple Silicon">Apple Silicon</span>
-                            </span>
-                        </a>
-                        <div class="dl-cta-secondary-row">
-                            <a href="https://github.com/ratspeak/Ratspeak/releases/latest" class="nr-btn nr-btn-secondary dl-cta-secondary" data-ratspeak-release-asset="windows-msi" data-i18n="dl.apps.windows">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-                                Windows<span class="dl-cta-meta">.msi</span>
-                            </a>
-                            <a href="https://github.com/ratspeak/Ratspeak/releases/latest" class="nr-btn nr-btn-secondary dl-cta-secondary" data-ratspeak-release-asset="linux-appimage" data-i18n="dl.apps.linux">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.5c-2.21 0-4 1.79-4 4 0 .68.18 1.31.48 1.87C7 8.27 5.5 10.32 5.5 12.7c0 1.4.51 2.69 1.36 3.69-.65.46-1.21 1.16-1.55 2.05-.31.81-.83 1.45-1.49 1.81-.4.21-.4.78-.01 1 .29.16.63.18.94.06l1.92-.74c.42-.16.89.05 1.06.45.18.4.55.66.97.66h6.6c.42 0 .79-.26.97-.66.17-.4.64-.61 1.06-.45l1.92.74c.31.12.65.1.94-.06.39-.22.39-.79-.01-1-.66-.36-1.18-1-1.49-1.81-.34-.89-.9-1.59-1.55-2.05.85-1 1.36-2.29 1.36-3.69 0-2.38-1.5-4.43-2.98-5.33.3-.56.48-1.19.48-1.87 0-2.21-1.79-4-4-4zm-1.5 4c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25zm3 0c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25z"/></svg>
-                                Linux<span class="dl-cta-meta">.AppImage</span>
-                            </a>
+                        <div class="dl-app-switch" role="tablist" aria-label="Choose app" data-i18n-attr="aria-label:dl.apps.choose-app">
+                            <button type="button" class="dl-app-tab" id="dl-app-tab-d-core" data-app-tab="d" data-app="core" role="tab" aria-selected="true" tabindex="0" aria-controls="dlDesktopBody">
+                                <img class="dl-app-tile-icon--sm" src="/lang/assets/site/ratspeak-core-app-icon.svg" alt="" width="32" height="32">
+                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak Core</span><span class="dl-app-tab__sub" data-i18n="dl.apps.network">Network</span></span>
+                            </button>
+                            <button type="button" class="dl-app-tab" id="dl-app-tab-d-ratspeak" data-app-tab="d" data-app="ratspeak" role="tab" aria-selected="false" tabindex="-1" aria-controls="dlDesktopBody">
+                                <img class="dl-app-tile-icon--sm" src="/lang/assets/site/ratspeak-app-icon.svg" alt="" width="32" height="32">
+                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak</span><span class="dl-app-tab__sub" data-i18n="dl.apps.messenger">Messenger</span></span>
+                            </button>
                         </div>
-                        <p class="dl-cta-also" data-i18n="dl.apps.also-intel-mac-dmg">Also: <a href="https://github.com/ratspeak/Ratspeak/releases/latest" data-ratspeak-release-asset="macos-x64">Intel Mac .dmg</a> <a href="https://github.com/ratspeak/Ratspeak/releases/latest">All downloads <span aria-hidden="true">↗</span></a></p>
+                        <div class="dl-cta-body" id="dlDesktopBody" role="tabpanel" aria-labelledby="dl-app-tab-d-core">
+                            <a href="{CORE_MACOS_ARM_DMG}" class="nr-btn nr-btn-lg dl-cta-primary" data-release-repo="core" data-release-asset="macos-arm64">
+                                <img class="dl-app-tile-icon" src="/lang/assets/site/ratspeak-core-app-icon.svg" alt="" width="38" height="38">
+                                <span class="dl-cta-primary__text">
+                                    <span class="dl-cta-primary__line" data-i18n="dl.cta.downloadCoreMac">Download Ratspeak Core for macOS</span>
+                                    <span class="dl-cta-primary__meta" data-release-meta="Apple Silicon">Apple Silicon</span>
+                                </span>
+                            </a>
+                            <div class="dl-cta-secondary-row">
+                                <a href="{CORE_WINDOWS_X64_EXE}" class="nr-btn nr-btn-secondary dl-cta-secondary" data-release-repo="core" data-release-asset="windows-exe" data-i18n="dl.apps.windows">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+                                    Windows<span class="dl-cta-meta">.msi</span>
+                                </a>
+                                <a href="{CORE_LINUX_X64_APPIMAGE}" class="nr-btn nr-btn-secondary dl-cta-secondary" data-release-repo="core" data-release-asset="linux-appimage" data-i18n="dl.apps.linux">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.5c-2.21 0-4 1.79-4 4 0 .68.18 1.31.48 1.87C7 8.27 5.5 10.32 5.5 12.7c0 1.4.51 2.69 1.36 3.69-.65.46-1.21 1.16-1.55 2.05-.31.81-.83 1.45-1.49 1.81-.4.21-.4.78-.01 1 .29.16.63.18.94.06l1.92-.74c.42-.16.89.05 1.06.45.18.4.55.66.97.66h6.6c.42 0 .79-.26.97-.66.17-.4.64-.61 1.06-.45l1.92.74c.31.12.65.1.94-.06.39-.22.39-.79-.01-1-.66-.36-1.18-1-1.49-1.81-.34-.89-.9-1.59-1.55-2.05.85-1 1.36-2.29 1.36-3.69 0-2.38-1.5-4.43-2.98-5.33.3-.56.48-1.19.48-1.87 0-2.21-1.79-4-4-4zm-1.5 4c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25zm3 0c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25z"/></svg>
+                                    Linux<span class="dl-cta-meta">.AppImage</span>
+                                </a>
+                            </div>
+                            <p class="dl-cta-also" data-i18n="dl.apps.also-intel-mac-dmg">Also: <a href="{CORE_MACOS_X64_DMG}" data-release-repo="core" data-release-asset="macos-x64">Intel Mac .dmg</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-all>All downloads <span aria-hidden="true">↗</span></a></p>
+                        </div>
                     </div>
                     <ul class="dl-facts" role="list">
                         <li data-i18n="dl.apps.messages-photos-and-files">Messages, photos, and files, end-to-end encrypted.</li>
                         <li data-i18n="dl.apps.connects-over-the-internet">Connects over the internet, your local network, Bluetooth, or a LoRa radio.</li>
                         <li data-i18n="dl.apps.free-and-open-source">Free and open source, with no sign-up.</li>
                     </ul>
-                    <a href="https://github.com/ratspeak/Ratspeak/releases/latest" class="dl-release-link" data-release-notes="Ratspeak" data-i18n="dl.apps.release-notes">Release notes</a>
+                    <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" class="dl-release-link" data-release-notes="Ratspeak Core" data-i18n="dl.apps.release-notes">Release notes</a>
                 </div>
-                <aside class="dl-next" aria-labelledby="dl-next-desktop">
-                    <h3 class="dl-next__title" id="dl-next-desktop" data-i18n="dl.apps.then-three-steps">Then, three steps</h3>
-                    <ol class="dl-steps">
-                        <li><span class="dl-steps__title" data-i18n="dl.apps.open-it">Open it</span><span class="dl-steps__text"><span data-first-launch="desktop" data-i18n="dl.apps.if-macos-won-t">If macOS won’t open it, go to System Settings → Privacy &amp; Security and choose Open Anyway.</span> <a href="https://docs.ratspeak.org/docs/getting-started/install-and-platform-setup#first-launch-security-warnings" data-first-launch-help data-i18n="dl.apps.first-launch-help">First-launch help <span aria-hidden="true">↗</span></a></span></li>
-                        <li><span class="dl-steps__title" data-i18n="dl.apps.share-your-address">Share your address</span><span class="dl-steps__text" data-i18n="dl.apps.ratspeak-makes-your-address">Ratspeak makes your address on this device. Tap your name or address at the top of the app to share it as a QR code or text.</span><span class="dl-steps__more" data-i18n="dl.apps.new-here-connect-to">New here? Connect to a public server, such as Ruby, and people already on the network show up in Peers.</span></li>
-                        <li><span class="dl-steps__title" data-i18n="dl.apps.say-hi">Say hi</span><span class="dl-steps__text" data-i18n="dl.apps.pick-someone-in-peers">Pick someone in Peers, or add a friend’s address in Contacts, and send a message.</span></li>
-                    </ol>
-                </aside>
             </div>
 
             <div class="dl-spotlight__case" id="dl-case-mobile" data-platform="mobile" role="tabpanel" aria-labelledby="dl-tab-mobile" tabindex="0" hidden>
@@ -114,17 +118,36 @@
                     <h2 class="dl-spotlight__title" id="dl-title-mobile" data-i18n="dl.apps.mobile">Mobile</h2>
                     <p class="dl-spotlight__lede" data-i18n="dl.apps.install-the-android-app">Install the Android app today, or join the iPhone and iPad beta on TestFlight.</p>
                     <div class="dl-cta-row" id="dlMobileCtas">
-                        <a href="https://github.com/ratspeak/Ratspeak/releases/latest" class="nr-btn nr-btn-lg dl-cta-primary" data-ratspeak-release-asset="android-arm64">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-                            <span class="dl-cta-primary__text">
-                                <span class="dl-cta-primary__line" data-i18n="dl.apps.download-android-apk">Download Android APK</span>
-                                <span class="dl-cta-primary__meta" data-release-meta="Most phones" data-i18n="dl.apps.most-phones" data-i18n-attr="data-release-meta:dl.apps.most-phones">Most phones</span>
-                            </span>
-                        </a>
-                        <div class="dl-cta-secondary-row">
-                            <a href="https://testflight.apple.com/join/AzzW4Jg6" class="nr-btn nr-btn-secondary dl-cta-secondary" data-i18n="dl.apps.iphone-and-ipad"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 3 21 12 3 21 3 3" fill="currentColor"/></svg> iPhone and iPad<span class="dl-cta-meta">TestFlight ↗</span></a>
+                        <div class="dl-app-switch" role="tablist" aria-label="Choose app" data-i18n-attr="aria-label:dl.apps.choose-app">
+                            <button type="button" class="dl-app-tab" id="dl-app-tab-m-core" data-app-tab="m" data-app="core" role="tab" aria-selected="true" tabindex="0" aria-controls="dlMobileBody">
+                                <img class="dl-app-tile-icon--sm" src="/lang/assets/site/ratspeak-core-app-icon.svg" alt="" width="32" height="32">
+                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak Core</span><span class="dl-app-tab__sub" data-i18n="dl.apps.network">Network</span></span>
+                            </button>
+                            <button type="button" class="dl-app-tab" id="dl-app-tab-m-ratspeak" data-app-tab="m" data-app="ratspeak" role="tab" aria-selected="false" tabindex="-1" aria-controls="dlMobileBody">
+                                <img class="dl-app-tile-icon--sm" src="/lang/assets/site/ratspeak-app-icon.svg" alt="" width="32" height="32">
+                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak</span><span class="dl-app-tab__sub" data-i18n="dl.apps.messenger">Messenger</span></span>
+                            </button>
                         </div>
-                        <p class="dl-cta-also" data-i18n="dl.apps.also-older-phones-apk">Also: <a href="https://github.com/ratspeak/Ratspeak/releases/latest" data-ratspeak-release-asset="android-armv7">Older phones .apk</a> <a href="https://github.com/ratspeak/Ratspeak/releases/latest" data-ratspeak-release-asset="android-x86_64">x86_64 .apk</a> <a href="https://github.com/ratspeak/Ratspeak/releases/latest">All downloads <span aria-hidden="true">↗</span></a></p>
+                        <div class="dl-cta-body" id="dlMobileBody" role="tabpanel" aria-labelledby="dl-app-tab-m-core">
+                            <div class="dl-cta-pair">
+                                <a href="{CORE_ANDROID_ARM64_APK}" class="nr-btn nr-btn-lg dl-cta-primary" id="dlMobileAndroid" data-release-repo="core" data-release-asset="android-arm64" aria-label="Get Ratspeak Core for Android">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02 1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>
+                                    <span class="dl-cta-primary__text">
+                                        <span class="dl-cta-primary__line" data-i18n="dl.cta.getCore">Get Ratspeak Core</span>
+                                        <span class="dl-cta-primary__meta" data-release-meta="Android 9+">Android 9+</span>
+                                    </span>
+                                </a>
+                            <!-- When iOS launches, swap this <button data-ios-soon> for an <a> using the App Store URLs in NOTES.md. -->
+                                <button type="button" class="nr-btn nr-btn-lg dl-cta-primary" id="dlMobileIos" data-ios-soon aria-label="Get Ratspeak Core for iOS">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                                    <span class="dl-cta-primary__text">
+                                        <span class="dl-cta-primary__line" data-i18n="dl.cta.getCore">Get Ratspeak Core</span>
+                                        <span class="dl-cta-primary__meta" data-i18n="dl.apps.iphone-and-ipad-meta">iPhone and iPad</span>
+                                    </span>
+                                </button>
+                            </div>
+                            <p class="dl-cta-also" data-i18n="dl.apps.also-older-phones-apk">Also: <a href="{CORE_ANDROID_ARMV7_APK}" data-release-repo="core" data-release-asset="android-armv7">Older phones .apk</a> <a href="{CORE_ANDROID_X64_APK}" data-release-repo="core" data-release-asset="android-x86_64">x86_64 .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-all>All downloads <span aria-hidden="true">↗</span></a></p>
+                        </div>
                     </div>
                     <ul class="dl-facts" role="list">
                         <li data-i18n="dl.apps.messages-photos-and-files">Messages, photos, and files, end-to-end encrypted.</li>
@@ -133,14 +156,6 @@
                     </ul>
                     <a href="https://docs.ratspeak.org/docs/getting-started/install-and-platform-setup#android" class="dl-release-link" data-i18n="dl.apps.mobile-setup-guide">Mobile setup guide <span aria-hidden="true">↗</span></a>
                 </div>
-                <aside class="dl-next" aria-labelledby="dl-next-mobile">
-                    <h3 class="dl-next__title" id="dl-next-mobile" data-i18n="dl.apps.then-three-steps">Then, three steps</h3>
-                    <ol class="dl-steps">
-                        <li><span class="dl-steps__title" data-i18n="dl.apps.open-it">Open it</span><span class="dl-steps__text"><span data-first-launch="mobile" data-i18n="dl.apps.open-the-apk-if">Open the APK. If Android blocks it, allow installs from that source, then tap Install.</span> <a href="https://docs.ratspeak.org/docs/getting-started/install-and-platform-setup#first-launch-security-warnings" data-first-launch-help data-i18n="dl.apps.first-launch-help">First-launch help <span aria-hidden="true">↗</span></a></span></li>
-                        <li><span class="dl-steps__title" data-i18n="dl.apps.share-your-address">Share your address</span><span class="dl-steps__text" data-i18n="dl.apps.ratspeak-makes-your-address">Ratspeak makes your address on this device. Tap your name or address at the top of the app to share it as a QR code or text.</span><span class="dl-steps__more" data-i18n="dl.apps.new-here-connect-to">New here? Connect to a public server, such as Ruby, and people already on the network show up in Peers.</span></li>
-                        <li><span class="dl-steps__title" data-i18n="dl.apps.say-hi">Say hi</span><span class="dl-steps__text" data-i18n="dl.apps.pick-someone-in-peers">Pick someone in Peers, or add a friend’s address in Contacts, and send a message.</span></li>
-                    </ol>
-                </aside>
             </div>
 
             <div class="dl-spotlight__case" id="dl-case-tdeck" data-platform="tdeck" role="tabpanel" aria-labelledby="dl-tab-tdeck" tabindex="0" hidden>
@@ -751,6 +766,14 @@
     </div>
 </dialog>
 
+<div class="dl-notice-scrim" id="iosNotice" role="dialog" aria-modal="true" aria-labelledby="iosNoticeTitle" hidden>
+    <div class="dl-notice">
+        <p class="dl-notice-eyebrow" data-i18n="dl.notice.ios-eyebrow"><span class="dl-notice-dot" aria-hidden="true"></span>iPhone &amp; iPad</p>
+        <h2 class="dl-notice-title" id="iosNoticeTitle" data-i18n="dl.notice.ios-soon">iOS is coming <em>very</em> soon.</h2>
+        <button class="dl-notice-ok" id="iosNoticeOk" type="button" data-i18n="dl.notice.got-it">Got it</button>
+    </div>
+</div>
+
 <footer class="site-foot">
     <div class="foot-main">
       <div class="foot-brand">
@@ -759,7 +782,7 @@
       </div>
       <nav class="foot-cols" aria-label="Footer" data-i18n-attr="aria-label:common.foot.footer">
         <div><h2 data-i18n="common.foot.product">Product</h2><ul><li><a href="/lang/en/download.html" aria-current="page" data-i18n="common.nav.download">Download</a></li><li><a href="https://docs.ratspeak.org/" data-i18n="common.foot.docs">Docs<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/lang/en/map.html" data-i18n="common.nav.map">Map</a></li><li><a href="/portal.html" data-i18n="common.foot.holder-portal">Holder portal</a></li></ul></div>
-        <div><h2 data-i18n="common.foot.source">Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak" data-i18n="common.foot.ratspeak-app">Ratspeak app<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld" data-i18n="common.foot.handheld-firmware">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum" data-i18n="common.foot.reticulum-in-rust">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
+        <div><h2 data-i18n="common.foot.source">Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak" data-i18n="common.foot.ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-core" data-i18n="common.foot.ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld" data-i18n="common.foot.handheld-firmware">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum" data-i18n="common.foot.reticulum-in-rust">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
         <div><h2 data-i18n="common.foot.community">Community</h2><ul><li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/community-guidelines.html" data-i18n="common.foot.guidelines">Guidelines</a></li><li><a href="/community.html" data-i18n="common.foot.community-token">Community token</a></li></ul></div>
         <div><h2 data-i18n="common.foot.help-legal">Help &amp; legal</h2><ul><li><a href="/support.html" data-i18n="common.foot.support">Support</a></li><li><a href="/privacy.html" data-i18n="common.foot.privacy">Privacy</a></li><li><a href="/terms.html" data-i18n="common.foot.terms">Terms</a></li></ul></div>
       </nav>
@@ -872,61 +895,102 @@ import { handheldRelease } from '/lang/assets/js/handheld-release.js';
     });
 
     // ── App releases: direct files, version and size ─────────
-    var RELEASES_LATEST = 'https://github.com/ratspeak/Ratspeak/releases/latest';
+    var APPS = {
+        core: {
+            name: 'Ratspeak Core',
+            icon: '/lang/assets/site/ratspeak-core-app-icon.svg',
+            prefix: 'ratspeakcore-',
+            api: 'https://api.github.com/repos/ratspeak/ratspeak-core/releases/latest',
+            releases: 'https://github.com/ratspeak/ratspeak-core/releases/latest',
+            urls: {
+                'macos-arm64': '{CORE_MACOS_ARM_DMG}', 'macos-x64': '{CORE_MACOS_X64_DMG}',
+                'windows-exe': '{CORE_WINDOWS_X64_EXE}',
+                'linux-appimage': '{CORE_LINUX_X64_APPIMAGE}', 'linux-deb': '{CORE_LINUX_AMD64_DEB}',
+                'linux-deb-arm64': '{CORE_LINUX_ARM64_DEB}', 'linux-rpm': '{CORE_LINUX_X64_RPM}',
+                'android-arm64': '{CORE_ANDROID_ARM64_APK}', 'android-armv7': '{CORE_ANDROID_ARMV7_APK}',
+                'android-x86_64': '{CORE_ANDROID_X64_APK}'
+            }
+        },
+        ratspeak: {
+            name: 'Ratspeak',
+            icon: '/lang/assets/site/ratspeak-app-icon.svg',
+            prefix: 'ratspeak-',
+            api: 'https://api.github.com/repos/ratspeak/Ratspeak/releases/latest',
+            releases: 'https://github.com/ratspeak/Ratspeak/releases/latest',
+            urls: {
+                'macos-arm64': '{RATSPEAK_MACOS_ARM_DMG}', 'macos-x64': '{RATSPEAK_MACOS_X64_DMG}',
+                'windows-exe': '{RATSPEAK_WINDOWS_X64_EXE}',
+                'linux-appimage': '{RATSPEAK_LINUX_X64_APPIMAGE}', 'linux-deb': '{RATSPEAK_LINUX_AMD64_DEB}',
+                'linux-deb-arm64': '{RATSPEAK_LINUX_ARM64_DEB}', 'linux-rpm': '{RATSPEAK_LINUX_X64_RPM}',
+                'android-arm64': '{RATSPEAK_ANDROID_ARM64_APK}', 'android-armv7': '{RATSPEAK_ANDROID_ARMV7_APK}',
+                'android-x86_64': '{RATSPEAK_ANDROID_X64_APK}'
+            }
+        }
+    };
     var RELEASE_ASSET_SUFFIX = {
         'macos-arm64': '-macos-arm64.dmg', 'macos-x64': '-macos-x64.dmg',
-        'windows-msi': '-windows-x64.msi', 'windows-exe': '-windows-x64-setup.exe',
+        'windows-exe': '-windows-x64-setup.exe', 'windows-msi': '-windows-x64.msi',
         'linux-appimage': '-linux-x86_64.appimage', 'linux-deb': '-linux-amd64.deb',
         'linux-deb-arm64': '-linux-arm64.deb', 'linux-rpm': '-linux-x86_64.rpm',
         'android-arm64': '-android-arm64.apk', 'android-armv7': '-android-armv7.apk', 'android-x86_64': '-android-x86_64.apk'
     };
-    var RELEASE_API = 'https://api.github.com/repos/ratspeak/Ratspeak/releases/latest';
-    // Null until GitHub answers; button labels stay version-free until then.
-    var appVersion = null;
-    var releaseAssets = null;
+    var releaseState = { core: null, ratspeak: null };
+    var activeApp = 'core';
+    var desktopOs = 'macos';
+    var desktopIntel = false;
 
-    function formatSize(bytes) {
-        return window.RSI18N.size(bytes);
+    function formatSize(bytes) { return window.RSI18N.size(bytes); }
+    function escapeText(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function applyReleaseAssets(root) {
-        root.querySelectorAll('[data-ratspeak-release-asset] [data-release-meta]').forEach(function (meta) {
-            var asset = releaseAssets && releaseAssets[meta.closest('[data-ratspeak-release-asset]').dataset.ratspeakReleaseAsset];
-            meta.textContent = meta.dataset.releaseMeta + (asset && appVersion ? ' · ' + ltr(appVersion) + ' · ' + formatSize(asset.size) : '');
+        root.querySelectorAll('[data-release-repo][data-release-asset]').forEach(function (link) {
+            var repo = link.dataset.releaseRepo;
+            var kind = link.dataset.releaseAsset;
+            var app = APPS[repo] || APPS.core;
+            var state = releaseState[repo];
+            var asset = state && (state.assets[kind] || (kind === 'windows-exe' && state.assets['windows-msi']));
+            var meta = link.querySelector('[data-release-meta]');
+            if (meta) {
+                meta.textContent = ltr(meta.dataset.releaseMeta) + (asset && state.version ? ' · ' + ltr(state.version) + ' · ' + formatSize(asset.size) : '');
+            }
+            link.href = asset ? asset.url : (app.urls[kind] || app.releases);
+            if (asset) link.dataset.releaseResolved = 'true';
+            else link.removeAttribute('data-release-resolved');
         });
-        if (!releaseAssets) return;
-        root.querySelectorAll('[data-ratspeak-release-asset]').forEach(function (link) {
-            var asset = releaseAssets[link.dataset.ratspeakReleaseAsset];
-            if (!asset) return;
-            link.href = asset.url;
-            link.dataset.ratspeakReleaseResolved = 'true';
+        root.querySelectorAll('[data-release-all]').forEach(function (link) {
+            link.href = APPS[activeApp].releases;
         });
     }
 
     function resolveRatspeakReleaseAssets() {
         if (typeof fetch !== 'function') return;
-        // Shared with release-notes.js so the notes dialog reuses this response.
+        // Shared with release-notes.js so the notes dialog reuses these responses.
         var cache = window.ratspeakReleaseCache = window.ratspeakReleaseCache || {};
-        if (!cache[RELEASE_API]) cache[RELEASE_API] = fetch(RELEASE_API, {
-            headers: { Accept: 'application/vnd.github+json' }
-        }).then(function (response) {
-            if (!response.ok) throw new Error('Release lookup failed');
-            return response.json();
-        });
-        cache[RELEASE_API].then(function (release) {
-            if (release.tag_name) appVersion = release.tag_name;
-            releaseAssets = {};
-            (Array.isArray(release.assets) ? release.assets : []).forEach(function (asset) {
-                var name = String(asset.name || '').toLowerCase();
-                if (name.indexOf('ratspeak-') !== 0 || !asset.browser_download_url) return;
-                Object.keys(RELEASE_ASSET_SUFFIX).forEach(function (kind) {
-                    var suffix = RELEASE_ASSET_SUFFIX[kind];
-                    if (name.slice(-suffix.length) === suffix) releaseAssets[kind] = { url: asset.browser_download_url, size: asset.size };
-                });
+        ['core', 'ratspeak'].forEach(function (repo) {
+            var app = APPS[repo];
+            if (!cache[app.api]) cache[app.api] = fetch(app.api, {
+                headers: { Accept: 'application/vnd.github+json' }
+            }).then(function (response) {
+                if (!response.ok) throw new Error('Release lookup failed');
+                return response.json();
             });
-            applyReleaseAssets(document);
-        }).catch(function () {
-            // Version-free labels and release-page links stay.
+            cache[app.api].then(function (release) {
+                var assets = {};
+                (Array.isArray(release.assets) ? release.assets : []).forEach(function (asset) {
+                    var name = String(asset.name || '').toLowerCase();
+                    if (name.indexOf(app.prefix) !== 0 || !asset.browser_download_url) return;
+                    Object.keys(RELEASE_ASSET_SUFFIX).forEach(function (kind) {
+                        var suffix = RELEASE_ASSET_SUFFIX[kind];
+                        if (name.slice(-suffix.length) === suffix) assets[kind] = { url: asset.browser_download_url, size: asset.size };
+                    });
+                });
+                releaseState[repo] = { version: release.tag_name || null, assets: assets };
+                applyReleaseAssets(document);
+            }).catch(function () {
+                // Version-free labels and static links stay.
+            });
         });
     }
 
@@ -941,40 +1005,26 @@ import { handheldRelease } from '/lang/assets/js/handheld-release.js';
         return 'macos';
     }
 
-    // First-launch prompts, as the docs' install guide describes them.
-    var FIRST_LAUNCH = {
-        macos: t('dl.firstLaunch.macos', 'If macOS won’t open it, go to System Settings → Privacy & Security and choose Open Anyway.'),
-        windows: t('dl.firstLaunch.windows', 'If Windows says it protected your PC, choose More info, then Run anyway.'),
-        linux: t('dl.firstLaunch.linux', 'Make the AppImage executable with {cmd}, then run it. The .deb and .rpm install like any other package.', { cmd: ltr('chmod +x') }),
-        android: t('dl.firstLaunch.android', 'Open the APK. If Android blocks it, allow installs from that source, then tap Install.'),
-        ios: t('dl.firstLaunch.ios', 'Install Apple’s TestFlight app, then open the invite link to install Ratspeak.')
+    var desktopBody = document.getElementById('dlDesktopBody');
+    var desktopIcons = {
+        macos: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>',
+        windows: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>',
+        linux: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.5c-2.21 0-4 1.79-4 4 0 .68.18 1.31.48 1.87C7 8.27 5.5 10.32 5.5 12.7c0 1.4.51 2.69 1.36 3.69-.65.46-1.21 1.16-1.55 2.05-.31.81-.83 1.45-1.49 1.81-.4.21-.4.78-.01 1 .29.16.63.18.94.06l1.92-.74c.42-.16.89.05 1.06.45.18.4.55.66.97.66h6.6c.42 0 .79-.26.97-.66.17-.4.64-.61 1.06-.45l1.92.74c.31.12.65.1.94-.06.39-.22.39-.79-.01-1-.66-.36-1.18-1-1.49-1.81-.34-.89-.9-1.59-1.55-2.05.85-1 1.36-2.29 1.36-3.69 0-2.38-1.5-4.43-2.98-5.33.3-.56.48-1.19.48-1.87 0-2.21-1.79-4-4-4zm-1.5 4c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25zm3 0c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25z"/></svg>'
     };
-
-    var desktopRow = document.getElementById('dlDesktopCtas');
-    var desktopIcons = (function () {
-        var svgs = desktopRow.querySelectorAll('svg');
-        return { macos: svgs[0].outerHTML, windows: svgs[1].outerHTML, linux: svgs[2].outerHTML };
-    })();
     var DESKTOP_OS = {
         macos: { name: 'macOS', asset: 'macos-arm64', meta: 'Apple Silicon', short: '.dmg', also: [['macos-x64', t('dl.also.intelMac', 'Intel Mac .dmg')]] },
         intelMac: { name: 'macOS', asset: 'macos-x64', meta: 'Intel', also: [['macos-arm64', 'Apple Silicon .dmg']] },
-        windows: { name: t('dl.os.windows', 'Windows'), asset: 'windows-msi', meta: t('dl.meta.64bit', '64-bit'), short: '.msi', also: [['windows-exe', t('dl.also.setupExe', 'Setup .exe')]] },
+        windows: { name: t('dl.os.windows', 'Windows'), asset: 'windows-exe', meta: t('dl.meta.64bit', '64-bit'), short: '.msi', also: [['windows-exe', t('dl.also.setupExe', 'Setup .exe')]] },
         linux: { name: t('dl.os.linux', 'Linux'), asset: 'linux-appimage', meta: 'x86_64', short: '.AppImage', also: [['linux-deb', '.deb'], ['linux-rpm', '.rpm'], ['linux-deb-arm64', 'arm64 .deb']] }
     };
 
-    function escapeText(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function sizedIcon(svg, size) {
-        return svg.replace(/width="\d+" height="\d+"/, 'width="' + size + '" height="' + size + '"');
-    }
-
     function assetLink(asset, className, html) {
+        var app = APPS[activeApp];
         var link = document.createElement('a');
-        link.href = RELEASES_LATEST;
+        link.href = app.urls[asset] || app.releases;
         if (className) link.className = className;
-        link.dataset.ratspeakReleaseAsset = asset;
+        link.dataset.releaseRepo = activeApp;
+        link.dataset.releaseAsset = asset;
         link.innerHTML = html;
         return link;
     }
@@ -985,57 +1035,165 @@ import { handheldRelease } from '/lang/assets/js/handheld-release.js';
         line.append(t('dl.also.lead', 'Also:') + ' ');
         also.forEach(function (entry) { line.append(assetLink(entry[0], '', entry[1]), ' '); });
         var all = document.createElement('a');
-        all.href = RELEASES_LATEST;
-        all.innerHTML = ' <span aria-hidden="true">' + arrow('↗') + '</span>';
-        all.prepend(t('dl.also.all', 'All downloads'));
+        all.href = APPS[activeApp].releases;
+        all.setAttribute('data-release-all', '');
+        all.innerHTML = ' <span aria-hidden="true">' + arrow('↗') + '</span>'; all.prepend(t('dl.also.all', 'All downloads'));
         line.append(all);
         return line;
     }
 
-    function setFirstLaunch(platform, os) {
-        var text = document.querySelector('[data-first-launch="' + platform + '"]');
-        if (text) text.textContent = FIRST_LAUNCH[os];
-        var help = text && text.parentNode.querySelector('[data-first-launch-help]');
-        if (help) help.hidden = os === 'ios';
-    }
-
     function renderDesktopCtas(os, intel) {
+        desktopOs = os;
+        desktopIntel = !!intel;
+        var app = APPS[activeApp];
         var primary = DESKTOP_OS[os === 'macos' && intel ? 'intelMac' : os];
         var secondary = document.createElement('div');
         secondary.className = 'dl-cta-secondary-row';
         ['macos', 'windows', 'linux'].forEach(function (other) {
             if (other === os) return;
-            var t = DESKTOP_OS[other];
-            secondary.append(assetLink(t.asset, 'nr-btn nr-btn-secondary dl-cta-secondary', sizedIcon(desktopIcons[other], 14) + t.name + '<span class="dl-cta-meta">' + t.short + '</span>'));
+            var item = DESKTOP_OS[other];
+            secondary.append(assetLink(item.asset, 'nr-btn nr-btn-secondary dl-cta-secondary', desktopIcons[other] + item.name + '<span class="dl-cta-meta">' + item.short + '</span>'));
         });
-        desktopRow.replaceChildren(
-            assetLink(primary.asset, 'nr-btn nr-btn-lg dl-cta-primary', sizedIcon(desktopIcons[os], 18) + '<span class="dl-cta-primary__text"><span class="dl-cta-primary__line">' + escapeText(t('dl.cta.downloadFor', 'Download for {os}', { os: primary.name })) + '</span><span class="dl-cta-primary__meta" data-release-meta="' + escapeText(primary.meta) + '">' + escapeText(primary.meta) + '</span></span>'),
+        var primaryHtml = '<img class="dl-app-tile-icon" src="' + app.icon + '" alt="" width="38" height="38">' +
+            '<span class="dl-cta-primary__text"><span class="dl-cta-primary__line">' + escapeText(t('dl.cta.downloadForApp', 'Download {app} for {os}', { app: app.name, os: primary.name })) + '</span>' +
+            '<span class="dl-cta-primary__meta" data-release-meta="' + primary.meta + '">' + primary.meta + '</span></span>';
+        desktopBody.replaceChildren(
+            assetLink(primary.asset, 'nr-btn nr-btn-lg dl-cta-primary', primaryHtml),
             secondary,
             alsoLine(primary.also)
         );
-        setFirstLaunch('desktop', os);
-        applyReleaseAssets(desktopRow);
+        applyReleaseAssets(desktopBody);
     }
 
-    // iPhone visitors get TestFlight first; the APK moves to the secondary row.
-    function presentIphoneFirst() {
-        var row = document.getElementById('dlMobileCtas');
-        var apk = row.querySelector('.dl-cta-primary');
-        var testflight = row.querySelector('a[href*="testflight"]');
-        var appleIcon = testflight.querySelector('svg').outerHTML;
-        var apkIcon = apk.querySelector('svg').outerHTML;
-        apk.href = testflight.href;
-        apk.removeAttribute('data-ratspeak-release-asset');
-        apk.innerHTML = sizedIcon(appleIcon, 18) + '<span class="dl-cta-primary__text"><span class="dl-cta-primary__line">' + escapeText(t('dl.cta.iosBeta', 'Join the iPhone and iPad beta')) + '</span><span class="dl-cta-primary__meta">TestFlight ' + arrow('↗') + '</span></span>';
-        testflight.replaceWith(assetLink('android-arm64', 'nr-btn nr-btn-secondary dl-cta-secondary', sizedIcon(apkIcon, 14) + escapeText(t('dl.os.android', 'Android')) + '<span class="dl-cta-meta">.apk</span>'));
-        row.querySelector('.dl-cta-also').remove();
-        setFirstLaunch('mobile', 'ios');
+    function setApp(which) {
+        activeApp = APPS[which] ? which : 'core';
+        var app = APPS[activeApp];
+        document.querySelectorAll('[data-app-tab]').forEach(function (tab) {
+            var on = tab.dataset.app === activeApp;
+            tab.setAttribute('aria-selected', on ? 'true' : 'false');
+            tab.tabIndex = on ? 0 : -1;
+        });
+        if (desktopBody) desktopBody.setAttribute('aria-labelledby', 'dl-app-tab-d-' + activeApp);
+        var mobileBody = document.getElementById('dlMobileBody');
+        if (mobileBody) mobileBody.setAttribute('aria-labelledby', 'dl-app-tab-m-' + activeApp);
+        document.querySelectorAll('#dlMobileCtas [data-release-repo]').forEach(function (el) {
+            el.dataset.releaseRepo = activeApp;
+        });
+        var mobLabel = t('dl.cta.getApp', 'Get {app}', { app: app.name });
+        var mAnd = document.getElementById('dlMobileAndroid');
+        if (mAnd) {
+            var mAndLine = mAnd.querySelector('.dl-cta-primary__line');
+            if (mAndLine) mAndLine.textContent = mobLabel;
+            mAnd.setAttribute('aria-label', 'Get ' + app.name + ' for Android');
+        }
+        var mIos = document.getElementById('dlMobileIos');
+        if (mIos) {
+            var mIosLine = mIos.querySelector('.dl-cta-primary__line');
+            if (mIosLine) mIosLine.textContent = mobLabel;
+            mIos.setAttribute('aria-label', 'Get ' + app.name + ' for iOS');
+        }
+        var relLink = document.querySelector('#dl-case-desktop .dl-release-link');
+        if (relLink) {
+            relLink.href = app.releases;
+            relLink.dataset.releaseNotes = app.name;
+        }
+        renderDesktopCtas(desktopOs, desktopIntel);
+        applyReleaseAssets(document.getElementById('dlMobileCtas'));
+    }
+
+    document.querySelectorAll('.dl-app-switch').forEach(function (bar) {
+        bar.addEventListener('click', function (e) {
+            var tab = e.target.closest('[data-app-tab]');
+            if (tab) setApp(tab.dataset.app);
+        });
+        bar.addEventListener('keydown', function (e) {
+            if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) === -1) return;
+            var current = e.target.closest('[data-app-tab]');
+            if (!current) return;
+            e.preventDefault();
+            var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-app-tab]'));
+            var idx = tabs.indexOf(current);
+            var next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (idx + 1) % tabs.length;
+            setApp(tabs[next].dataset.app);
+            tabs[next].focus();
+        });
+    });
+
+    // iOS coming-soon popup (mirrors map.html's notice dialog)
+    var iosNotice = document.getElementById('iosNotice');
+    var iosNoticeOk = document.getElementById('iosNoticeOk');
+    var lastNoticeTrigger = null;
+    if (iosNotice && iosNoticeOk) {
+        var noticeBehind = Array.prototype.slice.call(document.body.children).filter(function (child) {
+            return child !== iosNotice && child.tagName !== 'SCRIPT' && child.tagName !== 'STYLE';
+        });
+        var closeIosNotice = function () {
+            iosNotice.hidden = true;
+            noticeBehind.forEach(function (child) { child.inert = false; });
+            document.removeEventListener('keydown', onNoticeKey);
+            if (lastNoticeTrigger && lastNoticeTrigger.isConnected) lastNoticeTrigger.focus({ preventScroll: true });
+            lastNoticeTrigger = null;
+        };
+        var onNoticeKey = function (event) { if (event.key === 'Escape') closeIosNotice(); };
+        var openIosNotice = function (trigger) {
+            lastNoticeTrigger = trigger || document.activeElement;
+            iosNotice.hidden = false;
+            noticeBehind.forEach(function (child) { child.inert = true; });
+            document.addEventListener('keydown', onNoticeKey);
+            iosNoticeOk.focus();
+        };
+        document.addEventListener('click', function (e) {
+            var trigger = e.target.closest && e.target.closest('[data-ios-soon]');
+            if (!trigger) return;
+            e.preventDefault();
+            openIosNotice(trigger);
+        });
+        iosNoticeOk.addEventListener('click', closeIosNotice);
+        iosNotice.addEventListener('click', function (event) { if (event.target === iosNotice) closeIosNotice(); });
+    }
+
+    // On an actual Android or iOS device, show only the single primary button for that OS
+    // and move the alternative OS into the "Also:" line (desktop visitors still see both side by side).
+    function renderMobileForDevice(dev) {
+        var mob = document.getElementById('dlMobileCtas');
+        var pair = mob && mob.querySelector('.dl-cta-pair');
+        var andBtn = document.getElementById('dlMobileAndroid');
+        var iosBtn = document.getElementById('dlMobileIos');
+        var also = mob && mob.querySelector('.dl-cta-also');
+        if (!pair || !andBtn || !iosBtn || !also) return;
+        pair.classList.add('dl-cta-pair--single');
+        if (dev === 'android') {
+            iosBtn.hidden = true;
+            var allLink = also.querySelector('[data-release-all]');
+            if (allLink && !also.querySelector('[data-ios-soon]')) {
+                var iosAlt = document.createElement('a');
+                iosAlt.href = '#ios-soon';
+                iosAlt.setAttribute('data-ios-soon', '');
+                iosAlt.textContent = 'iOS';
+                also.insertBefore(iosAlt, allLink);
+                also.insertBefore(document.createTextNode(' '), allLink);
+            }
+        } else if (dev === 'ios') {
+            andBtn.hidden = true;
+            also.replaceChildren();
+            also.append(t('dl.also.lead', 'Also:') + ' ', assetLink('android-arm64', '', t('dl.os.android', 'Android') + ' .apk'), ' ');
+            var all = document.createElement('a');
+            all.href = APPS[activeApp].releases;
+            all.setAttribute('data-release-all', '');
+            all.innerHTML = ' <span aria-hidden="true">' + arrow('↗') + '</span>'; all.prepend(t('dl.also.all', 'All downloads'));
+            also.append(all);
+        }
     }
 
     var device = detectDevice();
-    if (device === 'ios' || device === 'android') document.body.classList.add('dl-on-phone');
-    if (device === 'ios') presentIphoneFirst();
-    if (device === 'windows' || device === 'linux') renderDesktopCtas(device, false);
+    if (device === 'ios' || device === 'android') {
+        document.body.classList.add('dl-on-phone');
+        renderMobileForDevice(device);
+    }
+    if (device === 'windows' || device === 'linux') desktopOs = device;
+    var initApp = new URLSearchParams(location.search).get('app');
+    if (initApp === 'ratspeak' || initApp === 'core') activeApp = initApp;
+    setApp(activeApp);
     if (device === 'macos' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) {
             if (v.architecture === 'x86') renderDesktopCtas('macos', true);
