@@ -86,6 +86,11 @@
       "statusCode": 308
     },
     {
+      "source": "/zen",
+      "destination": "/zen.html",
+      "statusCode": 308
+    },
+    {
       "source": "/community.html",
       "destination": "/token.html",
       "statusCode": 308

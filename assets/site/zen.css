@@ -1,0 +1,668 @@
+/* Zen of Reticulum: serene editorial sheet laid on the cobalt band.
+   Loaded after site.css and pages.css. Supports both dark (default) and light themes. */
+
+.page-zen {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Razor-thin top reading progress indicator */
+.zen-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+.zen-progress__bar {
+  height: 100%;
+  width: 0;
+  background: var(--cta);
+  opacity: 0.9;
+  transition: width 80ms linear;
+}
+[data-theme="light"] .zen-progress__bar {
+  background: var(--cobalt);
+}
+
+/* ── Atmospheric Cobalt Hero ─────────────────────────────── */
+.zen-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 6.5vw, 96px) var(--pad-x) clamp(136px, 14.5vw, 206px);
+  text-align: center;
+}
+.zen-hero:focus { outline: none; }
+
+.zen-hero__rings {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: min(1320px, 140vw);
+  height: auto;
+  pointer-events: none;
+  color: var(--on-band);
+  opacity: 0.09;
+}
+
+.zen-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.zen-hero__eyebrow {
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--on-band-muted);
+}
+
+.zen-hero__title {
+  margin: 0 auto;
+  font: 400 clamp(50px, 7.6vw, 112px)/0.95 Anton, Impact, sans-serif;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: var(--on-band);
+  text-wrap: balance;
+}
+
+.zen-hero__deck {
+  margin: clamp(18px, 2vw, 26px) auto 0;
+  max-width: 44ch;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.5;
+  color: var(--on-band-muted);
+  text-wrap: balance;
+}
+
+.zen-hero__meta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: clamp(22px, 2.4vw, 30px) 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-band);
+  font-size: var(--t-small);
+  color: var(--on-band-muted);
+}
+.zen-hero__meta a {
+  color: var(--on-band);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-band);
+  padding-bottom: 1px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.zen-hero__meta a:hover {
+  border-bottom-color: var(--cta);
+  color: var(--cta);
+}
+[data-theme="light"] .zen-hero__meta a:hover {
+  border-bottom-color: var(--on-band);
+  color: var(--on-band);
+}
+.zen-hero__sep {
+  opacity: 0.45;
+  user-select: none;
+}
+
+/* Gentle hero entry animation only (prose stays immediately readable on scroll) */
+@media (prefers-reduced-motion: no-preference) {
+  .zen-hero__eyebrow,
+  .zen-hero__title,
+  .zen-hero__deck,
+  .zen-hero__meta {
+    animation: zen-fade-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .zen-hero__eyebrow { animation-delay: 0.05s; }
+  .zen-hero__title   { animation-delay: 0.15s; }
+  .zen-hero__deck    { animation-delay: 0.25s; }
+  .zen-hero__meta    { animation-delay: 0.35s; }
+}
+@keyframes zen-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* ── Centered Editorial Stage with Left Sticky Rail ─────── */
+.zen-stage {
+  position: relative;
+  z-index: 2;
+  width: min(calc(100% - 2 * var(--gutter)), 1340px);
+  margin: calc(-1 * clamp(88px, 10vw, 146px)) auto var(--section-y);
+  display: grid;
+  grid-template-columns: minmax(210px, 1fr) minmax(0, 780px) minmax(210px, 1fr);
+  gap: clamp(28px, 3.2vw, 52px);
+  align-items: start;
+}
+
+/* Left sticky chapter rail — starts below hero band fold, keeps sheet dead-center */
+.zen-rail {
+  position: sticky;
+  top: 28px;
+  justify-self: end;
+  width: 100%;
+  max-width: 224px;
+  padding-top: clamp(112px, 12vw, 170px);
+}
+
+.zen-rail__heading {
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.zen-rail__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-left: 1.5px solid var(--line);
+}
+
+.zen-rail__link {
+  display: grid;
+  grid-template-columns: 4.2ch 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 0 8px 15px;
+  margin-left: -1.5px;
+  border-left: 2.5px solid transparent;
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+.zen-rail__link:hover {
+  color: var(--text);
+  border-left-color: var(--line);
+}
+.zen-rail__num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.85;
+}
+.zen-rail__link[aria-current="true"] {
+  color: var(--text);
+  font-weight: 700;
+  border-left-color: var(--cta);
+}
+.zen-rail__link[aria-current="true"] .zen-rail__num {
+  color: var(--cta);
+  opacity: 1;
+}
+[data-theme="light"] .zen-rail__link[aria-current="true"] {
+  color: var(--cobalt);
+  border-left-color: var(--cobalt);
+}
+[data-theme="light"] .zen-rail__link[aria-current="true"] .zen-rail__num {
+  color: var(--cobalt);
+}
+
+/* ── Elevated Reading Sheet ──────────────────────────────── */
+.zen-sheet {
+  position: relative;
+  min-width: 0;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(32px, 5vw, 72px) clamp(24px, 6vw, 84px) clamp(40px, 5.5vw, 76px);
+  box-shadow: 0 24px 64px rgb(4 10 34 / 0.42), 0 2px 8px rgb(4 10 34 / 0.24);
+}
+[data-theme="light"] .zen-sheet {
+  box-shadow: 0 22px 54px rgb(21 32 74 / 0.11), 0 2px 8px rgb(21 32 74 / 0.05);
+}
+
+/* Subtle top accent bar on the sheet */
+.zen-sheet::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 28px;
+  right: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--cta);
+  opacity: 0.85;
+}
+[data-theme="light"] .zen-sheet::before {
+  background: var(--cta);
+  opacity: 1;
+}
+
+/* Collapsible mobile/tablet chapter jumper */
+.zen-mobile-toc {
+  display: none;
+  margin: 0 0 32px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.zen-mobile-toc summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--text);
+}
+.zen-mobile-toc summary::-webkit-details-marker { display: none; }
+.zen-mobile-toc summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.18s ease;
+}
+.zen-mobile-toc[open] summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+.zen-mobile-toc__list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px 14px;
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 18px;
+}
+.zen-mobile-toc__list a {
+  display: grid;
+  grid-template-columns: 4.2ch 1fr;
+  gap: 6px;
+  align-items: baseline;
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--text);
+  text-decoration: none;
+}
+.zen-mobile-toc__list a:hover { color: var(--text-strong); }
+.zen-mobile-toc__num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* ── Prose Typography ────────────────────────────────────── */
+.zen-prose {
+  max-width: 62ch;
+  margin: 0 auto;
+  font-size: clamp(16.5px, 1.25vw, 18px);
+  line-height: 1.8;
+}
+
+.zen-chapter {
+  scroll-margin-top: 28px;
+}
+.zen-chapter + .zen-chapter {
+  margin-top: clamp(52px, 6vw, 80px);
+  padding-top: clamp(44px, 5vw, 68px);
+  border-top: 1px solid var(--line);
+}
+
+.zen-chapter__head {
+  margin: 0 0 clamp(24px, 2.8vw, 32px);
+}
+
+.zen-chapter__num {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cta);
+}
+[data-theme="light"] .zen-chapter__num {
+  color: var(--cobalt);
+}
+
+.zen-chapter__title {
+  margin: 0;
+  font: 400 clamp(30px, 3.4vw, 44px)/1.05 Anton, Impact, sans-serif;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.zen-chapter__subtitle {
+  margin: 10px 0 0;
+  font-size: clamp(17px, 1.35vw, 19.5px);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.zen-chapter__rule {
+  width: 44px;
+  height: 2px;
+  margin-top: 20px;
+  background: var(--line);
+}
+
+.zen-prose h3 {
+  position: relative;
+  margin: 2.85em 0 1em;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--hairline);
+  font-size: clamp(22px, 1.95vw, 26px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f6f9ff;
+  scroll-margin-top: 28px;
+}
+.zen-prose h3::after {
+  content: "";
+  position: absolute;
+  bottom: -1.5px;
+  left: 0;
+  width: 36px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--cta);
+  opacity: 0.9;
+}
+[data-theme="light"] .zen-prose h3 {
+  color: var(--band-deep);
+}
+[data-theme="light"] .zen-prose h3::after {
+  background: var(--cobalt);
+}
+.zen-chapter__head + h3 {
+  margin-top: 1.8em;
+}
+
+.zen-prose p {
+  margin: 0 0 1.25em;
+  text-wrap: pretty;
+}
+.zen-prose > .zen-chapter > :last-child {
+  margin-bottom: 0;
+}
+
+.zen-prose strong {
+  font-weight: 700;
+  color: #f4f7ff;
+}
+[data-theme="light"] .zen-prose strong {
+  color: #0c1438;
+}
+
+.zen-prose em {
+  font-style: italic;
+}
+
+.zen-prose code {
+  font-family: var(--mono);
+  font-size: 0.83em;
+  padding: 0.14em 0.45em;
+  border-radius: 5px;
+  background: var(--field-soft);
+  border: 1px solid var(--hairline);
+  color: var(--text);
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ── "Consider: The Old Way vs. The Zen Way" Cards ───────── */
+.zen-consider {
+  margin: clamp(26px, 3vw, 38px) 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.zen-consider__kicker {
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.zen-consider__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.zen-way {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.zen-way--old {
+  background: var(--surface-2);
+  border-right: 1px solid var(--hairline);
+}
+
+.zen-way--zen {
+  position: relative;
+  background: var(--surface-raised);
+  box-shadow: inset 3px 0 0 var(--cta);
+}
+[data-theme="light"] .zen-way--zen {
+  background: var(--tint);
+  box-shadow: inset 3px 0 0 var(--cobalt);
+}
+
+.zen-way__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.zen-way--old .zen-way__label {
+  color: var(--muted);
+}
+
+.zen-way--zen .zen-way__label {
+  color: var(--cta);
+}
+[data-theme="light"] .zen-way--zen .zen-way__label {
+  color: var(--cobalt);
+}
+
+.zen-way--zen .zen-way__label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.zen-way__body {
+  margin: 0 !important;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--text);
+}
+.zen-way--old .zen-way__body {
+  color: var(--muted);
+}
+
+.zen-way__body code {
+  font-size: 0.74em;
+  letter-spacing: -0.02em;
+  padding: 0.14em 0.38em;
+}
+
+/* ── Author Signoff & Source Attribution ─────────────────── */
+.zen-signoff {
+  max-width: 62ch;
+  margin: clamp(48px, 5.5vw, 72px) auto 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+
+.zen-signoff__author {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.zen-signoff__source {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.zen-signoff__source a {
+  color: var(--text-strong);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+.zen-signoff__source a:hover {
+  border-bottom-color: currentColor;
+}
+
+.zen-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.zen-top-link:hover {
+  border-color: var(--text-strong);
+  color: var(--text-strong);
+}
+
+/* ── Responsive Breakpoints ──────────────────────────────── */
+@media (max-width: 1220px) {
+  .zen-stage {
+    grid-template-columns: minmax(0, 780px);
+    justify-content: center;
+  }
+  .zen-rail {
+    display: none;
+  }
+  .zen-mobile-toc {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .zen-hero {
+    padding-bottom: 132px;
+  }
+  .zen-sheet {
+    border-radius: 8px;
+    padding: 28px 20px 36px;
+  }
+  .zen-sheet::before {
+    left: 18px;
+    right: 18px;
+  }
+  .zen-mobile-toc__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zen-consider__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .zen-way--old {
+    border-right: 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .zen-way--zen {
+    box-shadow: inset 0 2.5px 0 var(--cta);
+  }
+  [data-theme="light"] .zen-way--zen {
+    box-shadow: inset 0 2.5px 0 var(--cobalt);
+  }
+}
+
+@media print {
+  .topbar,
+  .zen-progress,
+  .zen-rail,
+  .zen-mobile-toc,
+  .zen-top-link,
+  .site-foot {
+    display: none !important;
+  }
+  .zen-hero {
+    background: none !important;
+    color: #000 !important;
+    padding: 0 0 24px !important;
+  }
+  .zen-hero__title,
+  .zen-hero__eyebrow,
+  .zen-hero__deck,
+  .zen-hero__meta {
+    color: #000 !important;
+  }
+  .zen-stage {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .zen-sheet {
+    border: 0;
+    box-shadow: none !important;
+    padding: 0;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .zen-sheet::before { display: none; }
+}
