@@ -159,11 +159,11 @@
                         </div>
                         <div class="dl-cta-body" id="dlMobileBody" role="tabpanel" aria-labelledby="dl-app-tab-m-core">
                             <div class="dl-cta-pair">
-                                <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" class="nr-btn nr-btn-lg dl-cta-primary" id="dlMobileAndroid" data-release-repo="core" data-release-asset="android-arm64" aria-label="Get Ratspeak Core for Android">
+                                <a href="https://play.google.com/store/apps/details?id=org.ratspeak.core" class="nr-btn nr-btn-lg dl-cta-primary" id="dlMobileAndroid" aria-label="Get Ratspeak Core on Google Play">
                                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02 1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>
                                     <span class="dl-cta-primary__text">
                                         <span class="dl-cta-primary__line">Get Ratspeak Core</span>
-                                        <span class="dl-cta-primary__meta" data-release-meta="Android 9+">Android 9+</span>
+                                        <span class="dl-cta-primary__meta">Google Play</span>
                                     </span>
                                 </a>
                             <!-- Once approved, make this an App Store link and drop the notice. -->
@@ -175,7 +175,7 @@
                                     </span>
                                 </button>
                             </div>
-                            <p class="dl-cta-also">Also: <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-armv7">Older phones .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-x86_64">x86_64 .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-all>All downloads <span aria-hidden="true">↗</span></a></p>
+                            <p class="dl-cta-also">Also: <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-arm64">Android .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-armv7">Older phones .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-x86_64">x86_64 .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-all>All downloads <span aria-hidden="true">↗</span></a></p>
                         </div>
                     </div>
                     <ul class="dl-facts" role="list">
@@ -929,14 +929,16 @@ import { handheldRelease } from '/assets/js/handheld-release.js';
             icon: '/assets/site/ratspeak-core-app-icon.svg',
             prefix: 'ratspeakcore-',
             api: 'https://api.github.com/repos/ratspeak/ratspeak-core/releases/latest',
-            releases: 'https://github.com/ratspeak/ratspeak-core/releases/latest'
+            releases: 'https://github.com/ratspeak/ratspeak-core/releases/latest',
+            play: 'https://play.google.com/store/apps/details?id=org.ratspeak.core'
         },
         ratspeak: {
             name: 'Ratspeak',
             icon: '/assets/site/ratspeak-app-icon.svg',
             prefix: 'ratspeak-',
             api: 'https://api.github.com/repos/ratspeak/Ratspeak/releases/latest',
-            releases: 'https://github.com/ratspeak/Ratspeak/releases/latest'
+            releases: 'https://github.com/ratspeak/Ratspeak/releases/latest',
+            play: 'https://play.google.com/store/apps/details?id=org.ratspeak.android'
         }
     };
     var RELEASE_ASSET_SUFFIX = {
@@ -1094,8 +1096,10 @@ import { handheldRelease } from '/assets/js/handheld-release.js';
         if (mAnd) {
             var mAndLine = mAnd.querySelector('.dl-cta-primary__line');
             if (mAndLine) mAndLine.textContent = mobLabel;
-            mAnd.setAttribute('aria-label', 'Get ' + app.name + ' for Android');
+            mAnd.href = app.play;
+            mAnd.setAttribute('aria-label', 'Get ' + app.name + ' on Google Play');
         }
+        document.querySelectorAll('[data-play-link]').forEach(function (el) { el.href = app.play; });
         document.querySelectorAll('[data-ios-app]').forEach(function (el) { el.textContent = app.name; });
         var mIos = document.getElementById('dlMobileIos');
         if (mIos) {
@@ -1187,7 +1191,11 @@ import { handheldRelease } from '/assets/js/handheld-release.js';
         } else if (dev === 'ios') {
             andBtn.hidden = true;
             also.replaceChildren();
-            also.append('Also: ', assetLink('android-arm64', '', 'Android .apk'), ' ');
+            var play = document.createElement('a');
+            play.href = APPS[activeApp].play;
+            play.setAttribute('data-play-link', '');
+            play.textContent = 'Google Play';
+            also.append('Also: ', play, ' ', assetLink('android-arm64', '', 'Android .apk'), ' ');
             var all = document.createElement('a');
             all.href = APPS[activeApp].releases;
             all.setAttribute('data-release-all', '');
