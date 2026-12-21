@@ -712,19 +712,6 @@ html.rn-dialog-open{overflow:hidden;scrollbar-gutter:stable}
 .dl-cta-pair--single{grid-template-columns:minmax(0,1fr)}
 .dl-cta-pair .dl-cta-primary{width:100%;min-width:0;min-height:68px;padding:12px 16px;gap:12px;justify-content:flex-start;text-align:start;margin-bottom:0}
 .dl-cta-pair .dl-cta-primary__line{font-size:15.5px;line-height:1.2}
-.dl-notice-scrim{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:color-mix(in srgb,#05081f 52%,transparent);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
-:root[data-theme="light"] .dl-notice-scrim{background:color-mix(in srgb,#0b1446 28%,transparent)}
-.dl-notice-scrim[hidden]{display:none}
-.dl-notice{display:grid;gap:10px;width:min(420px,100%);padding:22px 22px 20px;border:1px solid color-mix(in srgb,var(--text-strong) 45%,var(--line));border-radius:10px;background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.45),4px 4px 0 var(--shadow-soft)}
-[data-theme="dark"] .dl-notice{background:#0a102e}
-.dl-notice-eyebrow{display:flex;align-items:center;gap:9px;margin:0;color:var(--text-strong);font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.dl-notice-dot{width:7px;height:7px;flex:0 0 7px;border-radius:999px;background:var(--text-strong);box-shadow:0 0 0 4px color-mix(in srgb,var(--text-strong) 18%,transparent)}
-.dl-notice-title{margin:0;color:var(--text);font-family:inherit;font-size:20px;font-weight:700;letter-spacing:normal;line-height:1.25;text-transform:none}
-.dl-notice-title em{font-style:italic}
-.dl-notice-ok{justify-self:end;min-height:38px;margin-top:6px;padding:0 18px;border:0;border-radius:8px;background:var(--text-strong);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
-:root[data-theme="dark"] .dl-notice-ok{color:#0b1030}
-.dl-notice-ok:hover{filter:brightness(1.08)}
-.dl-notice-ok:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 @media(min-width:901px) and (max-width:1320px){
   .dl-cta-pair:not(.dl-cta-pair--single) .dl-cta-primary{padding:12px 10px;gap:8px}
   .dl-cta-pair:not(.dl-cta-pair--single) .dl-cta-primary__line{font-size:14.5px}
