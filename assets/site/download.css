@@ -717,9 +717,11 @@ html.rn-dialog-open{overflow:hidden;scrollbar-gutter:stable}
   .dl-cta-pair:not(.dl-cta-pair--single) .dl-cta-primary__line{font-size:14.5px}
 }
 @media(max-width:520px){
-  .dl-cta-pair{grid-template-columns:minmax(0,1fr)}
-  .dl-cta-pair .dl-cta-primary{justify-content:flex-start;padding:12px 18px;gap:14px;min-height:62px}
-  .dl-cta-pair .dl-cta-primary__line{font-size:16px}
+  .dl-cta-pair--single .dl-cta-primary{padding:12px 18px;gap:14px;min-height:62px}
+  .dl-cta-pair--single .dl-cta-primary__line{font-size:16px}
+  .dl-cta-pair:not(.dl-cta-pair--single){gap:10px}
+  .dl-cta-pair:not(.dl-cta-pair--single) .dl-cta-primary{padding:12px;gap:10px;min-height:62px}
+  .dl-cta-pair:not(.dl-cta-pair--single) .dl-cta-primary__line{font-size:14px}
 }
 @media(max-width:480px){
   .dl-app-tab{padding:10px 8px;gap:8px}
