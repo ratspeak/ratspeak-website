@@ -91,6 +91,41 @@
       "statusCode": 308
     },
     {
+      "source": "/download",
+      "destination": "/download.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/flash",
+      "destination": "/flash.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/map",
+      "destination": "/map.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/support",
+      "destination": "/support.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html",
+      "statusCode": 308
+    },
+    {
+      "source": "/community-guidelines",
+      "destination": "/community-guidelines.html",
+      "statusCode": 308
+    },
+    {
       "source": "/community.html",
       "destination": "/token.html",
       "statusCode": 308
