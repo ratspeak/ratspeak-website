@@ -157,8 +157,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         var action;
         if (isRsnodeSelected()) {
             var version = state.rsnodeMetadata && state.rsnodeMetadata.version;
-            action = rsnodeUpdateChosen() ? 'Update rsNode' : state.rsnodeChoice && state.rsnodeChoice.kind === 'current'
-                ? 'Erase and reinstall' : 'Install rsNode' + (version ? ' ' + version : '');
+            action = rsnodeUpdateChosen() ? 'Update rsNode' : state.rsnodeMode === 'recover' ? 'Erase and install anyway'
+                : state.rsnodeChoice && state.rsnodeChoice.kind === 'current'
+                ? 'Erase and reinstall' : 'Install rsNode' + (version ? ' ' + version : '') + (rsnodeKeepsSettings() ? ' and keep settings' : '');
         } else {
             action = state.customSource === 'upload' ? 'Write to device' : 'Install RNode';
         }
@@ -1568,6 +1569,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
     // ── rsNode Update (CMD_RSNODE BEGIN/CHUNK/FINISH over USB, keeps settings) or Install (esptool, erases) ──
     var rsnodeChecking = false;
+    var rsnodeRecoveryFailed = false;
     var RSNODE_CHECK_MS = 10000;
     var RSNODE_INSTALL_NOTE = 'Install erases the node: identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings. Update requires a compatible package and firmware that supports USB updates.';
     var RSNODE_UF2_NOTE = 'Installing from the file keeps the node\'s identity, managers, Bluetooth pairings, and Repeater settings.';
@@ -1575,6 +1577,16 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
 
     function rsnodeUpdateChosen() {
         return !!(state.rsnodeChoice && state.rsnodeChoice.update && state.rsnodeMode === 'update' && state.rsnodeBundle);
+    }
+
+    // Firmware that cannot take an update: Install writes over it and leaves its settings.
+    function rsnodeKeepsSettings() {
+        return isRsnodeSelected() && !!state.rsnodeChoice && state.rsnodeChoice.kind === 'keep';
+    }
+
+    // The check found a node Install must not erase by accident; only "Erase and install anyway" goes on.
+    function rsnodeInstallBlocked() {
+        return isRsnodeSelected() && !!(state.rsnodeChoice && state.rsnodeChoice.blocked) && state.rsnodeMode !== 'recover';
     }
 
     // What the check found, or a note of its own while it runs or after it fails.
@@ -1597,10 +1609,13 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         var check = document.getElementById('rsnodeUpdateCheck');
         check.disabled = rsnodeChecking || state.flashing || rsnodeOwnerBusy || rsnodeSettingsBusy || rsnodeRepeaterBusy;
         check.textContent = rsnodeChecking ? 'Checking…' : choice ? 'Check again' : 'Check the node';
-        var notice = choice ? { text: choice.message, error: false } : state.rsnodeNotice;
+        var notice = state.rsnodeNotice || (choice ? { text: choice.message, error: !!choice.error } : null);
         var status = document.getElementById('rsnodeUpdateStatus');
         if (status.textContent !== (notice ? notice.text : '')) status.textContent = notice ? notice.text : '';
         status.classList.toggle('is-error', !!(notice && notice.error));
+        var recover = document.getElementById('rsnodeRecover');
+        recover.hidden = !(choice && choice.blocked);
+        recover.disabled = check.disabled || !state.firmwareReady;
         var modes = document.getElementById('rsnodeUpdateModes');
         modes.hidden = !(choice && choice.update && state.rsnodeBundle);
         modes.disabled = state.flashing || rsnodeChecking;
@@ -1615,10 +1630,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             showSerialWarning();
             return;
         }
-        var stage = 'port', session = null, choice = null;
+        var stage = 'port', session = null, choice = null, blocked = null;
         rsnodeUpdateMessage('');
         try {
             await rsnodeToolPortFromUser();
+            rsnodeRecoveryFailed = false;
+            blocked = state.rsnodeChoice && state.rsnodeChoice.blocked ? state.rsnodeChoice : null;
             rsnodeChecking = true;
             state.rsnodeChoice = null;
             state.rsnodeMode = 'install';
@@ -1648,9 +1665,18 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             state.rsnodeChoice = choice;
             state.rsnodeMode = choice.update ? 'update' : 'install';
         } catch (error) {
-            if (stage === 'port' && error.name === 'NotFoundError') rsnodeUpdateMessage('Select the rsNode serial port to check it.');
-            else if (stage === 'download') rsnodeUpdateMessage((error.message || String(error)) + ' Install is still available.', true);
-            else rsnodeUpdateMessage(rsnodePortError(error, stage, 'check again') || error.message || String(error), true);
+            if (stage === 'port' && error.name === 'NotFoundError') {
+                if (!state.rsnodeChoice) rsnodeUpdateMessage('Select the rsNode serial port to check it.');
+            } else if (stage === 'download') {
+                if (state.rsnodeMetadata !== metadata) return;
+                state.rsnodeNotice = null;
+                state.rsnodeChoice = { kind: 'retry', update: false, blocked: true, error: true,
+                    message: 'The update did not download. ' + (error.message || String(error)).replace(/ Try again\.$/, '') + ' Check again to retry.' };
+            } else {
+                // A failed read does not clear what the last one found.
+                if (blocked && state.rsnodeMetadata === metadata) state.rsnodeChoice = blocked;
+                rsnodeUpdateMessage(rsnodePortError(error, stage, 'check again') || error.message || String(error), true);
+            }
         } finally {
             if (session) await closeRnodeSession(session);
             rsnodeChecking = false;
@@ -1659,6 +1685,21 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     }
 
     if (ADVANCED) document.getElementById('rsnodeUpdateCheck').addEventListener('click', checkRsnodeNode);
+    // Deliberate recovery: the same erase confirmation, for a node on the wrong or stuck firmware.
+    async function recoverRsnodeNode() {
+        if (!rsnodeInstallBlocked()) return;
+        state.rsnodeMode = 'recover';
+        try {
+            await window.startFlash();
+        } finally {
+            rsnodeRecoveryFailed = !!state.failure;
+            if (state.flashComplete) state.rsnodeChoice = null;
+            state.rsnodeMode = 'install';
+            updateFlashBtn();
+        }
+    }
+
+    if (ADVANCED) document.getElementById('rsnodeRecover').addEventListener('click', recoverRsnodeNode);
     if (ADVANCED) document.getElementById('rsnodeUpdateModes').addEventListener('change', function(event) {
         if (state.flashing || event.target.name !== 'rsnodeInstallMode') return;
         state.rsnodeMode = event.target.value;
@@ -1729,6 +1770,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 setProgress(98, 'Saving stamps...');
                 await finishRsnodeStamps(session, job, logMessage, null);
             }
+        } catch (error) {
+            if (error.choice) {
+                state.rsnodeChoice = error.choice;
+                state.rsnodeMode = 'install';
+            }
+            throw error;
         } finally {
             if (stamps && stamps.job) stamps.job.cancel();
             await closeRnodeSession(session);
@@ -6064,7 +6111,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         if (isRsnodeSelected() && !state.firmwareReady) return rsnodeFlowNote();
         if (!state.firmwareReady) return state.customSource === 'upload' ? 'Choose a .bin or .zip file.' : 'Choose your board and band.';
         if (state.customSource === 'upload' && state.customOffsetInvalid) return 'Check the flash offset.';
+        if (rsnodeInstallBlocked()) return 'Install is off. Check the node again.';
         if (isRsnodeSelected() && rsnodeUpdateChosen()) return 'Identity, managers, and settings stay. Keep this tab open until the node confirms the update.';
+        if (rsnodeKeepsSettings()) return 'Identity, managers, and settings stay. Keep this tab open until it finishes.';
         return state.connected ? 'Keep this tab open until it finishes.' : 'You\u2019ll choose your USB device next.';
     }
 
@@ -6088,7 +6137,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
         var ready = (state.connected || ADVANCED) && state.firmwareReady && !(ADVANCED && state.customSource === 'upload' && state.customOffsetInvalid);
         if (ADVANCED && !state.flashing) setFlashButtonIdleContent();
 
-        if (ready && !state.flashing && !state.flashComplete && !rsnodeOwnerBusy && !rsnodeSettingsBusy && !rsnodeRepeaterBusy && !rsnodeChecking) {
+        if (ready && !rsnodeInstallBlocked() && !state.flashing && !state.flashComplete && !rsnodeOwnerBusy && !rsnodeSettingsBusy && !rsnodeRepeaterBusy && !rsnodeChecking) {
             btn.className = 'flash-btn flash-btn--ready';
             btn.disabled = false;
         } else {
@@ -6985,6 +7034,7 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
     }
 
     window.startFlash = async function() {
+        if (rsnodeInstallBlocked()) return;
         if (ADVANCED && !state.connected && state.firmwareReady && !state.flashing) {
             if (!await choosePortForInstall()) return;
         }
@@ -7083,7 +7133,17 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 setProgress(5, 'Preparing firmware...');
                 var prepared = await prepareFileArray(logMessage);
                 if (prepared.product === 'rsnode') needsRnodeSetup = false;
-                if (prepared.product !== 'ratspeak-handheld' && !await confirmFactoryInstall(prepared)) {
+                var keepReview = null;
+                if (prepared.product === 'rsnode' && rsnodeKeepsSettings()) {
+                    prepared.installMode = 'keep';
+                    keepReview = {
+                        title: 'Install and keep settings',
+                        intro: 'You are installing rsNode ' + state.rsnodeMetadata.version + ' over the firmware on this node.',
+                        detail: 'Identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings stay.',
+                        action: 'Install'
+                    };
+                }
+                if (prepared.product !== 'ratspeak-handheld' && !await confirmFactoryInstall(prepared, keepReview)) {
                     logMessage('Installation cancelled. No device data was written.', '');
                     setProgress(0, 'Installation cancelled');
                     state.flashing = false;
@@ -7520,7 +7580,9 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             fetchFirmwareFromRelease(DEVICES[state.device]);
             return;
         }
-        window.startFlash();
+        if (!rsnodeInstallBlocked()) window.startFlash();
+        else if (rsnodeRecoveryFailed) recoverRsnodeNode();
+        else checkRsnodeNode();
     });
     document.getElementById('resultPort').addEventListener('click', function() {
         if (state.flashing) return;

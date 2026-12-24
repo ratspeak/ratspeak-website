@@ -104,7 +104,27 @@ test('update outcomes require the exact accepted image and attributable rollback
   assert.equal(outcome(failed, status(failed)), null); // A previous failed attempt is not this attempt.
   assert.equal(outcome(failed, status(failed), true).kind, 'rolled-back');
   assert.equal(outcome({ lastUpdate: { sequence: meta.sequence - 1, running: false } }), null);
+  // A node in RNode mode reports no update record: the trial and the old image back stand in for it.
+  const old = { len: 1500, sha256: 'ab'.repeat(32) };
+  assert.equal(outcome({ image: old }, previous, true).kind, 'rolled-back');
+  assert.equal(outcome({ image: old }), null);
+  assert.equal(outcome({ image: accepted.image }, previous, true), null);
+  assert.equal(outcome({ image: null }, previous, true), null);
+  assert.equal(outcome({ image: old, pending: meta.sequence }, previous, true), null);
   assert.throws(() => outcome({ board: 0xc0 }), error => error.kind === 'uncertain');
+});
+
+test('a Heltec V3 is offered updates only from 1.2.1, the first firmware that survives one', () => {
+  const kind = (release, board = 0x3a) => {
+    const { meta } = bundleFor({ target: [0x80, 0x81, board] });
+    return chooseRsnodeInstall(status({ board, release }), { label: 'Heltec V3' }, meta);
+  };
+  for (const board of [0x3a, 0xba]) {
+    for (const release of ['1.0.0-beta.20261030.2', '1.1.9', '1.2.0', null]) assert.equal(kind(release, board).kind, 'keep', release);
+    for (const release of ['1.2.1', '1.2.10', '1.3.0', '2.0.0']) assert.equal(kind(release, board).kind, 'update', release);
+  }
+  assert.match(kind('1.2.0').message, /^rsNode 1\.2\.0 cannot take updates on this board\. .*settings stay/);
+  assert.equal(kind('1.2.0', 0x3f).kind, 'update');
 });
 
 test('the decision table: unreported USB update support, other board, other key, trial, up to date, update', () => {
@@ -114,12 +134,18 @@ test('the decision table: unreported USB update support, other board, other key,
   assert.equal(unreported.update, false);
   assert.match(unreported.message, /This node did not report support for USB updates\./);
   assert.match(unreported.message, /The Install action erases the node\./);
-  assert.equal(chooseRsnodeInstall(status({ board: 0xbf }), BOARD, meta).message, 'This node is a different board or variant.');
-  assert.equal(chooseRsnodeInstall(status({ keyId: 'ffeeddccbbaa9988' }), BOARD, meta).message, 'This node trusts a different update key.');
+  const mismatch = chooseRsnodeInstall(status({ board: 0xbf }), BOARD, meta);
+  assert.deepEqual({ ...mismatch, message: null }, { kind: 'mismatch', update: false, blocked: true, error: true, message: null });
+  assert.equal(mismatch.message, 'This node runs rsNode for Heltec V4 · R8, not Heltec V4 · R2. Choose Heltec V4 · R8 above, or connect the right node.');
+  assert.match(chooseRsnodeInstall(status({ board: 0x01 }), BOARD, meta).message, /^This node runs rsNode for a different board, not Heltec V4 · R2\./);
+  const otherKey = chooseRsnodeInstall(status({ keyId: 'ffeeddccbbaa9988' }), BOARD, meta);
+  assert.equal(otherKey.kind, 'install');
+  assert.equal(otherKey.blocked, undefined);
+  assert.match(otherKey.message, /different update key.*erases the node\.$/);
   assert.equal(chooseRsnodeInstall(status({ keyId: null }), BOARD, meta).kind, 'install');
   for (const options of [{ trial: true }, { pending: meta.sequence }]) {
-    assert.deepEqual(chooseRsnodeInstall(status(options), BOARD, meta), { kind: 'wait', update: false,
-      message: 'Finishing its last update; try again in a minute.' });
+    assert.deepEqual(chooseRsnodeInstall(status(options), BOARD, meta), { kind: 'wait', update: false, blocked: true,
+      message: 'This node is finishing its last update. Keep it powered and check again in a minute.' });
   }
   for (const sequence of [meta.sequence, meta.sequence + 1]) {
     const choice = chooseRsnodeInstall(status({ sequence, release: meta.version }), BOARD, meta);

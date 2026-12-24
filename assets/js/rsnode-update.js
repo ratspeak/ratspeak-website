@@ -2,6 +2,7 @@
 // (rsNode ADR 0015): CMD_RSNODE BEGIN, CHUNK and FINISH as rsNode's firmware/common/src/usb_board.rs
 // answers them and scripts/rsnode-usb.py upload() sends them.
 import { sha256Hex } from './handheld-release.js';
+import { rsnodeBoardForTarget } from './rsnode-beta.js';
 import { RSNODE_RESULT, readRsnodeStatus, rsnodeCommand, waitForRsnode } from './rsnode-device.js';
 
 export const RSOTA_MANIFEST_LEN = 128;
@@ -33,21 +34,48 @@ export function rsnodeOtaTarget(status) {
   return target ? [target.platform, target.mcu, target.board].map(byte => byte.toString(16).padStart(2, '0')).join(':') : null;
 }
 
+// Heltec V3 firmware before 1.2.1 runs out of stack checking an update's signature and restarts.
+const V3_UPDATES_FROM = [1, 2, 1];
+function cannotTakeUpdates(status) {
+  const running = status.board && rsnodeBoardForTarget(status.board.board);
+  if (!running || !['heltec-v3', 'heltec-wsl-v3'].includes(running.id)) return false;
+  const version = /^(\d+)\.(\d+)\.(\d+)/.exec(status.release || '');
+  if (!version) return true;
+  const behind = V3_UPDATES_FROM.map((part, index) => Number(version[index + 1]) - part).find(difference => difference);
+  return behind < 0;
+}
+
 const updateStaged = status => !!(status.ota && status.ota.trialPending) || status.pendingSequence !== null;
 
 /**
  * Whether the node can take the board's signed update. kind: 'update' (Update primary, Install
- * secondary), 'current' (up to date; Install stays as "Erase and reinstall"), 'wait' or 'install'.
+ * secondary), 'current' (up to date; Install stays as "Erase and reinstall"), 'keep' (Install without
+ * erasing), 'install', or the
+ * blocked 'mismatch' and 'wait', which leave only the separate "Erase and install anyway".
  */
 export function chooseRsnodeInstall(status, board, bundle) {
   const install = message => ({ kind: 'install', update: false, message });
   if (!bundle) return install(`No update package is available for ${board ? board.label : 'this board'}. The Install action erases the node.`);
   if (!status || !status.ota) return install('This node did not report support for USB updates. The Install action erases the node.');
-  if (rsnodeOtaTarget(status) !== bundle.otaTarget) return install('This node is a different board or variant.');
-  if (status.releaseKeyId !== bundle.releaseKeyId) return install('This node trusts a different update key.');
-  if (updateStaged(status)) return { kind: 'wait', update: false, message: 'Finishing its last update; try again in a minute.' };
+  if (rsnodeOtaTarget(status) !== bundle.otaTarget) {
+    const running = status.board && rsnodeBoardForTarget(status.board.board);
+    const chosen = board ? board.label : 'the board you chose';
+    return { kind: 'mismatch', update: false, blocked: true, error: true,
+      message: running ? `This node runs rsNode for ${running.label}, not ${chosen}. Choose ${running.label} above, or connect the right node.`
+        : `This node runs rsNode for a different board, not ${chosen}. Connect the right node or choose its board above.` };
+  }
+  if (updateStaged(status)) {
+    return { kind: 'wait', update: false, blocked: true, message: 'This node is finishing its last update. Keep it powered and check again in a minute.' };
+  }
+  if (status.releaseKeyId !== bundle.releaseKeyId) {
+    return install('This node trusts a different update key, so it cannot take this update. The Install action erases the node.');
+  }
   if (status.ota.acceptedSequence >= bundle.sequence) {
     return { kind: 'current', update: false, message: `Up to date${status.release ? ` with ${status.release}` : ''}.` };
+  }
+  if (cannotTakeUpdates(status)) {
+    return { kind: 'keep', update: false,
+      message: `${status.release ? `rsNode ${status.release}` : 'This firmware'} cannot take updates on this board. Install ${bundle.version} over it: identity, managers, and settings stay, and later versions update normally.` };
   }
   return { kind: 'update', update: true,
     message: `Update ${status.release ? `from ${status.release} ` : ''}to ${bundle.version}. Identity, managers, and settings stay.` };
@@ -71,7 +99,7 @@ export function parseRsnodeBundle(bytes) {
 /** The downloaded .rsota is the catalog's: size, SHA-256, and a manifest naming its target and sequence. */
 export async function verifyRsnodeBundle(bytes, bundle) {
   const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
-  const failed = () => new Error('The update package failed verification. Choose the board again to retry.');
+  const failed = () => new Error('The update package failed verification.');
   if (!bundle || data.length !== bundle.size || await sha256Hex(data) !== bundle.sha256) throw failed();
   let manifest;
   try { manifest = parseRsnodeBundle(data); } catch { throw failed(); }
@@ -175,7 +203,11 @@ export function rsnodeUpdateOutcome(status, bundle, manifest, previous, sawTrial
   const last = status.lastUpdate, before = previous && previous.lastUpdate;
   const rebooted = previous && status.uptimeS !== null && previous.uptimeS !== null && status.uptimeS < previous.uptimeS;
   const newRecord = last && (!before || before.sequence !== last.sequence || before.running !== last.running);
-  if (last && last.sequence === bundle.sequence && !last.running && (sawTrial || rebooted || newRecord)) {
+  const recorded = last && last.sequence === bundle.sequence && !last.running && (sawTrial || rebooted || newRecord);
+  // A node in RNode mode reports no update record; the trial seen and another image running say the same.
+  const reverted = sawTrial && previous?.ota && status.ota.acceptedSequence === previous.ota.acceptedSequence &&
+    status.image && status.image.sha256 !== manifest.imageSha256;
+  if (recorded || reverted) {
     const release = status.release || previous?.release || 'its previous firmware';
     return { kind: 'rolled-back', release: status.release,
       message: `The update did not start correctly; the node went back to ${release}.` };

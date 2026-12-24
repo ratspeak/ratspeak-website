@@ -493,7 +493,7 @@ test('rsNode flash checks session, chip and capacity before writing, and uploade
   const end = html.indexOf('function isRnodeReconnectSetupIssue', start);
   const flash = html.slice(start, end);
   assert.ok(flash.indexOf('await esploader.getFlashSize()') < flash.indexOf('await esploader.writeFlash('));
-  assert.ok(flash.indexOf("prepared.product === 'rsnode') needsRnodeSetup = false") < flash.indexOf('confirmFactoryInstall(prepared)'));
+  assert.ok(flash.indexOf("prepared.product === 'rsnode') needsRnodeSetup = false") < flash.indexOf('confirmFactoryInstall(prepared, keepReview)'));
   assert.match(flash, /prepared\.product === 'rsnode' && isRsnodeSelected\(\)/);
   assert.match(flash, /flashKiB !== expectedKiB/);
   assert.match(html, /prepared\.product === 'rsnode' && rsnodeNeedsVariant\(prepared\.board\) && !isRsnodeSelected\(\)/);
@@ -539,6 +539,11 @@ test('Update sends the signed bundle over USB and never runs esptool or erases; 
   const flash = html.slice(start, html.indexOf('function isRnodeReconnectSetupIssue', start));
   assert.ok(flash.indexOf('rsnodeUpdateChosen()') < flash.indexOf('loadEsptool()'));
   assert.match(extractFunction('shouldEraseBeforeFlash'), /installMode === 'factory'/);
+  // Only a node whose firmware cannot take updates is written without the erase.
+  const erases = vm.runInNewContext('(' + extractFunction('shouldEraseBeforeFlash') + ')', { state: { eraseAll: false } });
+  assert.equal(erases({ product: 'rsnode', installMode: 'factory' }), true);
+  assert.equal(erases({ product: 'rsnode', installMode: 'keep' }), false);
+  assert.match(flash, /prepared\.product === 'rsnode' && rsnodeKeepsSettings\(\)\) \{\s+prepared\.installMode = 'keep';/);
   assert.match(extractFunction('confirmFactoryInstall'), /review \? review\.title : 'Erase and install'/);
 });
 
@@ -547,14 +552,14 @@ test('the pane offers Update only for a board with an update, and the flash butt
   const element = id => elements[id] ||= { id, hidden: false, disabled: false, textContent: '', innerHTML: '',
     classList: { toggle() {} } };
   const radios = ['update', 'install'].map(value => ({ value, checked: false }));
-  const state = { flashing: false, rsnodeMetadata: { id: 'heltec-v4', label: 'Heltec V4 · R2' }, rsnodeChoice: null,
+  const state = { flashing: false, firmwareReady: true, rsnodeMetadata: { id: 'heltec-v4', label: 'Heltec V4 · R2' }, rsnodeChoice: null,
     rsnodeMode: 'install', rsnodeBundle: null };
   const context = { state, betaStage: 'ready', rsnodeChecking: false, rsnodeOwnerBusy: false, rsnodeSettingsBusy: false, rsnodeRepeaterBusy: false,
     FLASH_ICON_HTML: '', isRsnodeSelected: () => true, ADVANCED: true,
     document: { getElementById: element, querySelectorAll: () => radios } };
   const constant = name => new RegExp(`var ${name} = '(?:[^'\\\\]|\\\\.)*';`).exec(html)[0];
   const source = [constant('RSNODE_INSTALL_NOTE'), constant('RSNODE_UPDATE_NOTE'),
-    ...['rsnodeUpdateChosen', 'flashButtonLabel', 'advancedButtonLabel', 'setFlashButtonIdleContent', 'renderRsnodeUpdate'].map(extractFunction),
+    ...['rsnodeUpdateChosen', 'rsnodeKeepsSettings', 'flashButtonLabel', 'advancedButtonLabel', 'setFlashButtonIdleContent', 'renderRsnodeUpdate'].map(extractFunction),
     '({ renderRsnodeUpdate })'].join('\n');
   const { renderRsnodeUpdate } = vm.runInNewContext(source, context);
   element('flashBtn').textContent = 'Flash rsNode';
@@ -571,6 +576,8 @@ test('the pane offers Update only for a board with an update, and the flash butt
   state.rsnodeNotice = { text: 'Select the rsNode serial port to check it.', error: false };
   renderRsnodeUpdate();
   assert.equal(elements.rsnodeUpdateStatus.textContent, 'Select the rsNode serial port to check it.');
+  assert.equal(elements.rsnodeRecover.hidden, true);
+  state.rsnodeNotice = null;
   Object.assign(state, { rsnodeChoice: { kind: 'update', update: true, message: 'Update to 1.0.0-beta.20261102.1.' }, rsnodeMode: 'update',
     rsnodeBundle: { bytes: new Uint8Array(1) } });
   renderRsnodeUpdate();
@@ -591,4 +598,105 @@ test('the pane offers Update only for a board with an update, and the flash butt
   renderRsnodeUpdate();
   assert.equal(elements.rsnodeUpdateModes.hidden, true);
   assert.equal(elements.flashBtn.textContent, 'Erase and reinstall \u2192');
+});
+
+// The page's check, recovery and retry code against a stub node, picker and installer.
+function installGuard({ choices = [], download = async () => new ArrayBuffer(1), open = async () => ({}) } = {}) {
+  const elements = {};
+  const element = id => elements[id] ||= { id, hidden: false, disabled: false, textContent: '', className: '',
+    classList: { toggle() {}, remove() {} }, addEventListener() {} };
+  const update = { version: '1.2.1' };
+  const state = { flashing: false, flashComplete: false, firmwareReady: true, connected: true, failure: null, port: {},
+    rsnodeMetadata: { id: 'heltec-v4', label: 'Heltec V4 · R2', version: '1.2.1', update }, rsnodeChoice: null, rsnodeNotice: null,
+    rsnodeMode: 'install', rsnodeBundle: null };
+  const installs = [];
+  const context = { ADVANCED: true, state, betaStage: 'ready', navigator: { serial: {} }, isRsnodeSelected: () => true,
+    rsnodeChecking: false, rsnodeRecoveryFailed: false, rsnodeOwnerBusy: false, rsnodeSettingsBusy: false, rsnodeRepeaterBusy: false,
+    RNODE_REPAIR_SETTLE_MS: 0, RSNODE_CHECK_MS: 0, updateFlashFlow() { context.renderRsnodeUpdate(); },
+    rsnodeToolPortFromUser: async () => state.port, rsnodeOtherPorts: async () => [], openRnodeSerialPort: open,
+    createRnodeSession: () => ({}), closeRnodeSession: async () => {}, readRsnodeStatus: async () => ({}),
+    waitForRsnode: async () => choices[0] !== null, chooseRsnodeInstall: () => choices.shift(),
+    betaRequest: download, verifyRsnodeBundle: async () => {},
+    window: { startFlash: async () => {
+      if (context.rsnodeInstallBlocked()) return;
+      installs.push(state.rsnodeMode);
+      state.failure = null;
+      if (context.fail) state.failure = {};
+    } },
+    document: { getElementById: element, querySelectorAll: () => [] } };
+  const constants = ['RSNODE_INSTALL_NOTE', 'RSNODE_UPDATE_NOTE'].map(name => new RegExp(`var ${name} = '(?:[^'\\\\]|\\\\.)*';`).exec(html)[0]);
+  vm.runInNewContext([...constants, ...['rsnodeUpdateChosen', 'rsnodeKeepsSettings', 'rsnodeInstallBlocked', 'rsnodeUpdateMessage', 'rsnodePortError', 'flashButtonLabel',
+    'advancedButtonLabel', 'setFlashButtonIdleContent', 'renderRsnodeUpdate', 'updateFlashBtn', 'checkRsnodeNode', 'recoverRsnodeNode']
+    .map(extractFunction)].join('\n'), context);
+  return { context, state, elements, installs };
+}
+
+const MISMATCH = { kind: 'mismatch', update: false, blocked: true, error: true, message: 'Wrong board.' };
+const WAITING = { kind: 'wait', update: false, blocked: true, message: 'Finishing.' };
+
+test('a wrong board or an unfinished update turns Install off; only the named recovery goes on', async () => {
+  for (const choice of [MISMATCH, WAITING]) {
+    const { context, state, elements, installs } = installGuard({ choices: [choice] });
+    context.updateFlashBtn();
+    assert.equal(elements.flashBtn.disabled, false);
+    assert.equal(elements.rsnodeRecover.hidden, true);
+    await context.checkRsnodeNode();
+    assert.equal(elements.flashBtn.disabled, true);
+    assert.equal(elements.rsnodeUpdateStatus.textContent, choice.message);
+    assert.equal(elements.rsnodeUpdateCheck.textContent, 'Check again');
+    assert.equal(elements.rsnodeUpdateCheck.disabled, false);
+    assert.equal(elements.rsnodeRecover.hidden, false);
+    await context.window.startFlash();
+    assert.deepEqual(installs, []);
+    await context.recoverRsnodeNode();
+    assert.deepEqual(installs, ['recover']);
+    // A cancelled recovery leaves Install off.
+    assert.equal(state.rsnodeMode, 'install');
+    assert.equal(elements.flashBtn.disabled, true);
+    context.fail = true;
+    await context.recoverRsnodeNode();
+    assert.equal(context.rsnodeRecoveryFailed, true);
+  }
+});
+
+test('a failed recheck keeps Install off, a clean one turns it on, and a quiet node can still be installed', async () => {
+  let busy = false;
+  const { context, state, elements } = installGuard({ choices: [MISMATCH, { kind: 'current', update: false, message: 'Up to date.' }],
+    open: async () => { if (busy) throw new Error('busy'); return {}; } });
+  await context.checkRsnodeNode();
+  busy = true;
+  await context.checkRsnodeNode();
+  assert.equal(elements.flashBtn.disabled, true);
+  assert.match(elements.rsnodeUpdateStatus.textContent, /^Could not open the serial port\./);
+  busy = false;
+  await context.checkRsnodeNode();
+  assert.equal(elements.flashBtn.disabled, false);
+  assert.equal(elements.rsnodeRecover.hidden, true);
+  const quiet = installGuard({ choices: [null] });
+  await quiet.context.checkRsnodeNode();
+  assert.equal(quiet.state.rsnodeChoice.kind, 'install');
+  assert.equal(quiet.elements.flashBtn.disabled, false);
+  assert.equal(state.rsnodeMode, 'install');
+});
+
+test('a failed update download asks for another check and never points to Install', async () => {
+  const offered = { kind: 'update', update: true, message: 'Update.' };
+  let fail = true;
+  const { context, state, elements } = installGuard({ choices: [offered, offered],
+    download: async () => { if (fail) throw new Error('The beta could not be loaded. Try again.'); return new ArrayBuffer(1); } });
+  await context.checkRsnodeNode();
+  assert.match(elements.rsnodeUpdateStatus.textContent, /^The update did not download\. .*Check again to retry\.$/);
+  assert.doesNotMatch(elements.rsnodeUpdateStatus.textContent, /[Ii]nstall/);
+  assert.equal(elements.flashBtn.disabled, true);
+  fail = false;
+  await context.checkRsnodeNode();
+  assert.equal(state.rsnodeMode, 'update');
+  assert.equal(elements.flashBtn.disabled, false);
+});
+
+test('the start handler and Try again respect the block before any port is asked for', () => {
+  const start = html.indexOf('window.startFlash = async function()');
+  assert.match(html.slice(start, start + 120), /\{\s+if \(rsnodeInstallBlocked\(\)\) return;/);
+  const retry = html.slice(html.indexOf("getElementById('resultRetry').addEventListener"), html.indexOf("getElementById('resultPort').addEventListener"));
+  assert.match(retry, /if \(!rsnodeInstallBlocked\(\)\) window\.startFlash\(\);\s+else if \(rsnodeRecoveryFailed\) recoverRsnodeNode\(\);\s+else checkRsnodeNode\(\);/);
 });

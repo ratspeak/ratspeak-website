@@ -489,6 +489,9 @@ input[type="checkbox"]{width:22px;height:22px;flex:none;margin:0;accent-color:va
 .rsnode-update{display:grid;gap:12px}
 .rsnode-update__check{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .rsnode-update__check .rsnode-beta__status{flex:1 1 220px}
+.rsnode-update__recover{justify-self:start}
+.rsnode-update__recover:not(:disabled){border-color:var(--danger);color:var(--danger)}
+.rsnode-update__recover:hover:not(:disabled){background:var(--danger-tint);color:var(--danger)}
 .rsnode-update__modes{display:grid;gap:8px;min-width:0;margin:0;padding:0;border:0}
 .rsnode-update__modes>legend{margin-bottom:6px;padding:0}
 .rsnode-update__mode{position:relative;display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);font-size:var(--t-small);line-height:1.45;cursor:pointer}

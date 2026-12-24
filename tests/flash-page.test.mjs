@@ -42,7 +42,7 @@ const element = () => ({ hidden: false, textContent: '', disabled: false });
 test('one button connects and installs: it names the firmware, and asks for the port only when none is chosen', () => {
   const state = { connected: false, customSource: 'rnode', rsnodeMetadata: null, rsnodeChoice: null };
   const context = { ADVANCED: true, state, isRsnodeSelected: () => state.customSource === 'rsnode', rsnodeUpdateChosen: () => false };
-  const { advancedButtonLabel } = pageFunctions(['advancedButtonLabel'], context);
+  const { advancedButtonLabel } = pageFunctions(['advancedButtonLabel', 'rsnodeKeepsSettings'], context);
   assert.equal(advancedButtonLabel(), 'Connect & install RNode');
   state.customSource = 'upload';
   assert.equal(advancedButtonLabel(), 'Connect & write to device');
@@ -50,11 +50,13 @@ test('one button connects and installs: it names the firmware, and asks for the 
   assert.equal(advancedButtonLabel(), 'Connect & install rsNode 1.1.7');
   state.connected = true;
   assert.equal(advancedButtonLabel(), 'Install rsNode 1.1.7');
+  state.rsnodeChoice = { kind: 'keep', update: false };
+  assert.equal(advancedButtonLabel(), 'Install rsNode 1.1.7 and keep settings');
   context.rsnodeUpdateChosen = () => true;
   assert.equal(advancedButtonLabel(), 'Update rsNode');
   // The install itself opens the picker first, and a closed picker installs nothing.
   const start = html.indexOf('window.startFlash = async function()');
-  assert.match(html.slice(start, start + 400), /if \(ADVANCED && !state\.connected && state\.firmwareReady && !state\.flashing\) \{\s+if \(!await choosePortForInstall\(\)\) return;/);
+  assert.match(html.slice(start, start + 450), /if \(ADVANCED && !state\.connected && state\.firmwareReady && !state\.flashing\) \{\s+if \(!await choosePortForInstall\(\)\) return;/);
 });
 
 test('the stamps banner shows only for a connected node in Manage that lacks its stamps', () => {
