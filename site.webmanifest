@@ -1,7 +1,7 @@
 {
   "name": "Ratspeak",
   "short_name": "Ratspeak",
-  "description": "End-to-end encrypted messenger for desktop, mobile, and LoRa handhelds. If the internet goes down, messages can still travel over Wi-Fi, Bluetooth, or radio.",
+  "description": "Encrypted apps and networks over internet, Wi-Fi, Bluetooth, and LoRa radio. No accounts, no central servers.",
   "id": "/",
   "lang": "en-US",
   "dir": "ltr",
@@ -16,8 +16,8 @@
     "social",
     "utilities"
   ],
-  "theme_color": "#1838ed",
-  "background_color": "#0a0f2e",
+  "theme_color": "#111b2e",
+  "background_color": "#111b2e",
   "icons": [
     {
       "src": "/favicon-32x32.png",

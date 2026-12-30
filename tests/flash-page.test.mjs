@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import { flasherPage } from './flasher-page.mjs';
@@ -174,4 +175,15 @@ test('Skip for now and a quiet node both end the step without failing the instal
   const broken = finishPage({ openRnodeSerialPort: async () => { throw new Error('Serial port unavailable'); } });
   assert.equal(await broken.run(), 'quiet');
   assert.deepEqual(broken.closed, []);
+});
+
+test('the rsNode guide page loads its unlock script and its page extras', () => {
+  const guide = readFileSync(new URL('../rsnode.html', import.meta.url), 'utf8');
+  const scripts = [...guide.matchAll(/<script src="([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(scripts.filter(src => src.includes('rsnode-guide')),
+    ['/assets/site/rsnode-guide.js', '/assets/site/rsnode-guide-ui.js']);
+  const loader = readFileSync(new URL('../assets/site/rsnode-guide.js', import.meta.url), 'utf8');
+  assert.match(loader, /\/api\/rsnode-beta\?action=/);
+  assert.match(loader, /dispatchEvent\(new Event\('rs:content'\)\)/);
+  for (const [, id] of loader.matchAll(/getElementById\('([^']+)'\)/g)) assert.ok(guide.includes(`id="${id}"`), id);
 });

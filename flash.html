@@ -1,808 +1,1092 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="page-flash">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10208c"><meta name="color-scheme" content="light dark">
-    <title>RNode &amp; LoRa Web Flasher for Reticulum — Ratspeak</title>
-  <meta name="description" content="Flash official RNode firmware, rsNode, or custom images to ESP32 and Heltec LoRa boards for Reticulum mesh networks right from your browser over USB.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2e">
+  <meta name="color-scheme" content="dark light">
+  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111b2e':'#fbfcff')})()</script>
+  <title>RNode &amp; LoRa Web Flasher for Reticulum — Ratspeak</title>
+  <meta name="description" content="Flash Ratspeak Handheld, official RNode, rsNode, or custom firmware to supported LoRa handhelds and ESP32/nRF52 boards directly from your browser over USB.">
   <link rel="canonical" href="https://ratspeak.org/flash.html">
-  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-  <meta name="application-name" content="Ratspeak"><meta name="apple-mobile-web-app-title" content="Ratspeak">
-  <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Ratspeak">
-  <meta property="og:title" content="RNode &amp; LoRa Web Flasher for Reticulum — Ratspeak"><meta property="og:description" content="Flash official RNode firmware, rsNode, or custom images to ESP32 and Heltec LoRa boards for Reticulum mesh networks right from your browser over USB."><meta property="og:url" content="https://ratspeak.org/flash.html">
-  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-flash.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Ratspeak advanced flasher for LoRa boards.">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="RNode &amp; LoRa Web Flasher for Reticulum — Ratspeak"><meta name="twitter:description" content="Flash official RNode firmware, rsNode, or custom images to ESP32 and Heltec LoRa boards for Reticulum mesh networks right from your browser over USB.">
-  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-flash.png"><meta name="twitter:image:alt" content="The Ratspeak advanced flasher for LoRa boards.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ratspeak RNode & LoRa Web Flasher", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS, Windows, Linux", "browserRequirements": "Requires desktop Chrome or Edge with Web Serial API", "url": "https://ratspeak.org/flash.html", "isAccessibleForFree": true, "description": "Flash official RNode firmware, rsNode, or custom images to ESP32 and Heltec LoRa boards for Reticulum mesh networks right from your browser over USB.", "keywords": "RNode, LoRa, Reticulum, web flasher, Web Serial, ESP32, Heltec, mesh network, rsNode", "featureList": ["Flash and provision official RNode firmware over USB in the browser", "Install and manage rsNode LoRa firmware (private beta)", "Write custom .bin or .zip firmware files to supported LoRa boards"], "publisher": {"@type": "Organization", "name": "Ratspeak", "url": "https://ratspeak.org/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-    <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/site/site.css">
-    <link rel="stylesheet" href="/assets/site/download.css">
-    <link rel="stylesheet" href="/assets/site/flash.css">
-    <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
-    <script>(()=>{const u=new URL(location.href),d=u.searchParams.get('device');if(d&&d!=='custom')location.replace('download.html'+u.search+'#'+d)})()</script>
-    
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="application-name" content="Ratspeak">
+  <meta name="apple-mobile-web-app-title" content="Ratspeak">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ratspeak">
+  <meta property="og:title" content="RNode &amp; LoRa Web Flasher for Reticulum — Ratspeak">
+  <meta property="og:description" content="Flash Ratspeak Handheld, official RNode, rsNode, or custom firmware to supported LoRa handhelds and ESP32/nRF52 boards directly from your browser over USB.">
+  <meta property="og:url" content="https://ratspeak.org/flash.html">
+  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-flash.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ratspeak Web Flasher for LoRa handhelds and RNode boards.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ratspeakorg">
+  <meta name="twitter:title" content="RNode &amp; LoRa Web Flasher for Reticulum — Ratspeak">
+  <meta name="twitter:description" content="Flash Ratspeak Handheld, official RNode, rsNode, or custom firmware to supported LoRa handhelds and ESP32/nRF52 boards directly from your browser over USB.">
+  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-flash.png">
+  <meta name="twitter:image:alt" content="Ratspeak Web Flasher for LoRa handhelds and RNode boards.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ratspeak RNode & LoRa Web Flasher", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS, Windows, Linux", "browserRequirements": "Requires desktop Chrome or Edge with Web Serial API", "url": "https://ratspeak.org/flash.html", "isAccessibleForFree": true, "description": "Flash Ratspeak Handheld, official RNode, rsNode, or custom firmware to supported LoRa handhelds and ESP32/nRF52 boards directly from your browser over USB.", "keywords": "Ratspeak Handheld, RNode, LoRa, Reticulum, web flasher, Web Serial, ESP32, nRF52, Heltec, mesh network, rsNode", "featureList": ["Flash Ratspeak Handheld firmware to T-Deck Plus, Cardputer Adv, T-Pager, and ThinkNode M9 over USB", "Flash and provision official RNode firmware over USB in the browser", "Install and manage rsNode LoRa firmware (private beta)", "Write custom .bin or .zip firmware files to supported LoRa boards"], "publisher": {"@type": "Organization", "name": "Ratspeak", "url": "https://ratspeak.org/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <link rel="stylesheet" href="/assets/site/flash.css">
   <script src="/assets/site/theme.js" defer></script>
+  <script src="/assets/site/release-notes.js" defer></script>
 </head>
 <body class="is-flash-page">
+  <a class="skip" href="#main">Skip to content</a>
 
-<a class="skip" href="#main">Skip to content</a>
-<div class="band">
-    <header class="topbar" id="navbar">
-      <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
-      <nav aria-label="Main navigation"><a href="/map.html">Map</a><a href="https://docs.ratspeak.org/">Docs</a><a href="/#play">How it works</a><a href="/token.html">Token</a></nav>
-      <div class="topbar-end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span class="topbar-sep" aria-hidden="true"></span><div class="rs-social"><a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div><a class="header-download" href="/download.html">Download</a></div>
+  <!-- Hardware blueprint vector definitions (Handhelds lineup) -->
+  <svg class="fl-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="fl-hw-tdeck" viewBox="0 0 100 174">
+      <rect x="4" y="3" width="92" height="168" rx="15" fill="var(--hw-body)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="41" y1="9.5" x2="59" y2="9.5" stroke="currentColor" stroke-width="1.8" opacity="0.55"/>
+      <line x1="43" y1="16.5" x2="57" y2="16.5" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
+      <rect x="12" y="22" width="76" height="68" rx="2.5" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="1"/>
+      <line x1="16" y1="26.5" x2="22" y2="26.5" stroke="var(--hw-ac)" stroke-width="0.7"/>
+      <line x1="44" y1="26.5" x2="56" y2="26.5" stroke="var(--hw-ac)" stroke-width="0.6" opacity="0.6"/>
+      <line x1="79" y1="26.5" x2="84" y2="26.5" stroke="var(--hw-ac)" stroke-width="0.7"/>
+      <rect x="15" y="30" width="70" height="12.5" rx="1.8" fill="var(--hw-ui)" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <circle cx="21.5" cy="36.25" r="3.8" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <line x1="28" y1="34.6" x2="49" y2="34.6" stroke="var(--hw-ac)" stroke-width="0.9"/>
+      <line x1="28" y1="38.4" x2="43" y2="38.4" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <rect x="15" y="45.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="39" y="45.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="63" y="45.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="15" y="55.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="39" y="55.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="63" y="55.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="15" y="65.5" width="46" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="63" y="65.5" width="22" height="8.5" rx="1.2" fill="var(--hw-ac)" stroke="none"/>
+      <line x1="12" y1="78.5" x2="88" y2="78.5" stroke="var(--hw-ac)" stroke-width="0.45" opacity="0.5"/>
+      <line x1="16" y1="84" x2="24" y2="84" stroke="var(--hw-ac)" stroke-width="0.9"/>
+      <line x1="31" y1="84" x2="39" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <line x1="46" y1="84" x2="54" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <line x1="61" y1="84" x2="69" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <line x1="76" y1="84" x2="84" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <circle cx="50" cy="101.8" r="4.8" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.8"/>
+      <circle cx="50" cy="101.8" r="2.7" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="0.65"/>
+      <g fill="var(--hw-key)" stroke="currentColor" stroke-width="0.55">
+        <rect x="9.75" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="112.4" width="6.88" height="8" rx="1.8"/>
+        <rect x="9.75" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="123.6" width="6.88" height="8" rx="1.8"/>
+        <rect x="9.75" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="134.9" width="6.88" height="8" rx="1.8"/>
+        <rect x="9.75" y="146.2" width="6.88" height="8" rx="3.4"/><rect x="17.93" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="146.2" width="31.42" height="8" rx="1.8"/><rect x="67.01" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="146.2" width="6.88" height="8" rx="3.4"/>
+      </g>
+      <line x1="42" y1="161.5" x2="58" y2="161.5" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+    </symbol>
+
+    <symbol id="fl-hw-cardputer" viewBox="0 0 160 100">
+      <rect x="4" y="6" width="152" height="88" rx="7" fill="var(--hw-body)" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="17" y="14" width="9" height="6" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="0.65"/>
+      <circle cx="21.5" cy="26" r="2.6" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.6"/>
+      <rect x="32" y="11" width="44" height="24" rx="2" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="1"/>
+      <line x1="38" y1="17" x2="56" y2="17" stroke="var(--hw-ac)" stroke-width="0.7"/>
+      <line x1="38" y1="22" x2="50" y2="22" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.65"/>
+      <line x1="38" y1="27" x2="58" y2="27" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.65"/>
+      <rect x="82" y="11" width="68" height="24" rx="2" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.6" opacity="0.75"/>
+      <g stroke="currentColor" stroke-width="0.45" opacity="0.45">
+        <line x1="87" y1="16.5" x2="105" y2="16.5"/><line x1="87" y1="21" x2="114" y2="21"/><line x1="87" y1="25.5" x2="101" y2="25.5"/><line x1="87" y1="30" x2="110" y2="30"/>
+      </g>
+      <circle cx="138" cy="18.5" r="2.2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.55"/>
+      <circle cx="138" cy="26.5" r="1.7" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.55"/>
+      <g stroke="currentColor" stroke-width="0.5" fill="var(--hw-key)">
+        <rect x="10" y="44" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/><rect x="20" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="27.6" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="35.2" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="44" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/>
+        <rect x="10" y="55.5" width="8" height="5.4" rx="1.2"/><rect x="20" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="27.6" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="35.2" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="55.5" width="8" height="5.4" rx="1.2"/>
+        <rect x="10" y="67" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/><rect x="20" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="27.6" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="35.2" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="67" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/>
+        <rect x="10" y="78.5" width="6.4" height="5.4" rx="1.2"/><rect x="18.4" y="78.5" width="6.4" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/><rect x="26.8" y="78.5" width="6.4" height="5.4" rx="1.2"/><rect x="35.2" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="78.5" width="8" height="5.4" rx="1.2"/>
+      </g>
+    </symbol>
+
+    <symbol id="fl-hw-tpager" viewBox="0 0 152 122">
+      <rect x="6" y="6" width="140" height="110" rx="10" fill="var(--hw-body)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="currentColor" stroke="none" opacity="0.4">
+        <circle cx="13" cy="16" r="0.8"/><circle cx="17" cy="16" r="0.8"/><circle cx="21" cy="16" r="0.8"/><circle cx="25" cy="16" r="0.8"/>
+        <circle cx="13" cy="20" r="0.8"/><circle cx="17" cy="20" r="0.8"/><circle cx="21" cy="20" r="0.8"/><circle cx="25" cy="20" r="0.8"/>
+        <circle cx="13" cy="24" r="0.8"/><circle cx="17" cy="24" r="0.8"/><circle cx="21" cy="24" r="0.8"/><circle cx="25" cy="24" r="0.8"/>
+        <circle cx="13" cy="28" r="0.8"/><circle cx="17" cy="28" r="0.8"/><circle cx="21" cy="28" r="0.8"/><circle cx="25" cy="28" r="0.8"/>
+      </g>
+      <rect x="31" y="11" width="96" height="43" rx="3" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="1"/>
+      <g fill="var(--hw-ui)" stroke="var(--hw-ac)" stroke-width="0.6">
+        <rect x="42" y="17" width="20" height="16" rx="2"/><rect x="68" y="17" width="20" height="16" rx="2"/><rect x="94" y="17" width="20" height="16" rx="2"/>
+      </g>
+      <rect x="47" y="40" width="64" height="7" rx="3.5" fill="var(--hw-ui)" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="132" y="18" width="6" height="20" rx="3" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.65"/>
+      <rect x="131" y="44" width="9" height="8" rx="2" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.65"/>
+      <g stroke="currentColor" stroke-width="0.5" fill="var(--hw-key)">
+        <rect x="12" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="25" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="38" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="51" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="64" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="77" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="90" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="103" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="129" y="61" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="12" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="25" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="38" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="51" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="64" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="77" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="90" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="103" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="73.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="25" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="38" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="51" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="64" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="77" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="90" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="103" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="129" y="86" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="25" y="98.5" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="98.5" width="9.4" height="7.5" rx="2.6"/>
+      </g>
+      <g stroke="var(--hw-ac)" stroke-width="0.55" fill="var(--hw-screen)">
+        <rect x="129" y="73.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="12" y="86" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="12" y="98.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="129" y="98.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="38" y="98.5" width="74.4" height="7.5" rx="3.7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Unified 2026 Topbar -->
+  <div class="hm-topbar-wrap">
+    <header class="topbar hm-topbar" id="navbar">
+      <a class="brand" href="/" aria-label="Ratspeak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+        <span class="brand-word">ratspeak</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/map.html">Map</a>
+        <a href="https://docs.ratspeak.org/">Docs</a>
+        <a href="/#reticulum">How it works</a>
+        <a href="/token.html">Token</a>
+      </nav>
+      <div class="topbar-end">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="rs-social">
+          <a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+        </div>
+        <a class="header-download" href="/download.html">Download</a>
+      </div>
     </header>
-    <section class="flash-hero dl-hero" aria-labelledby="fl-hero-title">
-        <h1 id="fl-hero-title">Flash a board.</h1>
-        <p class="dl-hero__sub">Choose the firmware, then plug your board in over USB, in Chrome or Edge on a computer.</p>
-        <p class="dl-hero__meta">Want the app or a supported handheld? <a href="/download.html">Download page <span aria-hidden="true">→</span></a></p>
-    </section>
-    <div class="fw-picker" role="tablist" aria-label="Firmware">
-        <button type="button" class="custom-source-tab fw-choice is-active" id="sourceTabRnode" data-source="rnode" role="tab" aria-controls="flashInterface" aria-selected="true" tabindex="0">
-            <span class="fw-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="10" rx="1"/><path d="M9 7V3"/><path d="M15 7V5"/><circle cx="9.5" cy="12" r="1.5"/><path d="M14 11h2.5"/><path d="M14 14h2.5"/></svg></span>
-            <span class="fw-choice__name">RNode</span>
-            <span class="fw-choice__desc">Reticulum&rsquo;s radio firmware, set up for you after flashing.</span>
-        </button>
-        <button type="button" class="custom-source-tab fw-choice" id="sourceTabRsnode" data-source="rsnode" role="tab" aria-controls="flashInterface" aria-selected="false" tabindex="-1">
-            <span class="fw-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.5 6.5 0 0 0 0 9"/><path d="M16.5 7.5a6.5 6.5 0 0 1 0 9"/><path d="M4.5 4.5a10.5 10.5 0 0 0 0 15"/><path d="M19.5 4.5a10.5 10.5 0 0 1 0 15"/></svg></span>
-            <span class="fw-choice__name">rsNode</span>
-            <span class="fw-choice__desc">Our LoRa firmware. Works as an RNode or a Repeater. Private beta.</span>
-        </button>
-        <button type="button" class="custom-source-tab fw-choice" id="sourceTabUpload" data-source="upload" role="tab" aria-controls="flashInterface" aria-selected="false" tabindex="-1">
-            <span class="fw-choice__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
-            <span class="fw-choice__name">Upload Firmware</span>
-            <span class="fw-choice__desc">Your own .bin or .zip, written over USB.</span>
-        </button>
-    </div>
-</div>
+  </div>
 
-<main class="flash-container" id="main">
+  <main class="fl-main" id="main">
+    <div class="fl-wrap">
 
-        <!-- Browser warning (only visible on non-WebSerial browsers) -->
-        <div class="browser-warning" id="browserWarning">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>In-browser flashing needs a current desktop version of <strong>Chrome</strong> or <strong>Edge</strong> with Web Serial. Open this page in one of them on a computer.</span>
+      <!-- Compact Utility Title Row -->
+      <div class="fl-head">
+        <div class="fl-head__left">
+          <a class="fl-crumb" id="flCrumb" href="/download.html" hidden>← Handhelds</a>
+          <h1 id="fl-hero-title">Web Flasher</h1>
+        </div>
+      </div>
+
+      <!-- Non-WebSerial Notice (Safari / Firefox / mobile only) -->
+      <div class="browser-warning fl-compat" id="browserWarning" role="status">
+        <svg class="fl-compat__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <p><strong>USB flashing requires desktop Chrome or Edge.</strong> You can still browse boards and download firmware files below.</p>
+      </div>
+
+      <!-- Single Underline Source Bar -->
+      <div class="fl-tabs-row">
+        <div class="fl-tabs" role="tablist" aria-label="Firmware">
+          <button type="button" class="fl-tab" id="sourceTabHandhelds" data-fl-tab="handhelds" role="tab" aria-controls="flashInterface" aria-selected="false" tabindex="-1">Handhelds</button>
+          <button type="button" class="fl-tab custom-source-tab is-active" id="sourceTabRnode" data-source="rnode" role="tab" aria-controls="flashInterface" aria-selected="true" tabindex="0">RNode</button>
+          <button type="button" class="fl-tab custom-source-tab" id="sourceTabRsnode" data-source="rsnode" role="tab" aria-controls="flashInterface" aria-selected="false" tabindex="-1">rsNode <span class="fl-tab__tag">Beta</span></button>
+          <button type="button" class="fl-tab custom-source-tab" id="sourceTabUpload" data-source="upload" role="tab" aria-controls="flashInterface" aria-selected="false" tabindex="-1">Custom</button>
         </div>
 
-    <div class="flash-interface active fx-shell" id="flashInterface" role="tabpanel" aria-labelledby="sourceTabRnode">
-
-        <div class="fx-bar">
-            <div class="fx-views" id="rsnodeViews" role="tablist" aria-label="rsNode" hidden>
-                <button type="button" class="fx-view" id="rsnodeViewInstall" role="tab" aria-selected="true" aria-controls="flashPanel">Install / Update</button>
-                <button type="button" class="fx-view" id="rsnodeViewManage" role="tab" aria-selected="false" aria-controls="rsnodeManage" tabindex="-1">Manage connected node</button>
-            </div>
-            <div class="fx-port" id="deviceInfo" hidden>
-                <span class="connect-status__dot connect-status__dot--off" id="statusDot" aria-hidden="true"></span>
-                <span class="connect-status__text" id="statusText">No device selected</span>
-                <button type="button" class="fx-link" id="connectBtn" onclick="connectDevice()" aria-label="Change USB device">Change</button>
-            </div>
+        <!-- rsNode Sub-View Switch (visible only when rsNode unlocked) -->
+        <div class="fx-views" id="rsnodeViews" role="tablist" aria-label="rsNode" hidden>
+          <button type="button" class="fx-view" id="rsnodeViewInstall" role="tab" aria-selected="true" aria-controls="flashPanel">Install</button>
+          <button type="button" class="fx-view" id="rsnodeViewManage" role="tab" aria-selected="false" aria-controls="rsnodeManage" tabindex="-1">Manage</button>
+          <a class="fl-sub-link" href="/rsnode.html" target="_blank" rel="noopener">Guide ↗</a>
         </div>
+      </div>
+
+      <!-- Flasher Interface Shell -->
+      <div class="flash-interface active fx-shell" id="flashInterface" role="tabpanel" aria-labelledby="sourceTabRnode">
         <p class="connect-help" id="connectHelp" role="status" hidden></p>
 
-        <section class="flash-panel fx-card" id="flashPanel" data-accent="amber" aria-label="Install">
-            <ol class="fx-steps" id="rsnodeSteps" aria-label="Install progress" hidden>
-                <li class="fx-step" id="rsnodeStepBoard" data-state="active"><span class="fx-step__num" aria-hidden="true">1</span><span>Pick board</span></li>
-                <li class="fx-step" id="rsnodeStepInstall" data-state="todo"><span class="fx-step__num" aria-hidden="true">2</span><span>Install</span></li>
-                <li class="fx-step" id="rsnodeStepReady" data-state="todo"><span class="fx-step__num" aria-hidden="true">3</span><span>Ready</span></li>
-            </ol>
+        <!-- Primary Instrument Panel -->
+        <section class="flash-panel fl-panel" id="flashPanel" data-accent="amber" aria-label="Install">
+          <!-- Preserved rsNode step tracker -->
+          <ol class="fx-steps" id="rsnodeSteps" aria-label="Install progress" hidden>
+            <li class="fx-step" id="rsnodeStepBoard" data-state="active"><span class="fx-step__num" aria-hidden="true">1</span><span>Board</span></li>
+            <li class="fx-step" id="rsnodeStepInstall" data-state="todo"><span class="fx-step__num" aria-hidden="true">2</span><span>Install</span></li>
+            <li class="fx-step" id="rsnodeStepReady" data-state="todo"><span class="fx-step__num" aria-hidden="true">3</span><span>Ready</span></li>
+          </ol>
 
-            <div id="firmwareCustom">
-                <!-- RNode -->
-                <div class="custom-source-pane fx-pane" id="customSourceRnode" role="group" aria-labelledby="rnodeTitle">
-                    <div class="fx-head">
-                        <div>
-                            <h2 class="fx-h2" id="rnodeTitle">RNode</h2>
-                            <p class="fx-sub" id="rnodeReleaseSub">Loading latest release&hellip;</p>
-                        </div>
-                        <label class="fx-version"><span class="sr-only">Firmware release</span>
-                            <select class="rnode-variant-select" id="rnodeReleaseSelect" disabled><option>Loading&hellip;</option></select>
-                        </label>
-                    </div>
-                    <div class="fx-grid2">
-                        <label class="fx-field">
-                            <span class="fx-label">Board</span>
-                            <select class="rnode-variant-select" id="rnodeVariantSelect" disabled><option>Loading boards&hellip;</option></select>
-                        </label>
-                        <label class="fx-field">
-                            <span class="fx-label">Frequency band</span>
-                            <select class="rnode-variant-select" id="rnodeBandSelect" disabled><option>Choose a board first</option></select>
-                        </label>
-                    </div>
-                    <div class="rnode-source__status" id="rnodeStatus">No board selected.</div>
-                    <label class="flash-option-pill" id="provisionOption">
-                                <input type="checkbox" id="provisionToggle">
-                                <span class="flash-option-pill__icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="0.5"/><path d="M9 3v3"/><path d="M15 3v3"/><path d="M9 18v3"/><path d="M15 18v3"/><path d="M3 9h3"/><path d="M3 15h3"/><path d="M18 9h3"/><path d="M18 15h3"/></svg>
-                                </span>
-                                <span class="flash-option-pill__copy">
-                                    <span class="flash-option-pill__label">RNode setup</span>
-                                    <span class="flash-option-pill__hint">Provision after flash</span>
-                                </span>
-                                <span class="flash-option-pill__check" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg>
-                                </span>
-                            </label>
+          <div class="fl-grid" id="flWorkbenchGrid">
 
-                        <div class="flash-option-expand" id="provisionExpand" hidden>
-                            <p class="flash-option-expand__desc">Writes RNode identity and firmware hash after flashing. Ratspeak keeps startup radio settings host-controlled; use rnodeconf when signed identity or persistent TNC startup settings are required.</p>
-                            <div class="provision-board" id="provisionBoard" data-mode="auto">
-                                <div class="provision-board__row">
-                                    <span class="provision-board__icon" aria-hidden="true">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                    </span>
-                                    <div class="provision-board__copy">
-                                        <span class="provision-board__eyebrow">Suggested board</span>
-                                        <span class="provision-board__value" id="provisionBoardValue">Choose an RNode firmware variant to suggest product/model</span>
-                                    </div>
-                                    <button type="button" class="provision-board__change" id="provisionBoardChange">Change</button>
-                                </div>
-                                <div class="provision-board__manual" id="provisionBoardManual" hidden>
-                                    <label class="provision-field">
-                                        <span class="provision-field__label">Product</span>
-                                        <select id="provisionProduct"></select>
-                                    </label>
-                                    <label class="provision-field">
-                                        <span class="provision-field__label">Model</span>
-                                        <select id="provisionModel"></select>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+            <!-- ══ LEFT COLUMN: CONFIGURATION ══ -->
+            <div class="fl-config" id="flConfigCol">
+
+              <!-- Tab 1: LoRa Handhelds -->
+              <div class="fl-pane" id="handheldFlashPane" role="group" aria-labelledby="flHwHeading" hidden>
+                <h2 class="sr-only" id="flHwHeading">LoRa Handhelds</h2>
+
+                <div class="fl-hw-lineup" id="flHwBar" role="tablist" aria-label="LoRa handheld device">
+                  <button type="button" class="fl-hw-card is-active" data-board="tdeck" role="tab" aria-selected="true">
+                    <span class="fl-hw-card__art" aria-hidden="true">
+                      <svg class="fl-hw-svg fl-hw-svg--tall"><use href="#fl-hw-tdeck"/></svg>
+                    </span>
+                    <span class="fl-hw-card__name">T-Deck Plus</span>
+                  </button>
+                  <button type="button" class="fl-hw-card" data-board="cardputer" role="tab" aria-selected="false">
+                    <span class="fl-hw-card__art" aria-hidden="true">
+                      <svg class="fl-hw-svg fl-hw-svg--wide"><use href="#fl-hw-cardputer"/></svg>
+                    </span>
+                    <span class="fl-hw-card__name">Cardputer Adv</span>
+                  </button>
+                  <button type="button" class="fl-hw-card" data-board="tpager" role="tab" aria-selected="false">
+                    <span class="fl-hw-card__art" aria-hidden="true">
+                      <svg class="fl-hw-svg fl-hw-svg--pager"><use href="#fl-hw-tpager"/></svg>
+                    </span>
+                    <span class="fl-hw-card__name">T-Pager</span>
+                  </button>
+                  <button type="button" class="fl-hw-card" data-board="m9" role="tab" aria-selected="false">
+                    <span class="fl-hw-card__art" aria-hidden="true">
+                      <svg class="fl-hw-svg fl-hw-svg--tall" viewBox="0 0 82 136" fill="none" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/devices/thinknode-m9.svg#thinknode-m9"/></svg>
+                    </span>
+                    <span class="fl-hw-card__name">ThinkNode M9</span>
+                  </button>
                 </div>
 
-                <!-- rsNode -->
+                <fieldset class="fl-radio-list" id="flHwModes">
+                  <legend class="sr-only">Firmware mode</legend>
+                  <label class="fl-radio">
+                    <input type="radio" name="fl-hw-pkg" value="full" checked>
+                    <span class="fl-radio__dot" aria-hidden="true"></span>
+                    <span class="fl-radio__copy">
+                      <strong>Messenger &amp; radio</strong>
+                      <span id="flHwDescFull">Pick the mode each time the T-Deck starts.</span>
+                    </span>
+                  </label>
+                  <label class="fl-radio">
+                    <input type="radio" name="fl-hw-pkg" value="standalone">
+                    <span class="fl-radio__dot" aria-hidden="true"></span>
+                    <span class="fl-radio__copy">
+                      <strong>Messenger only</strong>
+                      <span id="flHwDescStandalone">Send and read messages on the T-Deck itself.</span>
+                    </span>
+                  </label>
+                  <label class="fl-radio">
+                    <input type="radio" name="fl-hw-pkg" value="rnode">
+                    <span class="fl-radio__dot" aria-hidden="true"></span>
+                    <span class="fl-radio__copy">
+                      <strong>Radio for phone or computer</strong>
+                      <span>Use its LoRa radio with Ratspeak over USB or Bluetooth.</span>
+                    </span>
+                  </label>
+                </fieldset>
+
+                <div class="fl-single-note" id="flHwSingle" hidden>
+                  <strong>Standalone messenger firmware</strong>
+                  <p>Send and read messages on the ThinkNode M9 over LoRa or Wi-Fi. Radio mode coming soon.</p>
+                </div>
+
+                <details class="fl-disclosure" id="flHwAdvanced">
+                  <summary>
+                    <span>Recovery &amp; full erase</span>
+                    <svg class="fl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                  </summary>
+                  <div class="fl-disclosure__body">
+                    <label class="fl-check-row">
+                      <input type="checkbox" id="flHwEraseToggle">
+                      <span>
+                        <strong>Full erase before install</strong>
+                        <small>Wipes saved messages, keys, and settings first.</small>
+                      </span>
+                    </label>
+                    <div class="fl-legacy-links" id="flHwLegacy">
+                      <span class="fl-legacy-label">Legacy firmware</span>
+                      <a id="flHwLegacyLink" href="https://github.com/ratspeak/rsDeck/releases" target="_blank" rel="noopener">ratspeak/rsDeck releases ↗</a>
+                    </div>
+                  </div>
+                </details>
+              </div>
+
+              <!-- Production flasher.js Advanced Source Panes -->
+              <div id="firmwareCustom">
+
+                <!-- Tab 2: Official RNode -->
+                <div class="custom-source-pane fx-pane" id="customSourceRnode" role="group" aria-labelledby="rnodeTitle">
+                  <h2 class="sr-only" id="rnodeTitle">RNode</h2>
+                  <p class="sr-only" id="rnodeReleaseSub">Loading latest release&hellip;</p>
+
+                  <p class="fl-prompt">Select your board</p>
+
+                  <!-- Framed Grouped Radio Directory (synced with #rnodeVariantSelect) -->
+                  <div class="fl-dir">
+                    <div class="fl-dir__top">
+                      <div class="fl-dir__search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                        <input id="flRnodeSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Filter by model or chip…" aria-label="Filter RNode boards">
+                        <button type="button" class="fl-dir__clear" id="flRnodeSearchClear" aria-label="Clear search" hidden>×</button>
+                      </div>
+                      <div class="fl-dir__filters" id="flRnodeFilters" role="tablist" aria-label="Filter by manufacturer">
+                        <button type="button" class="is-active" data-maker="all" role="tab" aria-selected="true">All</button>
+                        <button type="button" data-maker="Heltec" role="tab" aria-selected="false">Heltec</button>
+                        <button type="button" data-maker="LilyGO" role="tab" aria-selected="false">LilyGO</button>
+                        <button type="button" data-maker="nRF52" role="tab" aria-selected="false">nRF52</button>
+                        <button type="button" data-maker="Other" role="tab" aria-selected="false">Other</button>
+                      </div>
+                    </div>
+                    <div class="fl-dir__list" id="flRnodeList" role="radiogroup" aria-label="RNode boards">
+                      <p class="fl-board-empty">Loading boards&hellip;</p>
+                    </div>
+                  </div>
+
+                  <!-- Native selects preserved for flasher.js bindings & tests -->
+                  <div class="sr-only" aria-hidden="true">
+                    <label for="rnodeReleaseSelect">Firmware release</label>
+                    <select class="rnode-variant-select" id="rnodeReleaseSelect" disabled tabindex="-1"><option value="">Loading&hellip;</option></select>
+                    <label for="rnodeVariantSelect">Board</label>
+                    <select class="rnode-variant-select" id="rnodeVariantSelect" disabled tabindex="-1"><option value="">Loading boards&hellip;</option></select>
+                    <label for="rnodeBandSelect">Frequency band</label>
+                    <select class="rnode-variant-select" id="rnodeBandSelect" disabled tabindex="-1"><option value="">Choose a board first</option></select>
+                  </div>
+
+                  <div class="rnode-source__status" id="rnodeStatus">No board selected.</div>
+                </div>
+
+                <!-- Tab 3: rsNode (Private Beta) -->
                 <div class="custom-source-pane fx-pane rsnode-beta" id="customSourceRsnode" role="group" aria-labelledby="rsnodeTitle" hidden>
-                    <div class="fx-head">
-                        <div>
-                            <h2 class="fx-h2" id="rsnodeTitle">Pick your board</h2>
-                            <p class="fx-sub" id="rsnodeSub">Updates keep your node&rsquo;s identity and settings. A fresh install erases the board.</p>
-                        </div>
+                  <div class="fl-pane-head">
+                    <div>
+                      <h2 class="fx-h2" id="rsnodeTitle">Pick your board</h2>
+                      <p class="fx-sub" id="rsnodeSub">Updates keep your node&rsquo;s identity and settings. A fresh install erases the board.</p>
                     </div>
-                    <form class="rsnode-beta__login" id="rsnodeLoginForm">
-                        <p class="rsnode-beta__note">rsNode is in private beta. It runs as an <strong>RNode</strong>, the radio for one app, or as a <strong>Repeater</strong> that forwards traffic on its own.</p>
-                        <label for="rsnodePassword">Private beta password</label>
-                        <input class="rsnode-beta__password" id="rsnodePassword" type="password" autocomplete="current-password" required maxlength="256" aria-describedby="rsnodeStatus rsnodePasswordHelp">
-                        <button class="rsnode-beta__button" id="rsnodeUnlock" type="submit">Unlock</button>
-                        <p class="rsnode-beta__note" id="rsnodePasswordHelp">For a beta password, email <a href="mailto:mail@ratspeak.org">mail@ratspeak.org</a>.</p>
-                    </form>
-                    <div id="rsnodeTermsPending" hidden>
-                        <p class="rsnode-beta__note">Accept the beta terms to see the boards.</p>
-                        <button class="rsnode-beta__button" id="rsnodeReviewTerms" type="button">Review beta terms</button>
+                  </div>
+
+                  <form class="rsnode-beta__login" id="rsnodeLoginForm">
+                    <p class="rsnode-beta__note">rsNode is in private beta. It runs as an <strong>RNode</strong>, the radio for one app, or as a <strong>Repeater</strong> that forwards traffic on its own.</p>
+                    <div class="fl-login-row">
+                      <label class="fx-label" for="rsnodePassword">Access password</label>
+                      <div class="fl-login-inputs">
+                        <input class="rsnode-beta__password" id="rsnodePassword" type="password" autocomplete="current-password" required maxlength="256" placeholder="Password" aria-describedby="rsnodeStatus rsnodePasswordHelp">
+                        <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeUnlock" type="submit">Unlock</button>
+                      </div>
                     </div>
-                    <div id="rsnodeBoardPicker" hidden>
-                        <div class="fx-tiles" id="rsnodeBoardTiles" role="radiogroup" aria-label="Board"></div>
-                        <label class="sr-only" for="rsnodeBoardSelect">Board</label>
-                        <select class="sr-only" id="rsnodeBoardSelect" tabindex="-1" aria-hidden="true"><option value="">Choose your board</option></select>
-                        <div id="rsnodeVariantCheck" hidden>
-                            <p class="rsnode-beta__note" id="rsnodeVariantNote">Check the chip marking or your order details: ESP32-S3R2 has 2 MB PSRAM; ESP32-S3R8 has 8 MB. Both V4s have 16 MB flash and need different firmware.</p>
-                            <label class="rsnode-beta__check rsnode-beta__variant"><input type="checkbox" id="rsnodeVariantConfirmed"><span id="rsnodeVariantLabel">I checked my V4 variant.</span></label>
-                        </div>
-                        <p class="rsnode-beta__note rsnode-beta__note--warning" id="rsnodeInstallNote">Install erases the node: identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings. Update requires a compatible package and firmware that supports USB updates.</p>
-                        <div class="rsnode-update" id="rsnodeUpdate" hidden>
-                            <div class="rsnode-update__check">
-                                <button class="rsnode-beta__button" id="rsnodeUpdateCheck" type="button" aria-describedby="rsnodeUpdateStatus">Check the node</button>
-                                <p class="rsnode-beta__status" id="rsnodeUpdateStatus" role="status" aria-live="polite"></p>
-                            </div>
-                            <button class="rsnode-beta__button rsnode-update__recover" id="rsnodeRecover" type="button" hidden>Erase and install anyway</button>
-                            <fieldset class="rsnode-update__modes" id="rsnodeUpdateModes" hidden>
-                                <legend class="rnode-source__label">Update or install</legend>
-                                <label class="rsnode-update__mode"><input type="radio" name="rsnodeInstallMode" value="update"><span><strong>Update</strong><span>Keeps identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings.</span></span></label>
-                                <label class="rsnode-update__mode"><input type="radio" name="rsnodeInstallMode" value="install"><span><strong>Erase and install</strong><span>Erases everything on the node first.</span></span></label>
-                            </fieldset>
-                        </div>
-                        <div class="rsnode-uf2" id="rsnodeUf2" hidden>
-                            <ol class="rsnode-uf2__steps">
-                                <li><a class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeUf2Save">Save the firmware file</a></li>
-                                <li>Plug the board into this computer by USB and press RESET twice quickly. <span id="rsnodeUf2Named">A drive named <strong id="rsnodeUf2Drive"></strong> appears.</span><span id="rsnodeUf2Unnamed" hidden>A new drive appears.</span></li>
-                                <li>Drag the file onto that drive. The drive closes by itself when the board restarts into rsNode; your computer may say it wasn&rsquo;t ejected properly.</li>
-                                <li id="rsnodeUf2Next">Once it restarts, connect it here to finish its setup.</li>
-                            </ol>
-                            <div class="rsnode-uf2__finish">
-                                <button type="button" class="flash-btn flash-btn--ready" id="rsnodeUf2Finish">Connect to finish setup <span aria-hidden="true">→</span></button>
-                            </div>
-                        </div>
-                        <div class="rsnode-beta__links"><a id="rsnodePackageDownload" hidden>Download package and source</a><button class="fx-link" id="rsnodeLock" type="button">Lock beta</button></div>
+                    <p class="rsnode-beta__note" id="rsnodePasswordHelp">Request access via <a href="mailto:mail@ratspeak.org">mail@ratspeak.org</a>.</p>
+                  </form>
+
+                  <div id="rsnodeTermsPending" hidden>
+                    <p class="rsnode-beta__note">Accept the beta terms to load boards.</p>
+                    <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeReviewTerms" type="button">Review beta terms</button>
+                  </div>
+
+                  <div id="rsnodeBoardPicker" hidden>
+                    <div class="fx-tiles" id="rsnodeBoardTiles" role="radiogroup" aria-label="Board"></div>
+                    <label class="sr-only" for="rsnodeBoardSelect">Board</label>
+                    <select class="sr-only" id="rsnodeBoardSelect" tabindex="-1" aria-hidden="true"><option value="">Choose your board</option></select>
+
+                    <div id="rsnodeVariantCheck" hidden>
+                      <p class="rsnode-beta__note" id="rsnodeVariantNote">Check the chip marking or your order details: ESP32-S3R2 has 2 MB PSRAM; ESP32-S3R8 has 8 MB. Both V4s have 16 MB flash and need different firmware.</p>
+                      <label class="rsnode-beta__check rsnode-beta__variant"><input type="checkbox" id="rsnodeVariantConfirmed"><span id="rsnodeVariantLabel">I checked my V4 variant.</span></label>
                     </div>
-                    <p class="rsnode-beta__status" id="rsnodeStatus" role="status" aria-live="polite"></p>
-                    <button class="rsnode-beta__button" id="rsnodeLockRetry" type="button" hidden>Retry lock</button>
-                    <button class="rsnode-beta__button" id="rsnodeCatalogRetry" type="button" hidden>Reload boards</button>
+
+                    <p class="rsnode-beta__note rsnode-beta__note--warning" id="rsnodeInstallNote">Install erases the node: identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings. Update requires a compatible package and firmware that supports USB updates.</p>
+
+                    <div class="rsnode-update" id="rsnodeUpdate" hidden>
+                      <div class="rsnode-update__check">
+                        <button class="rsnode-beta__button" id="rsnodeUpdateCheck" type="button" aria-describedby="rsnodeUpdateStatus">Check the node</button>
+                        <p class="rsnode-beta__status" id="rsnodeUpdateStatus" role="status" aria-live="polite"></p>
+                      </div>
+                      <button class="rsnode-beta__button rsnode-update__recover" id="rsnodeRecover" type="button" hidden>Erase and install anyway</button>
+                      <fieldset class="rsnode-update__modes" id="rsnodeUpdateModes" hidden>
+                        <legend class="rnode-source__label">Update or install</legend>
+                        <label class="rsnode-update__mode"><input type="radio" name="rsnodeInstallMode" value="update"><span><strong>Update</strong><span>Keeps identity, managers, Wi-Fi, Bluetooth pairings, and Repeater settings.</span></span></label>
+                        <label class="rsnode-update__mode"><input type="radio" name="rsnodeInstallMode" value="install"><span><strong>Erase and install</strong><span>Erases everything on the node first.</span></span></label>
+                      </fieldset>
+                    </div>
+
+                    <div class="rsnode-uf2" id="rsnodeUf2" hidden>
+                      <ol class="rsnode-uf2__steps">
+                        <li><a class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeUf2Save">Save the firmware file</a></li>
+                        <li>Plug the board into this computer by USB and press RESET twice quickly. <span id="rsnodeUf2Named">A drive named <strong id="rsnodeUf2Drive"></strong> appears.</span><span id="rsnodeUf2Unnamed" hidden>A new drive appears.</span></li>
+                        <li>Drag the file onto that drive. The drive closes by itself when the board restarts into rsNode; your computer may say it wasn&rsquo;t ejected properly.</li>
+                        <li id="rsnodeUf2Next">Once it restarts, connect it here to finish its setup.</li>
+                      </ol>
+                      <div class="rsnode-uf2__finish">
+                        <button type="button" class="flash-btn flash-btn--ready" id="rsnodeUf2Finish">Connect to finish setup <span aria-hidden="true">→</span></button>
+                      </div>
+                    </div>
+
+                    <div class="rsnode-beta__links">
+                      <a id="rsnodePackageDownload" hidden>Download package and source</a>
+                      <button class="fx-link" id="rsnodeLock" type="button">Lock beta</button>
+                    </div>
+                  </div>
+
+                  <p class="rsnode-beta__status" id="rsnodeStatus" role="status" aria-live="polite"></p>
+                  <button class="rsnode-beta__button" id="rsnodeLockRetry" type="button" hidden>Retry lock</button>
+                  <button class="rsnode-beta__button" id="rsnodeCatalogRetry" type="button" hidden>Reload boards</button>
                 </div>
 
                 <!-- Upload -->
                 <div class="custom-source-pane fx-pane" id="customSourceUpload" role="group" aria-labelledby="uploadTitle" hidden>
-                    <div class="fx-head">
-                        <div>
-                            <h2 class="fx-h2" id="uploadTitle">Upload Firmware</h2>
-                            <p class="fx-sub">Write your own .bin or .zip over USB.</p>
-                        </div>
+                  <h2 class="sr-only" id="uploadTitle">Upload Firmware</h2>
+
+                  <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone__prompt">
+                      <div class="drop-zone__text">Drop a <code>.bin</code> or <code>.zip</code> image, or choose file</div>
+                      <div class="drop-zone__hint">ESP32 / ESP32-S3 over USB</div>
                     </div>
-                    <div class="drop-zone" id="dropZone">
-                        <div class="drop-zone__prompt">
-                            <div class="drop-zone__icon">
-                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                            </div>
-                            <div class="drop-zone__text">Drop a firmware file here</div>
-                            <div class="drop-zone__hint">or choose one &middot; .bin or .zip</div>
-                        </div>
-                        <div class="drop-zone__file-info">
-                            <div class="drop-zone__file-name" id="fileName"></div>
-                            <div class="drop-zone__file-size" id="fileSize"></div>
-                            <div class="drop-zone__file-change">Choose a different file</div>
-                        </div>
-                        <input type="file" id="fileInput" accept=".bin,.zip" aria-label="Firmware file, .bin or .zip">
+                    <div class="drop-zone__file-info">
+                      <div class="drop-zone__file-name" id="fileName"></div>
+                      <div class="drop-zone__file-size" id="fileSize"></div>
+                      <div class="drop-zone__file-change">Replace file</div>
                     </div>
-                    <div class="fx-grid2">
-                        <label class="fx-field">
-                            <span class="fx-label">Flash offset</span>
-                            <input class="rsnode-owner__input fx-mono" id="customOffset" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Automatic" aria-describedby="customOffsetHelp">
-                            <span class="rsnode-tools__help" id="customOffsetHelp">For a single .bin. Leave it empty to detect it from the file.</span>
-                        </label>
-                        <div class="fx-field fx-field--check">
-                            <label class="flash-option-pill" id="eraseOption">
-                                <input type="checkbox" id="eraseToggle" onchange="toggleErase(this.checked)">
-                                <span class="flash-option-pill__icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                                </span>
-                                <span class="flash-option-pill__copy">
-                                    <span class="flash-option-pill__label">Full Erase</span>
-                                    <span class="flash-option-pill__hint">Erases everything on the device first</span>
-                                </span>
-                                <span class="flash-option-pill__check" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg>
-                                </span>
-                            </label>
-                        </div>
+                    <input type="file" id="fileInput" accept=".bin,.zip" aria-label="Firmware file, .bin or .zip">
+                  </div>
+
+                  <div class="fx-grid2">
+                    <label class="fx-field">
+                      <span class="fx-label">Flash offset</span>
+                      <input class="rsnode-owner__input fx-mono" id="customOffset" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Auto (0x0 / 0x10000)" aria-describedby="customOffsetHelp">
+                      <span class="rsnode-tools__help" id="customOffsetHelp">Single .bin only. Blank = auto.</span>
+                    </label>
+                    <div class="fx-field fx-field--check">
+                      <label class="flash-option-pill" id="eraseOption">
+                        <input type="checkbox" id="eraseToggle" onchange="toggleErase(this.checked)">
+                        <span class="flash-option-pill__check" aria-hidden="true">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg>
+                        </span>
+                        <span class="flash-option-pill__copy">
+                          <span class="flash-option-pill__label">Full erase</span>
+                          <span class="flash-option-pill__hint">Wipes flash before writing</span>
+                        </span>
+                      </label>
                     </div>
+                  </div>
                 </div>
+
+                <!-- Provisioning: automatic on RNode (toggle hidden), optional on Custom builds -->
+                <label class="flash-option-pill fl-prov-toggle" id="provisionOption">
+                  <input type="checkbox" id="provisionToggle">
+                  <span class="flash-option-pill__check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg>
+                  </span>
+                  <span class="flash-option-pill__copy">
+                    <span class="flash-option-pill__label">Provision as RNode</span>
+                    <span class="flash-option-pill__hint">Custom RNode builds only</span>
+                  </span>
+                </label>
+
+                <div id="flCustomProvSlot">
+                  <div class="flash-option-expand" id="provisionExpand" hidden>
+                    <div class="provision-board" id="provisionBoard" data-mode="auto">
+                      <div class="provision-board__row">
+                        <div class="provision-board__copy">
+                          <span class="provision-board__eyebrow">Hardware EEPROM</span>
+                          <span class="provision-board__value" id="provisionBoardValue">Auto</span>
+                        </div>
+                        <button type="button" class="provision-board__change" id="provisionBoardChange">Override</button>
+                      </div>
+                      <div class="provision-board__manual" id="provisionBoardManual" hidden>
+                        <label class="provision-field">
+                          <span class="provision-field__label">Product</span>
+                          <select id="provisionProduct"></select>
+                        </label>
+                        <label class="provision-field">
+                          <span class="provision-field__label">Model</span>
+                          <select id="provisionModel"></select>
+                        </label>
+                        <p class="flash-option-expand__desc">Ratspeak keeps startup radio settings host-controlled; use rnodeconf when signed identity is needed.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RNode Repair & Inspect Tools -->
+              <details class="flash-cta__repair" id="flashRepair">
+                <summary class="flash-cta__repair-summary">
+                  <span class="flash-cta__repair-label">Repair &amp; inspect tools</span>
+                  <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="flash-cta__repair-body">
+                  <div class="flash-repair__list">
+                    <button type="button" class="flash-repair__action" id="reprovisionBtn">
+                      <span class="flash-repair__copy">
+                        <span class="flash-repair__label">Repair RNode setup</span>
+                        <span class="flash-repair__sub">Use if identity or firmware-hash setup fails.</span>
+                      </span>
+                    </button>
+                    <button type="button" class="flash-repair__action" id="setHashBtn">
+                      <span class="flash-repair__copy">
+                        <span class="flash-repair__label">Re-write firmware hash</span>
+                        <span class="flash-repair__sub">Write hash from loaded firmware.</span>
+                      </span>
+                    </button>
+                    <button type="button" class="flash-repair__action" id="adoptHashBtn">
+                      <span class="flash-repair__copy">
+                        <span class="flash-repair__label">Adopt running hash</span>
+                        <span class="flash-repair__sub">Trust currently running firmware (known-good only).</span>
+                      </span>
+                    </button>
+                    <button type="button" class="flash-repair__action" id="inspectHashBtn">
+                      <span class="flash-repair__copy">
+                        <span class="flash-repair__label">Read RNode status</span>
+                        <span class="flash-repair__sub">Show firmware hash and radio state.</span>
+                      </span>
+                    </button>
+                    <button type="button" class="flash-repair__action" id="saveTncConfigBtn">
+                      <span class="flash-repair__copy">
+                        <span class="flash-repair__label">Keep radio idle</span>
+                        <span class="flash-repair__sub">Clear saved startup radio settings.</span>
+                      </span>
+                    </button>
+                  </div>
+                  <div class="fl-repair-eeprom" id="flRepairEepromSlot"></div>
+                </div>
+              </details>
             </div>
 
-            <div class="flash-primary-action fx-action">
+            <!-- ══ RIGHT COLUMN: ENGINE ACTION RAIL ══ -->
+            <aside class="fl-bench is-empty" id="flBench" aria-label="Flash target">
+              <div class="fl-bench__head" id="flBenchHead">
+                <h3 class="fl-bench__title" id="flBenchTitle">Select your board</h3>
+                <p class="fl-bench__meta" id="flBenchMeta"></p>
+              </div>
+
+              <!-- Frequency Band Control (RNode armed state) -->
+              <div class="fl-band-box" id="flBandRow" hidden>
+                <span class="fl-band-label">Band</span>
+                <div class="fl-band-seg" id="flBandPills" role="radiogroup" aria-label="Frequency band"></div>
+                <span class="fl-band-single" id="flBandStatic" hidden></span>
+              </div>
+
+              <!-- Connected USB Device Row (visible once connected, right above Flash) -->
+              <div class="fx-port fl-port" id="deviceInfo" hidden>
+                <span class="fl-port__left">
+                  <span class="connect-status__dot connect-status__dot--off" id="statusDot" aria-hidden="true"></span>
+                  <span class="connect-status__text" id="statusText">No device selected</span>
+                </span>
+                <button type="button" class="fx-link" id="connectBtn" onclick="connectDevice()" aria-label="Change USB device">Change</button>
+              </div>
+
+              <!-- Handhelds Action -->
+              <div class="fl-hw-action" id="flHwAction" hidden>
+                <button type="button" class="flash-btn flash-btn--ready" id="flHwFlashBtn">Connect →</button>
+                <p class="fx-note" id="flHwNote" role="status"></p>
+              </div>
+
+              <!-- Native flasher.js Action -->
+              <div class="flash-primary-action fx-action" id="flNativeAction">
+                <button type="button" class="flash-btn flash-btn--disabled" id="flashBtn" onclick="startFlash()" disabled>Connect →</button>
                 <p class="fx-note" id="flashBtnNote" role="status"></p>
-                <button type="button" class="flash-btn flash-btn--disabled" id="flashBtn" onclick="startFlash()" disabled>Install</button>
-            </div>
+              </div>
 
-            <!-- Progress and install output -->
-            <div class="flash-progress" id="flashProgress">
+              <!-- Hardware-specific Bootloader Hint (hidden until relevant) -->
+              <p class="fl-bench__prep" id="flBenchPrepText" hidden></p>
+
+              <!-- Progress and Live Technical Log -->
+              <div class="flash-progress" id="flashProgress">
                 <p class="fx-stage" id="progressStage" hidden></p>
                 <div class="progress-header">
-                    <span class="progress-status" id="progressStatus" aria-live="polite">Preparing…</span>
-                    <span class="progress-pct" id="progressPct">0%</span>
+                  <span class="progress-status" id="progressStatus" aria-live="polite">Preparing…</span>
+                  <span class="progress-pct" id="progressPct">0%</span>
                 </div>
                 <div class="progress-bar-track">
-                    <div class="progress-bar-fill" id="progressBar"></div>
+                  <div class="progress-bar-fill" id="progressBar"></div>
                 </div>
                 <p class="fx-note" id="progressHint"></p>
-                <details class="progress-details" id="progressDetails" open><summary>Install output</summary><div class="progress-log" id="progressLog"></div></details>
+                <details class="progress-details" id="progressDetails"><summary>Technical log</summary><div class="progress-log" id="progressLog"></div></details>
                 <div class="fx-skip" id="rsnodeFinishSkip" hidden><button type="button" class="fx-link" id="rsnodeFinishSkipBtn">Skip for now</button></div>
-            </div>
+              </div>
 
-            <div class="flash-result" id="flashResult" role="region" aria-labelledby="resultTitle">
-                <div class="flash-result__icon" id="resultIcon">
-                    <svg id="resultSvg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></svg>
+              <!-- Structured Result & Recovery -->
+              <div class="flash-result" id="flashResult" role="region" aria-labelledby="resultTitle">
+                <div class="flash-result__head">
+                  <div class="flash-result__icon" id="resultIcon">
+                    <svg id="resultSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></svg>
+                  </div>
+                  <h3 class="flash-result__title" id="resultTitle" tabindex="-1"></h3>
                 </div>
-                <h3 class="flash-result__title" id="resultTitle" tabindex="-1"></h3>
                 <div class="flash-result__desc" id="resultDesc"></div>
                 <div class="flash-result__actions" id="resultActions" hidden>
-                    <button type="button" class="flash-result__btn" id="resultActionBtn">
-                        <svg id="resultActionSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>
-                        <span id="resultActionText">Continue</span>
-                    </button>
+                  <button type="button" class="flash-result__btn" id="resultActionBtn">
+                    <svg id="resultActionSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>
+                    <span id="resultActionText">Continue</span>
+                  </button>
                 </div>
                 <ol class="flash-result__fixes" id="resultFixes" hidden></ol>
                 <div class="flash-result__actions" id="resultRecovery" hidden>
-                    <button type="button" class="flash-result__btn" id="resultRetry">Try again <span aria-hidden="true">→</span></button>
-                    <button type="button" class="rsnode-beta__button" id="resultPort">Choose the port again</button>
+                  <button type="button" class="flash-result__btn" id="resultRetry">Try again <span aria-hidden="true">→</span></button>
+                  <button type="button" class="rsnode-beta__button" id="resultPort">Choose port again</button>
                 </div>
                 <details class="flash-result__tech" id="resultTech" hidden>
-                    <summary>Technical details</summary>
-                    <div class="flash-result__tech-body">
-                        <pre class="flash-result__log" id="resultLog" tabindex="0" aria-label="Technical details"></pre>
-                        <button type="button" class="flash-result__copy" id="resultCopy" aria-describedby="resultCopied">Copy</button>
-                        <span class="flash-result__copied" id="resultCopied" role="status"></span>
+                  <summary>Technical details</summary>
+                  <div class="flash-result__tech-body">
+                    <pre class="flash-result__log" id="resultLog" tabindex="0" aria-label="Technical details"></pre>
+                    <div class="flash-result__tech-bar">
+                      <button type="button" class="flash-result__copy" id="resultCopy" aria-describedby="resultCopied">Copy</button>
+                      <span class="flash-result__copied" id="resultCopied" role="status"></span>
                     </div>
+                  </div>
                 </details>
-            </div>
+              </div>
 
-            <!-- rsNode, after an install -->
-            <div class="fx-ready" id="rsnodeReady" hidden>
+              <!-- rsNode Post-Install Role Picker -->
+              <div class="fx-ready" id="rsnodeReady" hidden>
                 <div class="fx-ready__head">
-                    <span class="fx-ready__check" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-                    <h2 class="fx-h2" id="rsnodeReadyTitle" tabindex="-1">rsNode installed</h2>
-                    <p class="fx-ready__sub" id="rsnodeReadySub"></p>
+                  <span class="fx-ready__check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <h2 class="fx-h2" id="rsnodeReadyTitle" tabindex="-1">rsNode installed</h2>
+                  <p class="fx-ready__sub" id="rsnodeReadySub"></p>
                 </div>
                 <div class="fx-roles" id="rsnodeRoles" role="radiogroup" aria-labelledby="rsnodeReadySub">
-                    <button type="button" class="fx-role" id="rsnodeRoleRnode" role="radio" aria-checked="false">
-                        <span class="fx-role__top"><span class="fx-role__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="10" rx="1"/><path d="M9 7V3"/><path d="M15 7V5"/><circle cx="9.5" cy="12" r="1.5"/><path d="M14 11h2.5"/><path d="M14 14h2.5"/></svg></span><span class="fx-role__radio" aria-hidden="true"></span></span>
-                        <span class="fx-role__title">Use as RNode</span>
-                        <span class="fx-role__desc">The LoRa radio for Ratspeak over USB, Bluetooth, or Wi-Fi.</span>
-                        <span class="fx-role__foot"><span>Ready now, safe to unplug</span><span aria-hidden="true">→</span></span>
-                    </button>
-                    <button type="button" class="fx-role" id="rsnodeRoleRepeater" role="radio" aria-checked="false">
-                        <span class="fx-role__top"><span class="fx-role__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v9"/><path d="M8 21h8"/><circle cx="12" cy="9" r="2"/><path d="M8.5 5.5a5 5 0 0 0 0 7"/><path d="M15.5 5.5a5 5 0 0 1 0 7"/><path d="M5.5 2.5a9.2 9.2 0 0 0 0 13"/><path d="M18.5 2.5a9.2 9.2 0 0 1 0 13"/></svg></span><span class="fx-role__radio" aria-hidden="true"></span></span>
-                        <span class="fx-role__title">Set up as Repeater</span>
-                        <span class="fx-role__desc">Forwards mesh traffic on its own, with no app attached.</span>
-                        <span class="fx-role__foot"><span>Choose region and radio</span><span aria-hidden="true">→</span></span>
-                    </button>
+                  <button type="button" class="fx-role" id="rsnodeRoleRnode" role="radio" aria-checked="false">
+                    <span class="fx-role__top"><span class="fx-role__title">Use as RNode</span><span class="fx-role__radio" aria-hidden="true"></span></span>
+                    <span class="fx-role__desc">LoRa radio for Ratspeak Core over USB, Bluetooth, or Wi-Fi.</span>
+                    <span class="fx-role__foot"><span>Ready now, safe to unplug</span><span aria-hidden="true">→</span></span>
+                  </button>
+                  <button type="button" class="fx-role" id="rsnodeRoleRepeater" role="radio" aria-checked="false">
+                    <span class="fx-role__top"><span class="fx-role__title">Set up as Repeater</span><span class="fx-role__radio" aria-hidden="true"></span></span>
+                    <span class="fx-role__desc">Forwards mesh traffic on its own, with no app attached.</span>
+                    <span class="fx-role__foot"><span>Choose region and radio</span><span aria-hidden="true">→</span></span>
+                  </button>
                 </div>
                 <div class="fx-done" id="rsnodeReadyRnode" hidden>
-                    <div>
-                        <strong>All set, safe to unplug.</strong>
-                        <span class="fx-note">Connect it in Ratspeak over USB any time, or pair Bluetooth while it&rsquo;s plugged in.</span>
-                    </div>
-                    <div class="fx-done__actions">
-                        <button type="button" class="rsnode-beta__button" id="rsnodeReadyPair">Pair Bluetooth</button>
-                        <button type="button" class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeReadyAnother">Flash another</button>
-                    </div>
+                  <div>
+                    <strong>All set, safe to unplug.</strong>
+                    <span class="fx-note">Connect it in Ratspeak Core over USB any time, or pair Bluetooth while it&rsquo;s plugged in.</span>
+                  </div>
+                  <div class="fx-done__actions">
+                    <button type="button" class="rsnode-beta__button" id="rsnodeReadyPair">Pair Bluetooth</button>
+                    <button type="button" class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeReadyAnother">Flash another</button>
+                  </div>
                 </div>
                 <div class="fx-ready__slot" id="rsnodeReadyRepeater" hidden></div>
                 <p class="fx-ready__foot" id="rsnodeReadyFoot"><button type="button" class="fx-link" id="rsnodeReadyBack">← Flash another board</button></p>
-            </div>
+              </div>
 
-            <!-- RNode repair tools -->
-            <details class="flash-cta__repair" id="flashRepair">
-                <summary class="flash-cta__repair-summary">
-                    <span class="flash-cta__repair-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4 2.6-2.6Z"/></svg>
-                        RNode repair tools
-                    </span>
-                    <span class="flash-cta__repair-meta">Repair and inspect an RNode without re-flashing</span>
-                    <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                </summary>
-                <div class="flash-cta__repair-body">
-                    <div class="flash-repair__list">
-                        <button type="button" class="flash-repair__action" id="reprovisionBtn">
-                            <span class="flash-repair__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="0.5"/><path d="M9 3v3"/><path d="M15 3v3"/><path d="M9 18v3"/><path d="M15 18v3"/><path d="M3 9h3"/><path d="M3 15h3"/><path d="M18 9h3"/><path d="M18 15h3"/></svg>
-                            </span>
-                            <span class="flash-repair__copy">
-                                <span class="flash-repair__label">Repair RNode setup</span>
-                                <span class="flash-repair__sub">Use if identity or firmware-hash setup fails.</span>
-                            </span>
-                        </button>
-                        <button type="button" class="flash-repair__action" id="setHashBtn">
-                            <span class="flash-repair__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18.5" cy="18.5" r="3"/></svg>
-                            </span>
-                            <span class="flash-repair__copy">
-                                <span class="flash-repair__label">Re-write firmware hash</span>
-                                <span class="flash-repair__sub">Writes the hash from the loaded firmware file.</span>
-                            </span>
-                        </button>
-                        <button type="button" class="flash-repair__action" id="adoptHashBtn">
-                            <span class="flash-repair__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
-                            </span>
-                            <span class="flash-repair__copy">
-                                <span class="flash-repair__label">Adopt running hash</span>
-                                <span class="flash-repair__sub">Trusts the firmware currently running on the board. Use only with a known-good installation; this does not repair corrupted firmware.</span>
-                            </span>
-                        </button>
-                        <button type="button" class="flash-repair__action" id="inspectHashBtn">
-                            <span class="flash-repair__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18"/><path d="M3 12h18"/><path d="M3 19h10"/><path d="m17 16 4 4"/><circle cx="16.5" cy="15.5" r="3.5"/></svg>
-                            </span>
-                            <span class="flash-repair__copy">
-                                <span class="flash-repair__label">Read RNode status</span>
-                                <span class="flash-repair__sub">Shows firmware hash and startup radio state.</span>
-                            </span>
-                        </button>
-                        <button type="button" class="flash-repair__action" id="saveTncConfigBtn">
-                            <span class="flash-repair__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h10"/><path d="M4 17h7"/><path d="M17 14v6"/><path d="M14 17h6"/></svg>
-                            </span>
-                            <span class="flash-repair__copy">
-                                <span class="flash-repair__label">Keep radio idle</span>
-                                <span class="flash-repair__sub">Clears saved startup radio settings for Ratspeak-controlled use.</span>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-            </details>
+              <!-- Minimal Rail Footer -->
+              <footer class="fl-bench__foot" id="flBenchFoot">
+                <a id="flBenchDownload" href="/api/firmware?source=rnode" hidden>Download .zip</a>
+                <span class="fl-bench__sep" id="flBenchSep1" aria-hidden="true" hidden>·</span>
+                <a id="flBenchNotes" href="https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0" data-release-notes="Ratspeak Handheld" hidden>Release notes</a>
+                <span class="fl-bench__sep" id="flBenchSep2" aria-hidden="true" hidden>·</span>
+                <a id="flBenchGuide" href="https://docs.ratspeak.org/docs/hardware/flashing-firmware" target="_blank" rel="noopener">Guide ↗</a>
+              </footer>
+            </aside>
+
+          </div>
         </section>
 
-        <!-- rsNode: manage a connected node -->
+        <!-- rsNode Connected Node Management (Full-Width Clean Stage) -->
         <section class="fx-manage" id="rsnodeManage" aria-label="Manage connected node" hidden>
-            <div class="fx-card fx-empty" id="rsnodeManageEmpty">
-                <span class="fx-empty__icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0V8z"/><path d="M12 18v4"/></svg></span>
-                <h2 class="fx-h2">Connect your rsNode</h2>
-                <p class="fx-sub">Plug it in over USB to see its screen, set up a Repeater, or change its Wi-Fi and managers.</p>
-                <button type="button" class="flash-btn flash-btn--ready" id="rsnodeManageConnect">Select USB device <span aria-hidden="true">→</span></button>
+          <div class="fx-card fx-empty" id="rsnodeManageEmpty">
+            <h2 class="fx-h2">Connect your rsNode</h2>
+            <p class="fx-sub">Plug in over USB to view the screen, configure a Repeater, or edit Wi-Fi and managers.</p>
+            <button type="button" class="flash-btn flash-btn--ready" id="rsnodeManageConnect">Select USB device →</button>
+          </div>
+
+          <div class="fx-card fx-tools" id="rsnodeManageTools" hidden>
+            <div class="fx-tabs" role="tablist" aria-label="Node tools">
+              <button type="button" class="fx-tab" role="tab" data-panel="rsnodeDevice" aria-controls="rsnodeDevice" aria-selected="true">Live screen</button>
+              <button type="button" class="fx-tab" role="tab" data-panel="rsnodeRepeater" aria-controls="rsnodeRepeater" aria-selected="false" tabindex="-1">Repeater</button>
+              <button type="button" class="fx-tab" role="tab" id="rsnodeSettingsTab" data-panel="rsnodeSettings" aria-controls="rsnodeSettings" aria-selected="false" tabindex="-1">Wi-Fi &amp; Hub</button>
+              <button type="button" class="fx-tab" role="tab" data-panel="rsnodeOwner" aria-controls="rsnodeOwner" aria-selected="false" tabindex="-1">Managers</button>
             </div>
-            <div class="fx-card fx-tools" id="rsnodeManageTools" hidden>
-                <div class="fx-tabs" role="tablist" aria-label="Node tools">
-                    <button type="button" class="fx-tab" role="tab" data-panel="rsnodeDevice" aria-controls="rsnodeDevice" aria-selected="true">Live screen</button>
-                    <button type="button" class="fx-tab" role="tab" data-panel="rsnodeRepeater" aria-controls="rsnodeRepeater" aria-selected="false" tabindex="-1">Repeater</button>
-                    <button type="button" class="fx-tab" role="tab" id="rsnodeSettingsTab" data-panel="rsnodeSettings" aria-controls="rsnodeSettings" aria-selected="false" tabindex="-1">Wi-Fi &amp; Hub</button>
-                    <button type="button" class="fx-tab" role="tab" data-panel="rsnodeOwner" aria-controls="rsnodeOwner" aria-selected="false" tabindex="-1">Managers</button>
-                </div>
-                <div class="fx-banner" id="rsnodeStampsBanner" role="status" hidden>
-                    <span id="rsnodeStampsBannerText">This node doesn&rsquo;t have its Reticulum 1.6.1 stamps yet.</span>
-                    <button type="button" class="rsnode-beta__button" id="rsnodeStampsFinish">Finish setup now</button>
-                </div>
-                <div class="fx-panels" id="rsnodePanels">
-            <details class="flash-cta__repair rsnode-repeater" id="rsnodeRepeater" name="rsnode-tools" hidden>
-                <summary class="flash-cta__repair-summary">
-                    <span class="flash-cta__repair-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8"/><path d="M9 21h6"/><circle cx="12" cy="10" r="2"/><path d="M7.8 5.8a6 6 0 0 0 0 8.4"/><path d="M16.2 5.8a6 6 0 0 1 0 8.4"/><path d="M5 3a10 10 0 0 0 0 14"/><path d="M19 3a10 10 0 0 1 0 14"/></svg>
-                        Set up as a Repeater
-                    </span>
-                    <span class="flash-cta__repair-meta" id="rsnodeRepeaterMeta">Region, Owner, and Wi-Fi over USB</span>
-                    <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                </summary>
-                <div class="flash-cta__repair-body">
-                    <p class="rsnode-tools__lede">A Repeater forwards mesh traffic on its own. Choose its radio settings to set it up over USB. Add an Owner if you want to manage it from Ratspeak.</p>
-                    <form id="rsnodeRepeaterForm" novalidate>
-                        <fieldset class="rsnode-owner__fields" id="rsnodeRepeaterFields">
-                            <fieldset class="rsnode-settings__group">
-                                <legend class="rnode-source__label">Radio</legend>
-                                <div class="rsnode-settings__grid">
-                                    <label class="rsnode-settings__field" for="rsnodeRepeaterRegion"><span class="rsnode-settings__label">Region</span>
-                                        <select class="rnode-variant-select" id="rsnodeRepeaterRegion"></select></label>
-                                    <label class="rsnode-settings__field" for="rsnodeRepeaterPreset"><span class="rsnode-settings__label">Preset</span>
-                                        <select class="rnode-variant-select" id="rsnodeRepeaterPreset" aria-describedby="rsnodeRepeaterRadio"></select></label>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodeRepeaterRadio"></p>
-                                <span class="rsnode-settings__label" id="rsnodeLimitsLabel">LIMITS</span>
-                                <div class="rsnode-settings__choices" role="radiogroup" aria-labelledby="rsnodeLimitsLabel" aria-describedby="rsnodeLimitsHelp">
-                                    <label class="rsnode-settings__choice"><input type="radio" name="rsnodeRepeaterLimits" value="off" checked><span>Off</span></label>
-                                    <label class="rsnode-settings__choice"><input type="radio" name="rsnodeRepeaterLimits" value="default"><span>Default</span></label>
-                                    <label class="rsnode-settings__choice"><input type="radio" name="rsnodeRepeaterLimits" value="custom"><span>Custom</span></label>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodeLimitsHelp"></p>
-                                <div class="rsnode-settings__grid" id="rsnodeLimitsCustom" hidden>
-                                    <label class="rsnode-settings__field" for="rsnodeLimitsPower"><span class="rsnode-settings__label">Power limit (dBm)</span>
-                                        <input class="rsnode-owner__input" id="rsnodeLimitsPower" type="text" inputmode="numeric" autocomplete="off" value="14"></label>
-                                    <label class="rsnode-beta__check rsnode-settings__wide"><input type="checkbox" id="rsnodeLimitsDuty" checked><span>Keep the region's airtime limit</span></label>
-                                </div>
-                                <p class="rsnode-repeater__rules" id="rsnodeRepeaterRules">You are responsible for following the radio rules where you use it, including frequency, power, and airtime limits.</p>
-                                <label class="rsnode-beta__check"><input type="checkbox" id="rsnodeRepeaterAccept" aria-describedby="rsnodeRepeaterRules"><span>I understand and accept this.</span></label>
-                            </fieldset>
-                            <fieldset class="rsnode-settings__group">
-                                <legend class="rnode-source__label">Owner (optional)</legend>
-                                <p class="rsnode-tools__help">An Owner manages the Repeater by messaging it from Ratspeak, and replaces any Owner the node has now. Leave it empty to manage it here over USB or from its menu.</p>
-                                <div class="rsnode-repeater__owner" id="rsnodeRepeaterOwnerEntry">
-                                    <input class="rsnode-owner__input" id="rsnodeRepeaterOwner" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your Ratspeak LXMF address (optional)" aria-label="Owner's Ratspeak LXMF address" aria-describedby="rsnodeRepeaterOwnerNote">
-                                    <button class="rsnode-beta__button" id="rsnodeRepeaterScan" type="button">Scan contact card</button>
-                                </div>
-                                <div class="rsnode-repeater__scanned" id="rsnodeRepeaterScanned" hidden>
-                                    <span><strong id="rsnodeRepeaterScannedName"></strong><code id="rsnodeRepeaterScannedAddress"></code></span>
-                                    <button class="rsnode-beta__lock" id="rsnodeRepeaterScannedClear" type="button">Change</button>
-                                </div>
-                                <div class="rsnode-repeater__scanner" id="rsnodeRepeaterScanner" hidden>
-                                    <video id="rsnodeRepeaterVideo" playsinline muted aria-label="Camera"></video>
-                                    <button class="rsnode-beta__button" id="rsnodeRepeaterScanStop" type="button">Stop camera</button>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodeRepeaterOwnerNote" aria-live="polite">Paste your address from Ratspeak, or scan your contact card there. A scanned card also gives the node your key, so it can reply right away.</p>
-                            </fieldset>
-                            <fieldset class="rsnode-settings__group" data-wifi-only>
-                                <legend class="rnode-source__label">Reach it from anywhere (optional)</legend>
-                                <label class="rsnode-beta__check"><input type="checkbox" id="rsnodeRepeaterRemote"><span>Connect it to a Reticulum TCP server so you can reach it from anywhere.</span></label>
-                                <div class="rsnode-settings__grid" id="rsnodeRepeaterRemoteFields" hidden>
-                                    <label class="rsnode-settings__field" for="rsnodeRepeaterWifiName"><span class="rsnode-settings__label">Wi-Fi network</span>
-                                        <input class="rsnode-owner__input" id="rsnodeRepeaterWifiName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-                                    <label class="rsnode-settings__field" for="rsnodeRepeaterWifiPassword"><span class="rsnode-settings__label">Wi-Fi password</span>
-                                        <input class="rsnode-owner__input" id="rsnodeRepeaterWifiPassword" type="password" autocomplete="new-password" aria-describedby="rsnodeRepeaterRemoteHelp"></label>
-                                    <label class="rsnode-settings__field" for="rsnodeRepeaterServer"><span class="rsnode-settings__label">Server</span>
-                                        <input class="rsnode-owner__input" id="rsnodeRepeaterServer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rns.example.org"></label>
-                                    <label class="rsnode-settings__field" for="rsnodeRepeaterServerPort"><span class="rsnode-settings__label">Port</span>
-                                        <input class="rsnode-owner__input" id="rsnodeRepeaterServerPort" type="text" inputmode="numeric" autocomplete="off" value="4242"></label>
-                                    <p class="rsnode-tools__help rsnode-settings__wide" id="rsnodeRepeaterRemoteHelp">The node joins this Wi-Fi network, then connects to the server. Leave the password empty for an open network, or to keep the one the node has.</p>
-                                </div>
-                            </fieldset>
-                        </fieldset>
-                    </form>
-                    <div class="flash-connect-tips rsnode-tools__tips" id="rsnodeRepeaterTips">
-                        <div class="flash-connect-tips__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Before you start</div>
-                        <ul>
-                            <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak or a serial monitor.</li>
-                            <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
-                            <li>Finish setup restarts the node as a Repeater.<span data-wifi-only> It may restart once more first to join Wi-Fi.</span></li>
-                        </ul>
-                    </div>
-                    <div class="rsnode-tools__actions">
-                        <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeRepeaterFinish" type="submit" form="rsnodeRepeaterForm" aria-describedby="rsnodeRepeaterSummary">Finish setup</button>
-                        <button class="rsnode-beta__button" id="rsnodeRepeaterGo" type="button" aria-describedby="rsnodeRepeaterLater" disabled>Start repeating</button>
-                        <button class="rsnode-beta__button" id="rsnodeRepeaterStop" type="button" disabled hidden>Stop repeating</button>
-                        <p class="rsnode-tools__summary" id="rsnodeRepeaterSummary"></p>
-                        <button class="rsnode-beta__button rsnode-tools__end" id="rsnodeRepeaterExit" type="button" disabled hidden>Return to RNode mode…</button>
-                    </div>
-                    <p class="rsnode-tools__help" id="rsnodeRepeaterLater">Finish setup saves these settings without repeating yet. Start repeating here, later from Ratspeak with /start, or from the board's menu.</p>
-                    <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
-                    <div id="rsnodeRepeaterActivity">
-                        <p class="rsnode-tools__state"><span class="rsnode-tools__dot" id="rsnodeRepeaterDot" aria-hidden="true"></span><span class="rsnode-beta__status progress-status" id="rsnodeRepeaterStatus" role="status" aria-live="polite"></span></p>
-                        <div class="rsnode-repeater__card" id="rsnodeRepeaterCard" hidden>
-                            <canvas class="rsnode-repeater__qr" id="rsnodeRepeaterQr" width="900" height="900" role="img" aria-label="The node's contact card as a QR code"></canvas>
-                            <div class="rsnode-repeater__card-info">
-                                <p class="rsnode-tools__lede">Scan this in Ratspeak to add your rsNode as a contact. You can then manage it by messaging it.</p>
-                                <dl class="rsnode-tools__facts">
-                                    <div><dt>Node</dt><dd id="rsnodeRepeaterCardName"></dd></div>
-                                    <div><dt>Address</dt><dd><code id="rsnodeRepeaterCardAddress"></code></dd></div>
-                                    <div id="rsnodeRepeaterCardStampsRow" hidden><dt>Stamps</dt><dd id="rsnodeRepeaterCardStamps"></dd></div>
-                                </dl>
-                                <div class="rsnode-tools__actions">
-                                    <button class="rsnode-beta__button" id="rsnodeRepeaterCopy" type="button">Copy card</button>
-                                    <button class="rsnode-beta__button" id="rsnodeRepeaterSave" type="button">Save image</button>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodeRepeaterCardNote" hidden></p>
-                                <pre class="rsnode-device__details" id="rsnodeRepeaterCardText" tabindex="0" aria-label="The node's contact card" hidden></pre>
-                            </div>
-                        </div>
-                        <details class="rsnode-tools__log"><summary>USB log</summary><div class="progress-log"></div></details>
-                    </div>
-                </div>
-            </details>
 
-            <details class="flash-cta__repair rsnode-device" id="rsnodeDevice" name="rsnode-tools" hidden>
-                <summary class="flash-cta__repair-summary">
-                    <span class="flash-cta__repair-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
-                        rsNode live view
-                    </span>
-                    <span class="flash-cta__repair-meta" id="rsnodeDeviceMeta">See the node’s screen and status over USB</span>
-                    <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                </summary>
-                <div class="flash-cta__repair-body">
-                    <p class="rsnode-tools__lede" id="rsnodeDeviceLede">Watch the node's screen and read its status over USB.</p>
-                    <div class="rsnode-device__layout">
-                        <figure class="rsnode-device__screen">
-                            <div class="rsnode-device__bezel" id="rsnodeScreenBezel">
-                                <canvas id="rsnodeScreen" width="128" height="64" role="img" aria-label="The node's screen"></canvas>
-                                <span class="rsnode-device__placeholder" id="rsnodeScreenEmpty">Connect to see the screen</span>
-                            </div>
-                            <div class="flash-connect-tips rsnode-device__check" id="rsnodeCheck" hidden>
-                                <div class="flash-connect-tips__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12.5 11 15.5 16 9.5"/></svg> Status check</div>
-                                <ul id="rsnodeCheckList"></ul>
-                            </div>
-                            <figcaption class="rsnode-device__caption"><span class="rsnode-tools__dot" id="rsnodeLiveDot" aria-hidden="true"></span><span id="rsnodeScreenState">Not connected</span></figcaption>
-                        </figure>
-                        <div class="rsnode-device__info">
-                            <div class="flash-connect-tips rsnode-tools__tips" id="rsnodeFactsEmpty">
-                                <div class="flash-connect-tips__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Before you connect</div>
-                                <ul>
-                                    <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak or a serial monitor.</li>
-                                    <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
-                                    <li>A Repeater answers status over USB, and so does an RNode that another app is using.</li>
-                                </ul>
-                            </div>
-                            <dl class="rsnode-tools__facts" id="rsnodeFacts" hidden>
-                                <div data-fact="node"><dt>Node</dt><dd></dd></div>
-                                <div data-fact="board"><dt>Board</dt><dd></dd></div>
-                                <div data-fact="firmware"><dt>Firmware</dt><dd></dd></div>
-                                <div data-fact="owners"><dt>Managers</dt><dd></dd></div>
-                                <div data-fact="repeater"><dt>Repeater</dt><dd></dd></div>
-                                <div data-fact="forwarding"><dt>Forwarding</dt><dd></dd></div>
-                                <div data-fact="stamps"><dt>Stamps</dt><dd></dd></div>
-                                <div data-fact="wifi"><dt>Wi-Fi</dt><dd></dd></div>
-                                <div data-fact="radio"><dt>Radio</dt><dd></dd></div>
-                                <div data-fact="packets"><dt>Packets</dt><dd></dd></div>
-                                <div data-fact="channel"><dt>Channel</dt><dd></dd></div>
-                                <div data-fact="battery"><dt>Battery</dt><dd></dd></div>
-                            </dl>
-                        </div>
-                    </div>
-                    <div class="rsnode-device__lights" id="rsnodeLights" hidden>
-                        <span class="rnode-source__label">Lights on the board</span>
-                        <dl class="rsnode-tools__facts" id="rsnodeLightsList"></dl>
-                    </div>
-                    <div class="rsnode-tools__actions">
-                        <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeConnect" type="button">Connect</button>
-                        <button class="rsnode-beta__button" id="rsnodeRecheck" type="button" disabled hidden>Check again</button>
-                        <button class="rsnode-beta__button" id="rsnodeScreenshot" type="button" disabled hidden>Save screenshot</button>
-                        <button class="rsnode-beta__button" id="rsnodeCopyDetails" type="button" disabled hidden>Copy details</button>
-                        <button class="rsnode-beta__button" id="rsnodePair" type="button" aria-describedby="rsnodePairNote" disabled hidden>Start Bluetooth pairing</button>
-                        <button class="rsnode-beta__button rsnode-tools__end" id="rsnodeRestart" type="button" disabled hidden>Restart node…</button>
-                    </div>
-                    <p class="rsnode-tools__help rsnode-tools__pair-note" id="rsnodePairNote" hidden>Bluetooth is off while Wi-Fi is on. Turn Wi-Fi off in Settings to pair.</p>
-                    <p class="rsnode-tools__notice" id="rsnodePairCode" role="status" aria-live="polite" hidden></p>
-                    <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
-                    <p class="rsnode-beta__status" id="rsnodeDeviceStatus" role="status" aria-live="polite"></p>
-                    <pre class="rsnode-device__details" id="rsnodeDetailsText" tabindex="0" aria-label="Node details" hidden></pre>
-                </div>
-            </details>
-
-            <details class="flash-cta__repair rsnode-settings" id="rsnodeSettings" name="rsnode-tools" hidden>
-                <summary class="flash-cta__repair-summary">
-                    <span class="flash-cta__repair-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-                        rsNode settings
-                    </span>
-                    <span class="flash-cta__repair-meta" id="rsnodeSettingsMeta">Wi-Fi, peers, uplink, and message stamps over USB &middot; saving restarts the node</span>
-                    <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                </summary>
-                <div class="flash-cta__repair-body">
-                    <p class="rsnode-tools__lede">Requires firmware with USB settings support. Read the node's settings, change them here, and save. Saving restarts the node. To choose the region, preset, and LIMITS, use Set up as a Repeater.</p>
-                    <form id="rsnodeSettingsForm" novalidate hidden>
-                        <fieldset class="rsnode-owner__fields" id="rsnodeSettingsFields">
-                            <p class="rsnode-settings__persona" id="rsnodeSettingsPersona"></p>
-                            <fieldset class="rsnode-settings__group" id="rsnodeWifiGroup">
-                                <legend class="rnode-source__label">Wi-Fi</legend>
-                                <div class="rsnode-settings__choices">
-                                    <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="off"><span>Off</span></label>
-                                    <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="join"><span>Join a network</span></label>
-                                    <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="own"><span>Own network</span></label>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodeWifiNote"></p>
-                                <div class="rsnode-settings__grid" id="rsnodeWifiFields">
-                                    <label class="rsnode-settings__field" for="rsnodeWifiName"><span class="rsnode-settings__label" id="rsnodeWifiNameLabel">Network name</span>
-                                        <input class="rsnode-owner__input" id="rsnodeWifiName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-                                    <div class="rsnode-settings__field">
-                                        <span class="rsnode-settings__label" id="rsnodeWifiPasswordLabel">Wi-Fi password</span>
-                                        <p class="rsnode-settings__secret" id="rsnodeWifiPasswordStored"><span id="rsnodeWifiPasswordState"></span><button class="rsnode-beta__lock" id="rsnodeWifiPasswordChange" type="button" aria-describedby="rsnodeWifiPasswordLabel">Change</button></p>
-                                        <input class="rsnode-owner__input" id="rsnodeWifiPassword" type="password" autocomplete="new-password" aria-labelledby="rsnodeWifiPasswordLabel" aria-describedby="rsnodeWifiPasswordHelp" hidden>
-                                        <p class="rsnode-tools__help" id="rsnodeWifiPasswordHelp"></p>
-                                    </div>
-                                    <label class="rsnode-settings__field" for="rsnodeWifiChannel" id="rsnodeWifiChannelField"><span class="rsnode-settings__label">Channel</span>
-                                        <select class="rnode-variant-select" id="rsnodeWifiChannel"></select></label>
-                                    <label class="rsnode-beta__check rsnode-settings__wide" id="rsnodeWifiFixedField"><input type="checkbox" id="rsnodeWifiFixed"><span>Use a fixed address</span></label>
-                                    <div class="rsnode-settings__grid rsnode-settings__wide" id="rsnodeWifiFixedFields">
-                                        <label class="rsnode-settings__field" for="rsnodeWifiAddress"><span class="rsnode-settings__label">Address</span>
-                                            <input class="rsnode-owner__input" id="rsnodeWifiAddress" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.50"></label>
-                                        <label class="rsnode-settings__field" for="rsnodeWifiNetmask"><span class="rsnode-settings__label">Subnet mask</span>
-                                            <input class="rsnode-owner__input" id="rsnodeWifiNetmask" type="text" inputmode="decimal" autocomplete="off" placeholder="255.255.255.0"></label>
-                                        <label class="rsnode-settings__field" for="rsnodeWifiGateway"><span class="rsnode-settings__label">Gateway (optional)</span>
-                                            <input class="rsnode-owner__input" id="rsnodeWifiGateway" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.1"></label>
-                                        <label class="rsnode-settings__field" for="rsnodeWifiDns"><span class="rsnode-settings__label">DNS (optional)</span>
-                                            <input class="rsnode-owner__input" id="rsnodeWifiDns" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.1"></label>
-                                    </div>
-                                </div>
-                            </fieldset>
-                            <fieldset class="rsnode-settings__group" id="rsnodePeersGroup">
-                                <legend class="rnode-source__label">Accept peers</legend>
-                                <label class="rsnode-beta__check"><input type="checkbox" id="rsnodePeersEnabled"><span>Accept Reticulum peers over TCP</span></label>
-                                <div class="rsnode-settings__grid">
-                                    <label class="rsnode-settings__field" for="rsnodePeersPort"><span class="rsnode-settings__label">Port</span>
-                                        <input class="rsnode-owner__input" id="rsnodePeersPort" type="text" inputmode="numeric" autocomplete="off" aria-describedby="rsnodePeersHelp"></label>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodePeersHelp">Reticulum apps add a TCP client to the node's Wi-Fi address on this port. Up to 2 peers.</p>
-                            </fieldset>
-                            <fieldset class="rsnode-settings__group" id="rsnodeUplinkGroup">
-                                <legend class="rnode-source__label">Uplink</legend>
-                                <label class="rsnode-beta__check"><input type="checkbox" id="rsnodeUplinkEnabled"><span>Connect to a Reticulum node over TCP</span></label>
-                                <div class="rsnode-settings__grid">
-                                    <label class="rsnode-settings__field" for="rsnodeUplinkHost"><span class="rsnode-settings__label">Host</span>
-                                        <input class="rsnode-owner__input" id="rsnodeUplinkHost" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rns.example.org"></label>
-                                    <label class="rsnode-settings__field" for="rsnodeUplinkPort"><span class="rsnode-settings__label">Port</span>
-                                        <input class="rsnode-owner__input" id="rsnodeUplinkPort" type="text" inputmode="numeric" autocomplete="off" placeholder="4242"></label>
-                                </div>
-                            </fieldset>
-                            <fieldset class="rsnode-settings__group" id="rsnodeStampsGroup">
-                                <legend class="rnode-source__label">Message stamps</legend>
-                                <div class="rsnode-settings__grid">
-                                    <label class="rsnode-settings__field" for="rsnodeStampCostMax"><span class="rsnode-settings__label">Highest message stamp cost</span>
-                                        <select class="rnode-variant-select" id="rsnodeStampCostMax" aria-describedby="rsnodeStampCostHelp"></select></label>
-                                </div>
-                                <p class="rsnode-tools__help" id="rsnodeStampCostHelp">The node stamps its replies to managers whose app asks for a stamp, up to this cost. The default is 20.</p>
-                            </fieldset>
-                            <div class="rsnode-settings__group" id="rsnodeRadioGroup">
-                                <span class="rnode-source__label">Radio</span>
-                                <dl class="rsnode-tools__facts">
-                                    <div><dt>Region</dt><dd id="rsnodeSettingsRegion"></dd></div>
-                                    <div><dt>Radio</dt><dd id="rsnodeSettingsRadio"></dd></div>
-                                    <div><dt>LoRa IFAC</dt><dd id="rsnodeSettingsIfac"></dd></div>
-                                </dl>
-                                <p class="rsnode-tools__help">Change the region, preset, and LIMITS in Set up as a Repeater<span data-screen-only>, or on the Repeater's own menus</span>.</p>
-                            </div>
-                        </fieldset>
-                    </form>
-                    <div class="flash-connect-tips rsnode-tools__tips" id="rsnodeSettingsTips">
-                        <div class="flash-connect-tips__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Before you read</div>
-                        <ul>
-                            <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak or a serial monitor.</li>
-                            <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
-                            <li>An RNode another app is using over Bluetooth or Wi-Fi shows its settings but saves none: disconnect that app<span data-screen-only>, or hold USB on the node</span>.</li>
-                        </ul>
-                    </div>
-                    <div class="rsnode-tools__actions">
-                        <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeSettingsSave" type="submit" form="rsnodeSettingsForm" aria-describedby="rsnodeSettingsSummary" hidden>Save and restart</button>
-                        <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeSettingsRead" type="button">Read settings</button>
-                        <p class="rsnode-tools__summary" id="rsnodeSettingsSummary"></p>
-                    </div>
-                    <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
-                    <div id="rsnodeSettingsActivity">
-                        <p class="rsnode-tools__state"><span class="rsnode-tools__dot" id="rsnodeSettingsDot" aria-hidden="true"></span><span class="rsnode-beta__status progress-status" id="rsnodeSettingsStatus" role="status" aria-live="polite"></span></p>
-                        <details class="rsnode-tools__log"><summary>USB log</summary><div class="progress-log"></div></details>
-                    </div>
-                </div>
-            </details>
-
-            <details class="flash-cta__repair rsnode-owner" id="rsnodeOwner" name="rsnode-tools" hidden>
-                <summary class="flash-cta__repair-summary">
-                    <span class="flash-cta__repair-label">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-                        rsNode device management
-                    </span>
-                    <span class="flash-cta__repair-meta">Edit a Repeater’s Owner and Admins over USB</span>
-                    <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                </summary>
-                <div class="flash-cta__repair-body">
-                    <p class="rsnode-tools__lede">Managers are optional. An Owner manages the Repeater from Ratspeak; Admins can too, with fewer rights.</p>
-                    <form id="rsnodeOwnerForm" novalidate>
-                        <fieldset class="rsnode-owner__fields" id="rsnodeOwnerFields">
-                            <div class="rsnode-owner__grid">
-                                <div class="rsnode-owner__field">
-                                    <span class="rnode-source__label" id="rsnodeManagersLabel">Managers</span>
-                                    <ul class="rsnode-managers" id="rsnodeManagers" aria-labelledby="rsnodeManagersLabel"></ul>
-                                    <p class="rsnode-tools__help" id="rsnodeManagersEmpty">Add yourself as the Owner with your Ratspeak LXMF address, or read the node to see its managers.</p>
-                                    <div class="rsnode-managers__editor" id="rsnodeManagerEditor" hidden>
-                                        <input class="rsnode-owner__input" id="rsnodeOwnerHash" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="LXMF address or identity hash" aria-label="Manager's LXMF address or identity hash" aria-describedby="rsnodeManagerNote">
-                                        <select class="rnode-variant-select" id="rsnodeOwnerKind" aria-label="Hash type">
-                                            <option value="lxmf">LXMF address</option>
-                                            <option value="identity">Identity hash</option>
-                                        </select>
-                                        <select class="rnode-variant-select" id="rsnodeOwnerRole" aria-label="Role" aria-describedby="rsnodeRoleHelp">
-                                            <option value="owner">Owner</option>
-                                            <option value="admin">Admin</option>
-                                        </select>
-                                        <p class="rsnode-tools__help" id="rsnodeRoleHelp">The Owner changes settings and managers. Admins read status and settings and install updates. Settings access requires firmware that supports it.</p>
-                                        <div class="rsnode-managers__editor-actions">
-                                            <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeManagerDone" type="button">Add</button>
-                                            <button class="rsnode-beta__button" id="rsnodeManagerCancel" type="button">Cancel</button>
-                                        </div>
-                                        <p class="rsnode-tools__help" id="rsnodeManagerNote" hidden></p>
-                                    </div>
-                                    <p class="rsnode-managers__add"><button class="rsnode-beta__lock" id="rsnodeManagerAdd" type="button">Add manager</button><span class="rsnode-tools__help" id="rsnodeManagersFull" hidden>A node holds up to 4 managers.</span></p>
-                                </div>
-                            </div>
-                            <div class="flash-connect-tips rsnode-tools__tips">
-                                <div class="flash-connect-tips__head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Before you save</div>
-                                <ul>
-                                    <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak or a serial monitor.</li>
-                                    <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
-                                    <li data-screen-only>Some betas require RNode mode for manager changes: stop and exit the Repeater first if a change is refused. In RNode, hold USB on the home menu to take over from another app.</li>
-                                    <li>A node without an identity yet (older firmware) gets one with its first manager, so its Bluetooth or Wi-Fi radio must be running (a normal RNode boot has one).</li>
-                                </ul>
-                            </div>
-                            <div class="rsnode-tools__actions">
-                                <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeOwnerSave" type="submit" aria-describedby="rsnodeOwnerSummary" disabled>Save to rsNode</button>
-                                <button class="rsnode-beta__button" id="rsnodeOwnerRead" type="button">Read from node</button>
-                                <p class="rsnode-tools__summary" id="rsnodeOwnerSummary">Nothing to save yet. Add a manager.</p>
-                            </div>
-                            <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
-                        </fieldset>
-                    </form>
-                    <div id="rsnodeOwnerActivity">
-                        <p class="rsnode-tools__state"><span class="rsnode-tools__dot" id="rsnodeOwnerDot" aria-hidden="true"></span><span class="rsnode-beta__status progress-status" id="rsnodeOwnerStatus" role="status" aria-live="polite"></span></p>
-                        <div class="rsnode-owner__result" id="rsnodeOwnerResult" hidden>
-                            <span class="rnode-source__label">On the node</span>
-                            <dl class="rsnode-tools__facts">
-                                <div><dt>Node</dt><dd id="rsnodeResultNode"></dd></div>
-                                <div id="rsnodeResultIdentity"><dt id="rsnodeResultAddressLabel">Address</dt><dd><span class="rsnode-owner__destination"><code id="rsnodeResultDestination"></code><button class="rsnode-beta__lock" id="rsnodeCopyDestination" type="button">Copy</button><span class="rsnode-tools__help" id="rsnodeCopyNote" hidden>Press Ctrl+C or ⌘C to copy.</span></span><span class="rsnode-tools__help" id="rsnodeResultAddressHelp">Add the node in Ratspeak by this address, and share it with your managers.</span></dd></div>
-                            </dl>
-                            <p class="rsnode-tools__help" id="rsnodeResultNote"></p>
-                            <p class="rsnode-tools__help" id="rsnodeResultEffect" hidden>Managers act only while the node runs as a Repeater.</p>
-                        </div>
-                        <details class="rsnode-tools__log"><summary>USB log</summary><div class="progress-log"></div></details>
-                    </div>
-                </div>
-            </details>
-                </div>
+            <div class="fx-banner" id="rsnodeStampsBanner" role="status" hidden>
+              <span id="rsnodeStampsBannerText">This node doesn&rsquo;t have its Reticulum 1.6.1 stamps yet.</span>
+              <button type="button" class="rsnode-beta__button" id="rsnodeStampsFinish">Finish setup now</button>
             </div>
+
+            <div class="fx-panels" id="rsnodePanels">
+              <details class="flash-cta__repair rsnode-repeater" id="rsnodeRepeater" name="rsnode-tools" hidden>
+                <summary class="flash-cta__repair-summary">
+                  <span class="flash-cta__repair-label">Set up as a Repeater</span>
+                  <span class="flash-cta__repair-meta" id="rsnodeRepeaterMeta">Region, Owner, and Wi-Fi over USB</span>
+                  <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="flash-cta__repair-body">
+                  <p class="rsnode-tools__lede">A Repeater forwards mesh traffic on its own. Choose its radio settings to set it up over USB. Add an Owner if you want to manage it from Ratspeak.</p>
+                  <form id="rsnodeRepeaterForm" novalidate>
+                    <fieldset class="rsnode-owner__fields" id="rsnodeRepeaterFields">
+                      <fieldset class="rsnode-settings__group">
+                        <legend class="rnode-source__label">Radio</legend>
+                        <div class="rsnode-settings__grid">
+                          <label class="rsnode-settings__field" for="rsnodeRepeaterRegion"><span class="rsnode-settings__label">Region</span>
+                            <select class="rnode-variant-select" id="rsnodeRepeaterRegion"></select></label>
+                          <label class="rsnode-settings__field" for="rsnodeRepeaterPreset"><span class="rsnode-settings__label">Preset</span>
+                            <select class="rnode-variant-select" id="rsnodeRepeaterPreset" aria-describedby="rsnodeRepeaterRadio"></select></label>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodeRepeaterRadio"></p>
+                        <span class="rsnode-settings__label" id="rsnodeLimitsLabel">LIMITS</span>
+                        <div class="rsnode-settings__choices" role="radiogroup" aria-labelledby="rsnodeLimitsLabel" aria-describedby="rsnodeLimitsHelp">
+                          <label class="rsnode-settings__choice"><input type="radio" name="rsnodeRepeaterLimits" value="off" checked><span>Off</span></label>
+                          <label class="rsnode-settings__choice"><input type="radio" name="rsnodeRepeaterLimits" value="default"><span>Default</span></label>
+                          <label class="rsnode-settings__choice"><input type="radio" name="rsnodeRepeaterLimits" value="custom"><span>Custom</span></label>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodeLimitsHelp"></p>
+                        <div class="rsnode-settings__grid" id="rsnodeLimitsCustom" hidden>
+                          <label class="rsnode-settings__field" for="rsnodeLimitsPower"><span class="rsnode-settings__label">Power limit (dBm)</span>
+                            <input class="rsnode-owner__input" id="rsnodeLimitsPower" type="text" inputmode="numeric" autocomplete="off" value="14"></label>
+                          <label class="rsnode-beta__check rsnode-settings__wide"><input type="checkbox" id="rsnodeLimitsDuty" checked><span>Keep the region&rsquo;s airtime limit</span></label>
+                        </div>
+                        <p class="rsnode-repeater__rules" id="rsnodeRepeaterRules">You are responsible for following the radio rules where you use it, including frequency, power, and airtime limits.</p>
+                        <label class="rsnode-beta__check"><input type="checkbox" id="rsnodeRepeaterAccept" aria-describedby="rsnodeRepeaterRules"><span>I understand and accept this.</span></label>
+                      </fieldset>
+
+                      <fieldset class="rsnode-settings__group">
+                        <legend class="rnode-source__label">Owner (optional)</legend>
+                        <p class="rsnode-tools__help">An Owner manages the Repeater by messaging it from Ratspeak, and replaces any Owner the node has now. Leave it empty to manage it here over USB or from its menu.</p>
+                        <div class="rsnode-repeater__owner" id="rsnodeRepeaterOwnerEntry">
+                          <input class="rsnode-owner__input" id="rsnodeRepeaterOwner" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your Ratspeak LXMF address (optional)" aria-label="Owner's Ratspeak LXMF address" aria-describedby="rsnodeRepeaterOwnerNote">
+                          <button class="rsnode-beta__button" id="rsnodeRepeaterScan" type="button">Scan contact card</button>
+                        </div>
+                        <div class="rsnode-repeater__scanned" id="rsnodeRepeaterScanned" hidden>
+                          <span><strong id="rsnodeRepeaterScannedName"></strong><code id="rsnodeRepeaterScannedAddress"></code></span>
+                          <button class="rsnode-beta__lock" id="rsnodeRepeaterScannedClear" type="button">Change</button>
+                        </div>
+                        <div class="rsnode-repeater__scanner" id="rsnodeRepeaterScanner" hidden>
+                          <video id="rsnodeRepeaterVideo" playsinline muted aria-label="Camera"></video>
+                          <button class="rsnode-beta__button" id="rsnodeRepeaterScanStop" type="button">Stop camera</button>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodeRepeaterOwnerNote" aria-live="polite">Paste your address from Ratspeak, or scan your contact card there. A scanned card also gives the node your key, so it can reply right away.</p>
+                      </fieldset>
+
+                      <fieldset class="rsnode-settings__group" data-wifi-only>
+                        <legend class="rnode-source__label">Reach it from anywhere (optional)</legend>
+                        <label class="rsnode-beta__check"><input type="checkbox" id="rsnodeRepeaterRemote"><span>Connect it to a Reticulum TCP server so you can reach it from anywhere.</span></label>
+                        <div class="rsnode-settings__grid" id="rsnodeRepeaterRemoteFields" hidden>
+                          <label class="rsnode-settings__field" for="rsnodeRepeaterWifiName"><span class="rsnode-settings__label">Wi-Fi network</span>
+                            <input class="rsnode-owner__input" id="rsnodeRepeaterWifiName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+                          <label class="rsnode-settings__field" for="rsnodeRepeaterWifiPassword"><span class="rsnode-settings__label">Wi-Fi password</span>
+                            <input class="rsnode-owner__input" id="rsnodeRepeaterWifiPassword" type="password" autocomplete="new-password" aria-describedby="rsnodeRepeaterRemoteHelp"></label>
+                          <label class="rsnode-settings__field" for="rsnodeRepeaterServer"><span class="rsnode-settings__label">Server</span>
+                            <input class="rsnode-owner__input" id="rsnodeRepeaterServer" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rns.example.org"></label>
+                          <label class="rsnode-settings__field" for="rsnodeRepeaterServerPort"><span class="rsnode-settings__label">Port</span>
+                            <input class="rsnode-owner__input" id="rsnodeRepeaterServerPort" type="text" inputmode="numeric" autocomplete="off" value="4242"></label>
+                          <p class="rsnode-tools__help rsnode-settings__wide" id="rsnodeRepeaterRemoteHelp">The node joins this Wi-Fi network, then connects to the server. Leave the password empty for an open network, or to keep the one the node has.</p>
+                        </div>
+                      </fieldset>
+                    </fieldset>
+                  </form>
+
+                  <div class="flash-connect-tips rsnode-tools__tips" id="rsnodeRepeaterTips">
+                    <div class="flash-connect-tips__head">Before you start</div>
+                    <ul>
+                      <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak Core or a serial monitor.</li>
+                      <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
+                      <li>Finish setup restarts the node as a Repeater.<span data-wifi-only> It may restart once more first to join Wi-Fi.</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="rsnode-tools__actions">
+                    <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeRepeaterFinish" type="submit" form="rsnodeRepeaterForm" aria-describedby="rsnodeRepeaterSummary">Finish setup</button>
+                    <button class="rsnode-beta__button" id="rsnodeRepeaterGo" type="button" aria-describedby="rsnodeRepeaterLater" disabled>Start repeating</button>
+                    <button class="rsnode-beta__button" id="rsnodeRepeaterStop" type="button" disabled hidden>Stop repeating</button>
+                    <p class="rsnode-tools__summary" id="rsnodeRepeaterSummary"></p>
+                    <button class="rsnode-beta__button rsnode-tools__end" id="rsnodeRepeaterExit" type="button" disabled hidden>Return to RNode mode…</button>
+                  </div>
+                  <p class="rsnode-tools__help" id="rsnodeRepeaterLater">Finish setup saves these settings without repeating yet. Start repeating here, later from Ratspeak with /start, or from the board's menu.</p>
+                  <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
+
+                  <div id="rsnodeRepeaterActivity">
+                    <p class="rsnode-tools__state"><span class="rsnode-tools__dot" id="rsnodeRepeaterDot" aria-hidden="true"></span><span class="rsnode-beta__status progress-status" id="rsnodeRepeaterStatus" role="status" aria-live="polite"></span></p>
+                    <div class="rsnode-repeater__card" id="rsnodeRepeaterCard" hidden>
+                      <canvas class="rsnode-repeater__qr" id="rsnodeRepeaterQr" width="900" height="900" role="img" aria-label="The node's contact card as a QR code"></canvas>
+                      <div class="rsnode-repeater__card-info">
+                        <p class="rsnode-tools__lede">Scan this in Ratspeak to add your rsNode as a contact. You can then manage it by messaging it.</p>
+                        <dl class="rsnode-tools__facts">
+                          <div><dt>Node</dt><dd id="rsnodeRepeaterCardName"></dd></div>
+                          <div><dt>Address</dt><dd><code id="rsnodeRepeaterCardAddress"></code></dd></div>
+                          <div id="rsnodeRepeaterCardStampsRow" hidden><dt>Stamps</dt><dd id="rsnodeRepeaterCardStamps"></dd></div>
+                        </dl>
+                        <div class="rsnode-tools__actions">
+                          <button class="rsnode-beta__button" id="rsnodeRepeaterCopy" type="button">Copy card</button>
+                          <button class="rsnode-beta__button" id="rsnodeRepeaterSave" type="button">Save image</button>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodeRepeaterCardNote" hidden></p>
+                        <pre class="rsnode-device__details" id="rsnodeRepeaterCardText" tabindex="0" aria-label="The node's contact card" hidden></pre>
+                      </div>
+                    </div>
+                    <details class="rsnode-tools__log"><summary>USB log</summary><div class="progress-log"></div></details>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flash-cta__repair rsnode-device" id="rsnodeDevice" name="rsnode-tools" hidden>
+                <summary class="flash-cta__repair-summary">
+                  <span class="flash-cta__repair-label">rsNode live view</span>
+                  <span class="flash-cta__repair-meta" id="rsnodeDeviceMeta">See the node&rsquo;s screen and status over USB</span>
+                  <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="flash-cta__repair-body">
+                  <p class="rsnode-tools__lede" id="rsnodeDeviceLede">Watch the node&rsquo;s screen and read its status over USB.</p>
+                  <div class="rsnode-device__layout">
+                    <figure class="rsnode-device__screen">
+                      <div class="rsnode-device__bezel" id="rsnodeScreenBezel">
+                        <canvas id="rsnodeScreen" width="128" height="64" role="img" aria-label="The node's screen"></canvas>
+                        <span class="rsnode-device__placeholder" id="rsnodeScreenEmpty">Connect to see the screen</span>
+                      </div>
+                      <div class="flash-connect-tips rsnode-device__check" id="rsnodeCheck" hidden>
+                        <div class="flash-connect-tips__head">Status check</div>
+                        <ul id="rsnodeCheckList"></ul>
+                      </div>
+                      <figcaption class="rsnode-device__caption"><span class="rsnode-tools__dot" id="rsnodeLiveDot" aria-hidden="true"></span><span id="rsnodeScreenState">Not connected</span></figcaption>
+                    </figure>
+
+                    <div class="rsnode-device__info">
+                      <div class="flash-connect-tips rsnode-tools__tips" id="rsnodeFactsEmpty">
+                        <div class="flash-connect-tips__head">Before you connect</div>
+                        <ul>
+                          <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak Core or a serial monitor.</li>
+                          <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
+                          <li>A Repeater answers status over USB, and so does an RNode that another app is using.</li>
+                        </ul>
+                      </div>
+                      <dl class="rsnode-tools__facts" id="rsnodeFacts" hidden>
+                        <div data-fact="node"><dt>Node</dt><dd></dd></div>
+                        <div data-fact="board"><dt>Board</dt><dd></dd></div>
+                        <div data-fact="firmware"><dt>Firmware</dt><dd></dd></div>
+                        <div data-fact="owners"><dt>Managers</dt><dd></dd></div>
+                        <div data-fact="repeater"><dt>Repeater</dt><dd></dd></div>
+                        <div data-fact="forwarding"><dt>Forwarding</dt><dd></dd></div>
+                        <div data-fact="stamps"><dt>Stamps</dt><dd></dd></div>
+                        <div data-fact="wifi"><dt>Wi-Fi</dt><dd></dd></div>
+                        <div data-fact="radio"><dt>Radio</dt><dd></dd></div>
+                        <div data-fact="packets"><dt>Packets</dt><dd></dd></div>
+                        <div data-fact="channel"><dt>Channel</dt><dd></dd></div>
+                        <div data-fact="battery"><dt>Battery</dt><dd></dd></div>
+                      </dl>
+                    </div>
+                  </div>
+
+                  <div class="rsnode-device__lights" id="rsnodeLights" hidden>
+                    <span class="rnode-source__label">Lights on the board</span>
+                    <dl class="rsnode-tools__facts" id="rsnodeLightsList"></dl>
+                  </div>
+
+                  <div class="rsnode-tools__actions">
+                    <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeConnect" type="button">Connect</button>
+                    <button class="rsnode-beta__button" id="rsnodeRecheck" type="button" disabled hidden>Check again</button>
+                    <button class="rsnode-beta__button" id="rsnodeScreenshot" type="button" disabled hidden>Save screenshot</button>
+                    <button class="rsnode-beta__button" id="rsnodeCopyDetails" type="button" disabled hidden>Copy details</button>
+                    <button class="rsnode-beta__button" id="rsnodePair" type="button" aria-describedby="rsnodePairNote" disabled hidden>Start Bluetooth pairing</button>
+                    <button class="rsnode-beta__button rsnode-tools__end" id="rsnodeRestart" type="button" disabled hidden>Restart node…</button>
+                  </div>
+                  <p class="rsnode-tools__help rsnode-tools__pair-note" id="rsnodePairNote" hidden>Bluetooth is off while Wi-Fi is on. Turn Wi-Fi off in Settings to pair.</p>
+                  <p class="rsnode-tools__notice" id="rsnodePairCode" role="status" aria-live="polite" hidden></p>
+                  <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
+                  <p class="rsnode-beta__status" id="rsnodeDeviceStatus" role="status" aria-live="polite"></p>
+                  <pre class="rsnode-device__details" id="rsnodeDetailsText" tabindex="0" aria-label="Node details" hidden></pre>
+                </div>
+              </details>
+
+              <details class="flash-cta__repair rsnode-settings" id="rsnodeSettings" name="rsnode-tools" hidden>
+                <summary class="flash-cta__repair-summary">
+                  <span class="flash-cta__repair-label">rsNode settings</span>
+                  <span class="flash-cta__repair-meta" id="rsnodeSettingsMeta">Wi-Fi, peers, uplink, and message stamps over USB &middot; saving restarts the node</span>
+                  <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="flash-cta__repair-body">
+                  <p class="rsnode-tools__lede">Requires firmware with USB settings support. Read the node&rsquo;s settings, change them here, and save. Saving restarts the node. To choose the region, preset, and LIMITS, use Set up as a Repeater.</p>
+                  <form id="rsnodeSettingsForm" novalidate hidden>
+                    <fieldset class="rsnode-owner__fields" id="rsnodeSettingsFields">
+                      <p class="rsnode-settings__persona" id="rsnodeSettingsPersona"></p>
+
+                      <fieldset class="rsnode-settings__group" id="rsnodeWifiGroup">
+                        <legend class="rnode-source__label">Wi-Fi</legend>
+                        <div class="rsnode-settings__choices">
+                          <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="off"><span>Off</span></label>
+                          <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="join"><span>Join a network</span></label>
+                          <label class="rsnode-settings__choice"><input type="radio" name="rsnodeWifiMode" value="own"><span>Own network</span></label>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodeWifiNote"></p>
+                        <div class="rsnode-settings__grid" id="rsnodeWifiFields">
+                          <label class="rsnode-settings__field" for="rsnodeWifiName"><span class="rsnode-settings__label" id="rsnodeWifiNameLabel">Network name</span>
+                            <input class="rsnode-owner__input" id="rsnodeWifiName" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+                          <div class="rsnode-settings__field">
+                            <span class="rsnode-settings__label" id="rsnodeWifiPasswordLabel">Wi-Fi password</span>
+                            <p class="rsnode-settings__secret" id="rsnodeWifiPasswordStored"><span id="rsnodeWifiPasswordState"></span><button class="rsnode-beta__lock" id="rsnodeWifiPasswordChange" type="button" aria-describedby="rsnodeWifiPasswordLabel">Change</button></p>
+                            <input class="rsnode-owner__input" id="rsnodeWifiPassword" type="password" autocomplete="new-password" aria-labelledby="rsnodeWifiPasswordLabel" aria-describedby="rsnodeWifiPasswordHelp" hidden>
+                            <p class="rsnode-tools__help" id="rsnodeWifiPasswordHelp"></p>
+                          </div>
+                          <label class="rsnode-settings__field" for="rsnodeWifiChannel" id="rsnodeWifiChannelField"><span class="rsnode-settings__label">Channel</span>
+                            <select class="rnode-variant-select" id="rsnodeWifiChannel"></select></label>
+                          <label class="rsnode-beta__check rsnode-settings__wide" id="rsnodeWifiFixedField"><input type="checkbox" id="rsnodeWifiFixed"><span>Use a fixed address</span></label>
+                          <div class="rsnode-settings__grid rsnode-settings__wide" id="rsnodeWifiFixedFields">
+                            <label class="rsnode-settings__field" for="rsnodeWifiAddress"><span class="rsnode-settings__label">Address</span>
+                              <input class="rsnode-owner__input" id="rsnodeWifiAddress" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.50"></label>
+                            <label class="rsnode-settings__field" for="rsnodeWifiNetmask"><span class="rsnode-settings__label">Subnet mask</span>
+                              <input class="rsnode-owner__input" id="rsnodeWifiNetmask" type="text" inputmode="decimal" autocomplete="off" placeholder="255.255.255.0"></label>
+                            <label class="rsnode-settings__field" for="rsnodeWifiGateway"><span class="rsnode-settings__label">Gateway (optional)</span>
+                              <input class="rsnode-owner__input" id="rsnodeWifiGateway" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.1"></label>
+                            <label class="rsnode-settings__field" for="rsnodeWifiDns"><span class="rsnode-settings__label">DNS (optional)</span>
+                              <input class="rsnode-owner__input" id="rsnodeWifiDns" type="text" inputmode="decimal" autocomplete="off" placeholder="192.168.1.1"></label>
+                          </div>
+                        </div>
+                      </fieldset>
+
+                      <fieldset class="rsnode-settings__group" id="rsnodePeersGroup">
+                        <legend class="rnode-source__label">Accept peers</legend>
+                        <label class="rsnode-beta__check"><input type="checkbox" id="rsnodePeersEnabled"><span>Accept Reticulum peers over TCP</span></label>
+                        <div class="rsnode-settings__grid">
+                          <label class="rsnode-settings__field" for="rsnodePeersPort"><span class="rsnode-settings__label">Port</span>
+                            <input class="rsnode-owner__input" id="rsnodePeersPort" type="text" inputmode="numeric" autocomplete="off" aria-describedby="rsnodePeersHelp"></label>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodePeersHelp">Reticulum apps add a TCP client to the node&rsquo;s Wi-Fi address on this port. Up to 2 peers.</p>
+                      </fieldset>
+
+                      <fieldset class="rsnode-settings__group" id="rsnodeUplinkGroup">
+                        <legend class="rnode-source__label">Uplink</legend>
+                        <label class="rsnode-beta__check"><input type="checkbox" id="rsnodeUplinkEnabled"><span>Connect to a Reticulum node over TCP</span></label>
+                        <div class="rsnode-settings__grid">
+                          <label class="rsnode-settings__field" for="rsnodeUplinkHost"><span class="rsnode-settings__label">Host</span>
+                            <input class="rsnode-owner__input" id="rsnodeUplinkHost" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="rns.example.org"></label>
+                          <label class="rsnode-settings__field" for="rsnodeUplinkPort"><span class="rsnode-settings__label">Port</span>
+                            <input class="rsnode-owner__input" id="rsnodeUplinkPort" type="text" inputmode="numeric" autocomplete="off" placeholder="4242"></label>
+                        </div>
+                      </fieldset>
+
+                      <fieldset class="rsnode-settings__group" id="rsnodeStampsGroup">
+                        <legend class="rnode-source__label">Message stamps</legend>
+                        <div class="rsnode-settings__grid">
+                          <label class="rsnode-settings__field" for="rsnodeStampCostMax"><span class="rsnode-settings__label">Highest message stamp cost</span>
+                            <select class="rnode-variant-select" id="rsnodeStampCostMax" aria-describedby="rsnodeStampCostHelp"></select></label>
+                        </div>
+                        <p class="rsnode-tools__help" id="rsnodeStampCostHelp">The node stamps its replies to managers whose app asks for a stamp, up to this cost. The default is 20.</p>
+                      </fieldset>
+
+                      <div class="rsnode-settings__group" id="rsnodeRadioGroup">
+                        <span class="rnode-source__label">Radio</span>
+                        <dl class="rsnode-tools__facts">
+                          <div><dt>Region</dt><dd id="rsnodeSettingsRegion"></dd></div>
+                          <div><dt>Radio</dt><dd id="rsnodeSettingsRadio"></dd></div>
+                          <div><dt>LoRa IFAC</dt><dd id="rsnodeSettingsIfac"></dd></div>
+                        </dl>
+                        <p class="rsnode-tools__help">Change the region, preset, and LIMITS in Set up as a Repeater<span data-screen-only>, or on the Repeater's own menus</span>.</p>
+                      </div>
+                    </fieldset>
+                  </form>
+
+                  <div class="flash-connect-tips rsnode-tools__tips" id="rsnodeSettingsTips">
+                    <div class="flash-connect-tips__head">Before you read</div>
+                    <ul>
+                      <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak Core or a serial monitor.</li>
+                      <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
+                      <li>An RNode another app is using over Bluetooth or Wi-Fi shows its settings but saves none: disconnect that app<span data-screen-only>, or hold USB on the node</span>.</li>
+                    </ul>
+                  </div>
+
+                  <div class="rsnode-tools__actions">
+                    <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeSettingsSave" type="submit" form="rsnodeSettingsForm" aria-describedby="rsnodeSettingsSummary" hidden>Save and restart</button>
+                    <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeSettingsRead" type="button">Read settings</button>
+                    <p class="rsnode-tools__summary" id="rsnodeSettingsSummary"></p>
+                  </div>
+                  <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
+                  <div id="rsnodeSettingsActivity">
+                    <p class="rsnode-tools__state"><span class="rsnode-tools__dot" id="rsnodeSettingsDot" aria-hidden="true"></span><span class="rsnode-beta__status progress-status" id="rsnodeSettingsStatus" role="status" aria-live="polite"></span></p>
+                    <details class="rsnode-tools__log"><summary>USB log</summary><div class="progress-log"></div></details>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flash-cta__repair rsnode-owner" id="rsnodeOwner" name="rsnode-tools" hidden>
+                <summary class="flash-cta__repair-summary">
+                  <span class="flash-cta__repair-label">rsNode device management</span>
+                  <span class="flash-cta__repair-meta">Edit a Repeater&rsquo;s Owner and Admins over USB</span>
+                  <svg class="flash-cta__repair-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <div class="flash-cta__repair-body">
+                  <p class="rsnode-tools__lede">Managers are optional. An Owner manages the Repeater from Ratspeak; Admins can too, with fewer rights.</p>
+                  <form id="rsnodeOwnerForm" novalidate>
+                    <fieldset class="rsnode-owner__fields" id="rsnodeOwnerFields">
+                      <div class="rsnode-owner__grid">
+                        <div class="rsnode-owner__field">
+                          <span class="rnode-source__label" id="rsnodeManagersLabel">Managers</span>
+                          <ul class="rsnode-managers" id="rsnodeManagers" aria-labelledby="rsnodeManagersLabel"></ul>
+                          <p class="rsnode-tools__help" id="rsnodeManagersEmpty">Add yourself as the Owner with your Ratspeak LXMF address, or read the node to see its managers.</p>
+                          <div class="rsnode-managers__editor" id="rsnodeManagerEditor" hidden>
+                            <input class="rsnode-owner__input" id="rsnodeOwnerHash" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="LXMF address or identity hash" aria-label="Manager's LXMF address or identity hash" aria-describedby="rsnodeManagerNote">
+                            <select class="rnode-variant-select" id="rsnodeOwnerKind" aria-label="Hash type">
+                              <option value="lxmf">LXMF address</option>
+                              <option value="identity">Identity hash</option>
+                            </select>
+                            <select class="rnode-variant-select" id="rsnodeOwnerRole" aria-label="Role" aria-describedby="rsnodeRoleHelp">
+                              <option value="owner">Owner</option>
+                              <option value="admin">Admin</option>
+                            </select>
+                            <p class="rsnode-tools__help" id="rsnodeRoleHelp">The Owner changes settings and managers. Admins read status and settings and install updates. Settings access requires firmware that supports it.</p>
+                            <div class="rsnode-managers__editor-actions">
+                              <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeManagerDone" type="button">Add</button>
+                              <button class="rsnode-beta__button" id="rsnodeManagerCancel" type="button">Cancel</button>
+                            </div>
+                            <p class="rsnode-tools__help" id="rsnodeManagerNote" hidden></p>
+                          </div>
+                          <p class="rsnode-managers__add"><button class="rsnode-beta__lock" id="rsnodeManagerAdd" type="button">Add manager</button><span class="rsnode-tools__help" id="rsnodeManagersFull" hidden>A node holds up to 4 managers.</span></p>
+                        </div>
+                      </div>
+
+                      <div class="flash-connect-tips rsnode-tools__tips">
+                        <div class="flash-connect-tips__head">Before you save</div>
+                        <ul>
+                          <li>Plug the node in over USB. Close other apps that use its port, such as Ratspeak Core or a serial monitor.</li>
+                          <li>If the node doesn&rsquo;t answer, press RESET on the board.</li>
+                          <li data-screen-only>Some betas require RNode mode for manager changes: stop and exit the Repeater first if a change is refused. In RNode, hold USB on the home menu to take over from another app.</li>
+                          <li>A node without an identity yet (older firmware) gets one with its first manager, so its Bluetooth or Wi-Fi radio must be running (a normal RNode boot has one).</li>
+                        </ul>
+                      </div>
+
+                      <div class="rsnode-tools__actions">
+                        <button class="rsnode-beta__button rsnode-beta__button--primary" id="rsnodeOwnerSave" type="submit" aria-describedby="rsnodeOwnerSummary" disabled>Save to rsNode</button>
+                        <button class="rsnode-beta__button" id="rsnodeOwnerRead" type="button">Read from node</button>
+                        <p class="rsnode-tools__summary" id="rsnodeOwnerSummary">Nothing to save yet. Add a manager.</p>
+                      </div>
+                      <p class="rsnode-tools__port" hidden>Using <span class="rsnode-tools__port-label"></span> &middot; <button class="rsnode-beta__lock" type="button" data-change-port>Change port</button></p>
+                    </fieldset>
+                  </form>
+
+                  <div id="rsnodeOwnerActivity">
+                    <p class="rsnode-tools__state"><span class="rsnode-tools__dot" id="rsnodeOwnerDot" aria-hidden="true"></span><span class="rsnode-beta__status progress-status" id="rsnodeOwnerStatus" role="status" aria-live="polite"></span></p>
+                    <div class="rsnode-owner__result" id="rsnodeOwnerResult" hidden>
+                      <span class="rnode-source__label">On the node</span>
+                      <dl class="rsnode-tools__facts">
+                        <div><dt>Node</dt><dd id="rsnodeResultNode"></dd></div>
+                        <div id="rsnodeResultIdentity"><dt id="rsnodeResultAddressLabel">Address</dt><dd><span class="rsnode-owner__destination"><code id="rsnodeResultDestination"></code><button class="rsnode-beta__lock" id="rsnodeCopyDestination" type="button">Copy</button><span class="rsnode-tools__help" id="rsnodeCopyNote" hidden>Press Ctrl+C or ⌘C to copy.</span></span><span class="rsnode-tools__help" id="rsnodeResultAddressHelp">Add the node in Ratspeak by this address, and share it with your managers.</span></dd></div>
+                      </dl>
+                      <p class="rsnode-tools__help" id="rsnodeResultNote"></p>
+                      <p class="rsnode-tools__help" id="rsnodeResultEffect" hidden>Managers act only while the node runs as a Repeater.</p>
+                    </div>
+                    <details class="rsnode-tools__log"><summary>USB log</summary><div class="progress-log"></div></details>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
         </section>
+
+      </div>
     </div>
+  </main>
 
-</main>
-
-
-<dialog class="install-dialog rsnode-beta" id="rsnodeTermsDialog" aria-labelledby="rsnodeTermsTitle" aria-describedby="rsnodeTermsIntro">
+  <!-- rsNode Beta Terms Modal -->
+  <dialog class="install-dialog rsnode-beta" id="rsnodeTermsDialog" aria-labelledby="rsnodeTermsTitle" aria-describedby="rsnodeTermsIntro">
     <h2 id="rsnodeTermsTitle">Before joining the beta</h2>
     <p id="rsnodeTermsIntro">For this private beta, please confirm:</p>
     <form id="rsnodeTermsForm">
-        <div class="rsnode-beta__checks">
-            <label class="rsnode-beta__check"><input type="checkbox" name="france" required><span>I am not a citizen or resident of France.</span></label>
-            <label class="rsnode-beta__check"><input type="checkbox" name="sanctions" required><span>I am outside countries and regions where U.S. sanctions prohibit this distribution, and I am not a restricted person or acting for one.</span></label>
-            <label class="rsnode-beta__check"><input type="checkbox" name="export" required><span>I will follow applicable encryption export and local radio rules.</span></label>
-            <label class="rsnode-beta__check"><input type="checkbox" name="privateBeta" required><span>I will keep the access password private and use this prerelease firmware for testing. I understand flashing can erase my device.</span></label>
-        </div>
-        <p class="rsnode-beta__note">Please keep beta builds within the tester group. Any rights granted by included open-source licenses still apply.</p>
-        <div class="rsnode-beta__links"><a href="https://ofac.treasury.gov/sanctions-programs-and-country-information" target="_blank" rel="noopener noreferrer">U.S. sanctions <span aria-hidden="true">↗</span></a><a href="/terms.html" target="_blank" rel="noopener">Terms</a><a href="/privacy.html" target="_blank" rel="noopener">Privacy</a></div>
-        <p class="rsnode-beta__status" id="rsnodeTermsStatus" role="status"></p>
-        <div class="install-dialog__actions"><button class="install-dialog__cancel" id="rsnodeTermsCancel" type="button">Cancel</button><button class="install-dialog__continue" id="rsnodeTermsContinue" type="submit" disabled>Agree and continue</button></div>
+      <div class="rsnode-beta__checks">
+        <label class="rsnode-beta__check"><input type="checkbox" name="france" required><span>I am not a citizen or resident of France.</span></label>
+        <label class="rsnode-beta__check"><input type="checkbox" name="sanctions" required><span>I am outside countries and regions where U.S. sanctions prohibit this distribution, and I am not a restricted person or acting for one.</span></label>
+        <label class="rsnode-beta__check"><input type="checkbox" name="export" required><span>I will follow applicable encryption export and local radio rules.</span></label>
+        <label class="rsnode-beta__check"><input type="checkbox" name="privateBeta" required><span>I will keep the access password private and use this prerelease firmware for testing. I understand flashing can erase my device.</span></label>
+      </div>
+      <p class="rsnode-beta__note">Please keep beta builds within the tester group. Any rights granted by included open-source licenses still apply.</p>
+      <div class="rsnode-beta__links">
+        <a href="https://ofac.treasury.gov/sanctions-programs-and-country-information" target="_blank" rel="noopener noreferrer">U.S. sanctions <span aria-hidden="true">↗</span></a>
+        <a href="/terms.html" target="_blank" rel="noopener">Terms</a>
+        <a href="/privacy.html" target="_blank" rel="noopener">Privacy</a>
+      </div>
+      <p class="rsnode-beta__status" id="rsnodeTermsStatus" role="status"></p>
+      <div class="install-dialog__actions">
+        <button class="install-dialog__cancel" id="rsnodeTermsCancel" type="button">Cancel</button>
+        <button class="install-dialog__continue" id="rsnodeTermsContinue" type="submit" disabled>Agree and continue</button>
+      </div>
     </form>
-</dialog>
+  </dialog>
 
-<dialog class="install-dialog" id="installDialog" aria-labelledby="installDialogTitle" aria-describedby="installDialogIntro installDialogRisk">
+  <!-- Factory Erase / Install Confirmation Modal -->
+  <dialog class="install-dialog" id="installDialog" aria-labelledby="installDialogTitle" aria-describedby="installDialogIntro installDialogRisk">
     <div class="install-dialog__device" id="installDialogDevice"></div>
     <h2 id="installDialogTitle">Erase and install</h2>
     <p id="installDialogIntro"></p>
@@ -810,35 +1094,68 @@
     <label class="rsnode-beta__check rsnode-beta__variant" id="installDialogVariant" hidden><input type="checkbox" id="installDialogVariantConfirmed"><span id="installDialogVariantLabel"></span></label>
     <a class="install-dialog__guide" href="https://docs.ratspeak.org/docs/hardware/flashing-firmware#before-flashing" target="_blank" rel="noopener noreferrer">Flashing guide <span aria-hidden="true">↗</span></a>
     <div class="install-dialog__actions">
-        <button class="install-dialog__cancel" id="installDialogCancel" type="button" autofocus>Cancel</button>
-        <button class="install-dialog__continue" id="installDialogContinue" type="button">Erase and install</button>
+      <button class="install-dialog__cancel" id="installDialogCancel" type="button" autofocus>Cancel</button>
+      <button class="install-dialog__continue" id="installDialogContinue" type="button">Erase and install</button>
     </div>
-</dialog>
+  </dialog>
 
-<footer class="site-foot">
+  <!-- Unified 2026 Footer -->
+  <footer class="site-foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <div class="brand"><a class="brand" href="/letter.html" aria-label="A letter to the community"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></a><a class="brand" href="/" aria-label="Ratspeak home"><span class="brand-word">ratspeak</span></a></div>
+        <div class="brand">
+          <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
+        </div>
         <p>Built on <a href="https://docs.ratspeak.org/docs/concepts/what-is-reticulum">Reticulum</a></p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h2>Product</h2><ul><li><a href="/download.html">Download</a></li><li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/map.html">Map</a></li><li><a href="/portal.html">Holder portal</a></li></ul></div>
-        <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
-        <div><h2>Community</h2><ul><li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/community-guidelines.html">Guidelines</a></li><li><a href="/token.html">Community token</a></li><li><a href="/zen.html">Zen of Reticulum</a></li></ul></div>
-        <div><h2>Help &amp; legal</h2><ul><li><a href="/support.html">Support</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/download.html">Download</a></li>
+            <li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/map.html">Map</a></li>
+            <li><a href="/portal.html">Holder portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/community-guidelines.html">Guidelines</a></li>
+            <li><a href="/token.html">Community token</a></li>
+            <li><a href="/zen.html">Zen of Reticulum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help &amp; legal</h2>
+          <ul>
+            <li><a href="/support.html">Support</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="foot-bar">
-        <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
-      </div>
+      <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
+    </div>
   </footer>
 
-<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
-<script type="module" src="/assets/site/flasher.js"></script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-
+  <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script type="module" src="/assets/site/flasher.js"></script>
+  <script type="module" src="/assets/site/flash-ui.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

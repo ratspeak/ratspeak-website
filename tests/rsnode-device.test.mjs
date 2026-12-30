@@ -1090,7 +1090,7 @@ test('the panel carries the status check, the lights legend, and the code line, 
   assert.match(html, /in Set up as a Repeater<span data-screen-only>, or on the Repeater's own menus<\/span>\.<\/p>/);
   assert.match(html, /<li data-screen-only>Some betas require RNode mode for manager changes: [^<]*hold USB on the home menu to take over from another app\.<\/li>/);
   assert.match(extract('hearRsnodeBoard'), /querySelectorAll\('\[data-screen-only\]'\)\.forEach\(function\(part\) \{ part\.hidden = screenless; \}\);/);
-  const css = readFileSync(new URL('../assets/site/download.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../assets/site/flash.css', import.meta.url), 'utf8');
   for (const rule of ['.rsnode-device__check li.is-ok::before', '.rsnode-device__check.is-stale', '.rsnode-device__lights']) assert.ok(css.includes(rule), rule);
 });
 

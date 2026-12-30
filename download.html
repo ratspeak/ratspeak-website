@@ -1,1264 +1,537 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="page-download">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#10208c"><meta name="color-scheme" content="light dark">
-    <title>Download Ratspeak — Reticulum App &amp; LoRa Handhelds</title>
-  <meta name="description" content="Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds in your browser.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2e">
+  <meta name="color-scheme" content="dark light">
+  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111b2e':'#fbfcff')})()</script>
+  <script>(()=>{const u=new URL(location.href),h=u.hash;if(h==='#dl-custom'||h==='#custom'||u.searchParams.get('device')==='custom'){u.searchParams.delete('device');location.replace('/flash.html'+u.search+(h==='#dl-custom'||h==='#custom'?'':h))}})()</script>
+  <title>Download Ratspeak — Reticulum App &amp; LoRa Handhelds</title>
+  <meta name="description" content="Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds and boards in your browser.">
   <link rel="canonical" href="https://ratspeak.org/download.html">
-  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-  <meta name="application-name" content="Ratspeak"><meta name="apple-mobile-web-app-title" content="Ratspeak">
-  <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Ratspeak">
-  <meta property="og:title" content="Download Ratspeak — Reticulum App &amp; LoRa Handhelds"><meta property="og:description" content="Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds in your browser."><meta property="og:url" content="https://ratspeak.org/download.html">
-  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-download.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Download Ratspeak for desktop, mobile, and LoRa handhelds.">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="Download Ratspeak — Reticulum App &amp; LoRa Handhelds"><meta name="twitter:description" content="Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds in your browser.">
-  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-download.png"><meta name="twitter:image:alt" content="Download Ratspeak for desktop, mobile, and LoRa handhelds.">
-    <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/site/site.css">
-    <link rel="stylesheet" href="/assets/site/download.css">
-    <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
-    <script>(()=>{const u=new URL(location.href),h=u.hash;if(h==='#dl-custom'||h==='#custom'||u.searchParams.get('device')==='custom'){u.searchParams.delete('device');location.replace('flash.html'+u.search+(h==='#dl-custom'||h==='#custom'?'':h))}})()</script>
-    
-    <script src="/assets/site/release-notes.js" defer></script>
-    <script src="/assets/site/dl-carousel.js" defer></script>
-    <script type="application/ld+json">
-{
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Ratspeak",
-      "applicationCategory": "CommunicationApplication",
-      "operatingSystem": "macOS, Windows, Linux, iOS, Android",
-      "description": "Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds in your browser.",
-      "url": "https://ratspeak.org/download.html",
-      "downloadUrl": "https://ratspeak.org/download.html",
-      "license": "https://github.com/ratspeak/Ratspeak/blob/main/LICENSE",
-      "isAccessibleForFree": true,
-      "keywords": "Reticulum, Ratspeak Core, LXMF, LoRa, mesh network, RNode, encrypted messenger, T-Deck Plus, T-Pager, Cardputer Adv, ThinkNode M9",
-      "featureList": [
-        "Ratspeak and Ratspeak Core desktop apps for macOS, Windows, and Linux",
-        "Android and iOS mobile apps for Reticulum and LXMF messaging",
-        "In-browser Web Serial firmware flashing for T-Deck Plus, Cardputer Adv, T-Pager, and ThinkNode M9 LoRa handhelds"
-      ],
-      "publisher": {
-        "@type": "Organization",
-        "name": "Ratspeak",
-        "url": "https://ratspeak.org/"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-    </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="application-name" content="Ratspeak">
+  <meta name="apple-mobile-web-app-title" content="Ratspeak">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ratspeak">
+  <meta property="og:title" content="Download Ratspeak — Reticulum App &amp; LoRa Handhelds">
+  <meta property="og:description" content="Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds and boards in your browser.">
+  <meta property="og:url" content="https://ratspeak.org/download.html">
+  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-download.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Download Ratspeak for desktop, mobile, and LoRa handhelds.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ratspeakorg">
+  <meta name="twitter:title" content="Download Ratspeak — Reticulum App &amp; LoRa Handhelds">
+  <meta name="twitter:description" content="Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds and boards in your browser.">
+  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-download.png">
+  <meta name="twitter:image:alt" content="Download Ratspeak for desktop, mobile, and LoRa handhelds.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ratspeak",
+    "applicationCategory": "CommunicationApplication",
+    "operatingSystem": "macOS, Windows, Linux, iOS, Android",
+    "description": "Download Ratspeak and Ratspeak Core for macOS, Windows, Linux, Android, and iOS, or flash Reticulum LoRa firmware to supported handhelds and boards in your browser.",
+    "url": "https://ratspeak.org/download.html",
+    "downloadUrl": "https://ratspeak.org/download.html",
+    "license": "https://github.com/ratspeak/Ratspeak/blob/main/LICENSE",
+    "isAccessibleForFree": true,
+    "keywords": "Reticulum, Ratspeak Core, LXMF, LoRa, mesh network, RNode, encrypted messenger, T-Deck Plus, T-Pager, Cardputer Adv, ThinkNode M9",
+    "featureList": [
+      "Ratspeak and Ratspeak Core desktop apps for macOS, Windows, and Linux",
+      "Android and iOS mobile apps for Reticulum and LXMF messaging",
+      "In-browser Web Serial firmware flashing for T-Deck Plus, Cardputer Adv, T-Pager, and ThinkNode M9 LoRa handhelds"
+    ],
+    "publisher": { "@type": "Organization", "name": "Ratspeak", "url": "https://ratspeak.org/" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <link rel="stylesheet" href="/assets/site/download.css">
   <script src="/assets/site/theme.js" defer></script>
+  <script src="/assets/site/release-notes.js" defer></script>
+  <script type="module" src="/assets/site/download.js"></script>
 </head>
 <body>
+  <a class="skip" href="#main-content">Skip to content</a>
 
-<a class="skip" href="#main">Skip to content</a>
-<div class="band">
-    <header class="topbar" id="navbar">
-      <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
-      <nav aria-label="Main navigation"><a href="/map.html">Map</a><a href="https://docs.ratspeak.org/">Docs</a><a href="/#play">How it works</a><a href="/token.html">Token</a></nav>
-      <div class="topbar-end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span class="topbar-sep" aria-hidden="true"></span><div class="rs-social"><a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div><a class="header-download" href="/download.html" aria-current="page">Download</a></div>
-    </header>
-    <section class="flash-hero dl-hero" aria-labelledby="dl-hero-title">
-        <h1 id="dl-hero-title">Get Ratspeak.</h1>
-        <p class="dl-hero__sub">Free on every device, with no account or phone number. Install the app, or flash a LoRa handheld from your browser.</p>
-    </section>
-</div>
+  <!-- Hardware blueprint vector definitions (handhelds only) -->
+  <svg class="dl-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="dl-ic-play" viewBox="-0.5 -1 25 26">
+      <path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/>
+    </symbol>
+    <symbol id="dl-ic-apple" viewBox="1.8 1.6 20.4 20.4">
+      <path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+    </symbol>
+    <symbol id="dl-ic-laptop" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="12" height="8.5" rx="1.5"/><path d="M2 16h16"/></symbol>
+    <symbol id="dl-ic-phone" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M9 15h2"/></symbol>
+    <symbol id="dl-ic-handheld" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5V1.8"/><rect x="4.5" y="5" width="11" height="13" rx="2"/><path d="M7 7.5h6V11H7zM7.2 13.3h.01M10 13.3h.01M12.8 13.3h.01M7.2 15.5h.01M10 15.5h.01M12.8 15.5h.01"/></symbol>
+    <symbol id="dl-ic-flash" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/></symbol>
+    <symbol id="dl-hw-tdeck" viewBox="0 0 100 174">
+      <rect x="4" y="3" width="92" height="168" rx="15" fill="var(--hw-body)" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="41" y1="9.5" x2="59" y2="9.5" stroke="currentColor" stroke-width="1.8" opacity="0.55"/>
+      <line x1="43" y1="16.5" x2="57" y2="16.5" stroke="currentColor" stroke-width="0.9" opacity="0.4"/>
+      <rect x="12" y="22" width="76" height="68" rx="2.5" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="1"/>
+      <line x1="16" y1="26.5" x2="22" y2="26.5" stroke="var(--hw-ac)" stroke-width="0.7"/>
+      <line x1="44" y1="26.5" x2="56" y2="26.5" stroke="var(--hw-ac)" stroke-width="0.6" opacity="0.6"/>
+      <line x1="79" y1="26.5" x2="84" y2="26.5" stroke="var(--hw-ac)" stroke-width="0.7"/>
+      <rect x="15" y="30" width="70" height="12.5" rx="1.8" fill="var(--hw-ui)" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <circle cx="21.5" cy="36.25" r="3.8" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <line x1="28" y1="34.6" x2="49" y2="34.6" stroke="var(--hw-ac)" stroke-width="0.9"/>
+      <line x1="28" y1="38.4" x2="43" y2="38.4" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <rect x="15" y="45.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="39" y="45.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="63" y="45.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="15" y="55.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="39" y="55.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="63" y="55.5" width="22" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="15" y="65.5" width="46" height="8.5" rx="1.2" fill="none" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="63" y="65.5" width="22" height="8.5" rx="1.2" fill="var(--hw-ac)" stroke="none"/>
+      <line x1="12" y1="78.5" x2="88" y2="78.5" stroke="var(--hw-ac)" stroke-width="0.45" opacity="0.5"/>
+      <line x1="16" y1="84" x2="24" y2="84" stroke="var(--hw-ac)" stroke-width="0.9"/>
+      <line x1="31" y1="84" x2="39" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <line x1="46" y1="84" x2="54" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <line x1="61" y1="84" x2="69" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <line x1="76" y1="84" x2="84" y2="84" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.6"/>
+      <circle cx="50" cy="101.8" r="4.8" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.8"/>
+      <circle cx="50" cy="101.8" r="2.7" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="0.65"/>
+      <g fill="var(--hw-key)" stroke="currentColor" stroke-width="0.55">
+        <rect x="9.75" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="112.4" width="6.88" height="8" rx="1.8"/>
+        <rect x="9.75" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="123.6" width="6.88" height="8" rx="1.8"/>
+        <rect x="9.75" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="134.9" width="6.88" height="8" rx="1.8"/>
+        <rect x="9.75" y="146.2" width="6.88" height="8" rx="3.4"/><rect x="17.93" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="146.2" width="31.42" height="8" rx="1.8"/><rect x="67.01" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="146.2" width="6.88" height="8" rx="3.4"/>
+      </g>
+      <line x1="42" y1="161.5" x2="58" y2="161.5" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>
+    </symbol>
 
-<main class="flash-container" id="main">
+    <symbol id="dl-hw-cardputer" viewBox="0 0 160 100">
+      <rect x="4" y="6" width="152" height="88" rx="7" fill="var(--hw-body)" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="17" y="14" width="9" height="6" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="0.65"/>
+      <circle cx="21.5" cy="26" r="2.6" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.6"/>
+      <rect x="32" y="11" width="44" height="24" rx="2" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="1"/>
+      <line x1="38" y1="17" x2="56" y2="17" stroke="var(--hw-ac)" stroke-width="0.7"/>
+      <line x1="38" y1="22" x2="50" y2="22" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.65"/>
+      <line x1="38" y1="27" x2="58" y2="27" stroke="var(--hw-ac)" stroke-width="0.55" opacity="0.65"/>
+      <rect x="82" y="11" width="68" height="24" rx="2" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.6" opacity="0.75"/>
+      <g stroke="currentColor" stroke-width="0.45" opacity="0.45">
+        <line x1="87" y1="16.5" x2="105" y2="16.5"/><line x1="87" y1="21" x2="114" y2="21"/><line x1="87" y1="25.5" x2="101" y2="25.5"/><line x1="87" y1="30" x2="110" y2="30"/>
+      </g>
+      <circle cx="138" cy="18.5" r="2.2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.55"/>
+      <circle cx="138" cy="26.5" r="1.7" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.55"/>
+      <g stroke="currentColor" stroke-width="0.5" fill="var(--hw-key)">
+        <rect x="10" y="44" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/><rect x="20" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="27.6" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="35.2" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="44" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="44" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/>
+        <rect x="10" y="55.5" width="8" height="5.4" rx="1.2"/><rect x="20" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="27.6" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="35.2" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="55.5" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="55.5" width="8" height="5.4" rx="1.2"/>
+        <rect x="10" y="67" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/><rect x="20" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="27.6" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="35.2" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="67" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="67" width="8" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/>
+        <rect x="10" y="78.5" width="6.4" height="5.4" rx="1.2"/><rect x="18.4" y="78.5" width="6.4" height="5.4" rx="1.2" fill="var(--hw-screen)" stroke="var(--hw-ac)"/><rect x="26.8" y="78.5" width="6.4" height="5.4" rx="1.2"/><rect x="35.2" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="42.8" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="50.4" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="58" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="65.6" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="73.2" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="80.8" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="88.4" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="96" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="103.6" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="111.2" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="118.8" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="126.4" y="78.5" width="5.6" height="5.4" rx="1.2"/><rect x="134" y="78.5" width="8" height="5.4" rx="1.2"/>
+      </g>
+    </symbol>
 
-    <div class="device-selection" id="deviceSelection">
+    <symbol id="dl-hw-tpager" viewBox="0 0 152 122">
+      <rect x="6" y="6" width="140" height="110" rx="10" fill="var(--hw-body)" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="currentColor" stroke="none" opacity="0.4">
+        <circle cx="13" cy="16" r="0.8"/><circle cx="17" cy="16" r="0.8"/><circle cx="21" cy="16" r="0.8"/><circle cx="25" cy="16" r="0.8"/>
+        <circle cx="13" cy="20" r="0.8"/><circle cx="17" cy="20" r="0.8"/><circle cx="21" cy="20" r="0.8"/><circle cx="25" cy="20" r="0.8"/>
+        <circle cx="13" cy="24" r="0.8"/><circle cx="17" cy="24" r="0.8"/><circle cx="21" cy="24" r="0.8"/><circle cx="25" cy="24" r="0.8"/>
+        <circle cx="13" cy="28" r="0.8"/><circle cx="17" cy="28" r="0.8"/><circle cx="21" cy="28" r="0.8"/><circle cx="25" cy="28" r="0.8"/>
+      </g>
+      <rect x="31" y="11" width="96" height="43" rx="3" fill="var(--hw-screen)" stroke="var(--hw-ac)" stroke-width="1"/>
+      <g fill="var(--hw-ui)" stroke="var(--hw-ac)" stroke-width="0.6">
+        <rect x="42" y="17" width="20" height="16" rx="2"/><rect x="68" y="17" width="20" height="16" rx="2"/><rect x="94" y="17" width="20" height="16" rx="2"/>
+      </g>
+      <rect x="47" y="40" width="64" height="7" rx="3.5" fill="var(--hw-ui)" stroke="var(--hw-ac)" stroke-width="0.6"/>
+      <rect x="132" y="18" width="6" height="20" rx="3" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.65"/>
+      <rect x="131" y="44" width="9" height="8" rx="2" fill="var(--hw-key)" stroke="currentColor" stroke-width="0.65"/>
+      <g stroke="currentColor" stroke-width="0.5" fill="var(--hw-key)">
+        <rect x="12" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="25" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="38" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="51" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="64" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="77" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="90" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="103" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="129" y="61" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="12" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="25" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="38" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="51" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="64" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="77" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="90" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="103" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="73.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="25" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="38" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="51" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="64" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="77" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="90" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="103" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="129" y="86" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="25" y="98.5" width="9.4" height="7.5" rx="2.6"/><rect x="116" y="98.5" width="9.4" height="7.5" rx="2.6"/>
+      </g>
+      <g stroke="var(--hw-ac)" stroke-width="0.55" fill="var(--hw-screen)">
+        <rect x="129" y="73.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="12" y="86" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="12" y="98.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="129" y="98.5" width="9.4" height="7.5" rx="2.6"/>
+        <rect x="38" y="98.5" width="74.4" height="7.5" rx="3.7"/>
+      </g>
+    </symbol>
+  </svg>
 
-        <!-- Browser warning (only visible on non-WebSerial browsers) -->
-        <div class="browser-warning" id="browserWarning">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <span>In-browser flashing needs a current desktop version of <strong>Chrome</strong> or <strong>Edge</strong> with Web Serial. App downloads work in any browser.</span>
-        </div>
-
-        <section class="dl-platform-panel" id="dlPlatformPanel" data-active-platform="desktop" aria-label="Your download">
-        <div class="dl-spotlight" id="dlSpotlight" data-active-platform="desktop">
-
-            <div class="dl-spotlight__case dl-spotlight__case--carousel" id="dl-case-desktop" data-platform="desktop" role="tabpanel" aria-labelledby="dl-tab-desktop" tabindex="0">
-                <div class="dl-spotlight__panel">
-                    <h2 class="dl-spotlight__title" id="dl-title-desktop">Desktop</h2>
-                    <p class="dl-spotlight__lede">Ratspeak for macOS, Windows, and Linux.</p>
-                    <div class="dl-carousel dl-carousel--desktop" aria-roledescription="carousel" aria-label="Ratspeak for desktop" data-interval="5000">
-                        <div class="dl-carousel__slides">
-                            <img class="dl-carousel__slide is-active" src="/assets/site/carousel/dl-car-desktop-1-1140.webp" srcset="/assets/site/carousel/dl-car-desktop-1-760.webp 760w, /assets/site/carousel/dl-car-desktop-1-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-1-1520.webp 1520w" sizes="(max-width: 900px) min(520px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 680px" width="1520" height="960" fetchpriority="high" decoding="async" alt="Ratspeak on a laptop: Sam’s conversation with Alice, including her photo of a mountain ridge at sunrise." data-name="Messages">
-                            <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-desktop-2-1140.webp" data-srcset="/assets/site/carousel/dl-car-desktop-2-760.webp 760w, /assets/site/carousel/dl-car-desktop-2-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-2-1520.webp 1520w" sizes="(max-width: 900px) min(520px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 680px" width="1520" height="960" decoding="async" alt="The Network view, connected over the internet, home Wi-Fi, Bluetooth, a LoRa radio, and a home server." data-name="Network" hidden>
-                            <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-desktop-3-1140.webp" data-srcset="/assets/site/carousel/dl-car-desktop-3-760.webp 760w, /assets/site/carousel/dl-car-desktop-3-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-3-1520.webp 1520w" sizes="(max-width: 900px) min(520px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 680px" width="1520" height="960" decoding="async" alt="The #general channel on the Harbor Commons hub, with people posting about the storm and the ridge repeater." data-name="Channels" hidden>
-                            <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-desktop-4-1140.webp" data-srcset="/assets/site/carousel/dl-car-desktop-4-760.webp 760w, /assets/site/carousel/dl-car-desktop-4-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-4-1520.webp 1520w" sizes="(max-width: 900px) min(520px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 680px" width="1520" height="960" decoding="async" alt="A chess game against Tomás, with white to move." data-name="Games" hidden>
-                        </div>
-                        <div class="dl-carousel__nav" hidden>
-                            <button type="button" class="dl-carousel__dot" aria-label="Messages" aria-current="true"></button>
-                            <button type="button" class="dl-carousel__dot" aria-label="Network"></button>
-                            <button type="button" class="dl-carousel__dot" aria-label="Channels"></button>
-                            <button type="button" class="dl-carousel__dot" aria-label="Games"></button>
-                            <button type="button" class="dl-carousel__pause" aria-label="Pause slideshow" title="Pause slideshow" data-state="playing"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="i-pause" d="M9 5v14M15 5v14"/><path class="i-play" d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></button>
-                        </div>
-                    </div>
-                    <div class="dl-cta-row" id="dlDesktopCtas">
-                        <div class="dl-app-switch" role="tablist" aria-label="Choose app">
-                            <button type="button" class="dl-app-tab" id="dl-app-tab-d-core" data-app-tab="d" data-app="core" role="tab" aria-selected="true" tabindex="0" aria-controls="dlDesktopBody">
-                                <img class="dl-app-tile-icon--sm" src="/assets/site/ratspeak-core-app-icon.svg" alt="" width="32" height="32">
-                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak Core</span><span class="dl-app-tab__sub">Network</span></span>
-                            </button>
-                            <button type="button" class="dl-app-tab" id="dl-app-tab-d-ratspeak" data-app-tab="d" data-app="ratspeak" role="tab" aria-selected="false" tabindex="-1" aria-controls="dlDesktopBody">
-                                <img class="dl-app-tile-icon--sm" src="/assets/site/ratspeak-app-icon.svg" alt="" width="32" height="32">
-                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak</span><span class="dl-app-tab__sub">Messenger</span></span>
-                            </button>
-                        </div>
-                        <div class="dl-cta-body" id="dlDesktopBody" role="tabpanel" aria-labelledby="dl-app-tab-d-core">
-                            <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" class="nr-btn nr-btn-lg dl-cta-primary" data-release-repo="core" data-release-asset="macos-arm64">
-                                <img class="dl-app-tile-icon" src="/assets/site/ratspeak-core-app-icon.svg" alt="" width="38" height="38">
-                                <span class="dl-cta-primary__text">
-                                    <span class="dl-cta-primary__line">Download Ratspeak Core for macOS</span>
-                                    <span class="dl-cta-primary__meta" data-release-meta="Apple Silicon">Apple Silicon</span>
-                                </span>
-                            </a>
-                            <div class="dl-cta-secondary-row">
-                                <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" class="nr-btn nr-btn-secondary dl-cta-secondary" data-release-repo="core" data-release-asset="windows-exe">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
-                                    Windows<span class="dl-cta-meta">.exe</span>
-                                </a>
-                                <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" class="nr-btn nr-btn-secondary dl-cta-secondary" data-release-repo="core" data-release-asset="linux-appimage">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.5c-2.21 0-4 1.79-4 4 0 .68.18 1.31.48 1.87C7 8.27 5.5 10.32 5.5 12.7c0 1.4.51 2.69 1.36 3.69-.65.46-1.21 1.16-1.55 2.05-.31.81-.83 1.45-1.49 1.81-.4.21-.4.78-.01 1 .29.16.63.18.94.06l1.92-.74c.42-.16.89.05 1.06.45.18.4.55.66.97.66h6.6c.42 0 .79-.26.97-.66.17-.4.64-.61 1.06-.45l1.92.74c.31.12.65.1.94-.06.39-.22.39-.79-.01-1-.66-.36-1.18-1-1.49-1.81-.34-.89-.9-1.59-1.55-2.05.85-1 1.36-2.29 1.36-3.69 0-2.38-1.5-4.43-2.98-5.33.3-.56.48-1.19.48-1.87 0-2.21-1.79-4-4-4zm-1.5 4c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25zm3 0c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25z"/></svg>
-                                    Linux<span class="dl-cta-meta">.AppImage</span>
-                                </a>
-                            </div>
-                            <p class="dl-cta-also">Also: <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="macos-x64">Intel Mac .dmg</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-all>All downloads <span aria-hidden="true">↗</span></a></p>
-                        </div>
-                    </div>
-                    <ul class="dl-facts" role="list">
-                        <li>Messages, photos, and files, end-to-end encrypted.</li>
-                        <li>Connects over the internet, your local network, Bluetooth, or a LoRa radio.</li>
-                        <li>Free and open source, with no sign-up.</li>
-                    </ul>
-                    <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" class="dl-release-link" data-release-notes="Ratspeak Core">Release notes</a>
-                </div>
-            </div>
-
-            <div class="dl-spotlight__case dl-spotlight__case--carousel" id="dl-case-mobile" data-platform="mobile" role="tabpanel" aria-labelledby="dl-tab-mobile" tabindex="0" hidden>
-                <div class="dl-spotlight__panel">
-                    <h2 class="dl-spotlight__title" id="dl-title-mobile">Mobile</h2>
-                    <p class="dl-spotlight__lede">Ratspeak for Android, iPhone, and iPad.</p>
-                    <div class="dl-carousel dl-carousel--mobile" aria-roledescription="carousel" aria-label="Ratspeak for phones" data-interval="5000">
-                        <div class="dl-carousel__slides">
-                            <img class="dl-carousel__slide is-active" src="/assets/site/carousel/dl-car-mobile-1-750.webp" srcset="/assets/site/carousel/dl-car-mobile-1-500.webp 500w, /assets/site/carousel/dl-car-mobile-1-750.webp 750w, /assets/site/carousel/dl-car-mobile-1-1000.webp 1000w" sizes="(max-width: 900px) min(400px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 440px" width="1000" height="1040" loading="lazy" decoding="async" alt="Ratspeak on an iPhone and an Android phone: Alice’s conversation with Sam, and the #general channel." data-name="Messages">
-                            <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-mobile-2-750.webp" data-srcset="/assets/site/carousel/dl-car-mobile-2-500.webp 500w, /assets/site/carousel/dl-car-mobile-2-750.webp 750w, /assets/site/carousel/dl-car-mobile-2-1000.webp 1000w" sizes="(max-width: 900px) min(400px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 440px" width="1000" height="1040" decoding="async" alt="Alice’s peers, all reached by LoRa radio, and the Network view on Android." data-name="Peers" hidden>
-                            <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-mobile-3-750.webp" data-srcset="/assets/site/carousel/dl-car-mobile-3-500.webp 500w, /assets/site/carousel/dl-car-mobile-3-750.webp 750w, /assets/site/carousel/dl-car-mobile-3-1000.webp 1000w" sizes="(max-width: 900px) min(400px, calc(100vw - 34px)), (max-width: 1099px) 43vw, 440px" width="1000" height="1040" decoding="async" alt="Alice’s contact card with a QR code, and a conversation on Android." data-name="Contact card" hidden>
-                        </div>
-                        <div class="dl-carousel__nav" hidden>
-                            <button type="button" class="dl-carousel__dot" aria-label="Messages" aria-current="true"></button>
-                            <button type="button" class="dl-carousel__dot" aria-label="Peers"></button>
-                            <button type="button" class="dl-carousel__dot" aria-label="Contact card"></button>
-                            <button type="button" class="dl-carousel__pause" aria-label="Pause slideshow" title="Pause slideshow" data-state="playing"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="i-pause" d="M9 5v14M15 5v14"/><path class="i-play" d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg></button>
-                        </div>
-                    </div>
-                    <div class="dl-cta-row" id="dlMobileCtas">
-                        <div class="dl-app-switch" role="tablist" aria-label="Choose app">
-                            <button type="button" class="dl-app-tab" id="dl-app-tab-m-core" data-app-tab="m" data-app="core" role="tab" aria-selected="true" tabindex="0" aria-controls="dlMobileBody">
-                                <img class="dl-app-tile-icon--sm" src="/assets/site/ratspeak-core-app-icon.svg" alt="" width="32" height="32">
-                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak Core</span><span class="dl-app-tab__sub">Network</span></span>
-                            </button>
-                            <button type="button" class="dl-app-tab" id="dl-app-tab-m-ratspeak" data-app-tab="m" data-app="ratspeak" role="tab" aria-selected="false" tabindex="-1" aria-controls="dlMobileBody">
-                                <img class="dl-app-tile-icon--sm" src="/assets/site/ratspeak-app-icon.svg" alt="" width="32" height="32">
-                                <span class="dl-app-tab__copy"><span class="dl-app-tab__name">Ratspeak</span><span class="dl-app-tab__sub">Messenger</span></span>
-                            </button>
-                        </div>
-                        <div class="dl-cta-body" id="dlMobileBody" role="tabpanel" aria-labelledby="dl-app-tab-m-core">
-                            <div class="dl-cta-pair">
-                                <a href="https://play.google.com/store/apps/details?id=org.ratspeak.core" class="nr-btn nr-btn-lg dl-cta-primary" id="dlMobileAndroid" aria-label="Get Ratspeak Core on Google Play">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
-                                    <span class="dl-cta-primary__text">
-                                        <span class="dl-cta-primary__line">Get Ratspeak Core</span>
-                                        <span class="dl-cta-primary__meta">Google Play</span>
-                                    </span>
-                                </a>
-                                <a href="https://testflight.apple.com/join/ArVPdJCY" class="nr-btn nr-btn-lg dl-cta-primary" id="dlMobileIos" aria-label="Get Ratspeak Core on TestFlight">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-                                    <span class="dl-cta-primary__text">
-                                        <span class="dl-cta-primary__line">Get Ratspeak Core</span>
-                                        <span class="dl-cta-primary__meta">TestFlight</span>
-                                    </span>
-                                </a>
-                            </div>
-                            <p class="dl-cta-also">Also: <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-arm64">Android .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-armv7">Older phones .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="android-x86_64">x86_64 .apk</a> <a href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-all>All downloads <span aria-hidden="true">↗</span></a></p>
-                        </div>
-                    </div>
-                    <ul class="dl-facts" role="list">
-                        <li>Messages, photos, and files, end-to-end encrypted.</li>
-                        <li>Reach phones nearby over Bluetooth, or pair a LoRa radio.</li>
-                        <li>Free and open source, with no sign-up.</li>
-                    </ul>
-                    <a href="https://docs.ratspeak.org/docs/getting-started/install-and-platform-setup#android" class="dl-release-link">Mobile setup guide <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-
-            <div class="dl-spotlight__case" id="dl-case-tdeck" data-platform="tdeck" role="tabpanel" aria-labelledby="dl-tab-tdeck" tabindex="0" hidden>
-                <div class="dl-spotlight__panel">
-                    <h2 class="dl-spotlight__title" id="dl-title-tdeck"><span class="nowrap">T-Deck Plus</span></h2>
-                    <p class="dl-spotlight__lede">LilyGo’s pocket radio, running <span id="rsdeckReleaseTag">Ratspeak Handheld</span>.</p>
-                    <fieldset class="dl-firmware" data-firmware-for="tdeck">
-                        <legend class="dl-firmware__legend">Firmware</legend>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-tdeck" value="full" checked><span class="dl-firmware__copy"><span class="dl-firmware__name">Messenger and radio <span class="dl-firmware__tag">Recommended</span></span><span class="dl-firmware__desc">Pick the mode each time the T-Deck starts.</span></span></label>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-tdeck" value="standalone"><span class="dl-firmware__copy"><span class="dl-firmware__name">Messenger only</span><span class="dl-firmware__desc">Send and read messages on the T-Deck itself.</span></span></label>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-tdeck" value="rnode"><span class="dl-firmware__copy"><span class="dl-firmware__name">Radio for your phone or computer</span><span class="dl-firmware__desc">The Ratspeak app sends over its LoRa radio, by USB or Bluetooth.</span></span></label>
-                    </fieldset>
-                    <div class="dl-cta-row">
-                        <button type="button" class="nr-btn nr-btn-lg dl-cta-primary dl-cta-flash" data-flash="tdeck">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span class="dl-cta-primary__text">
-                                <span class="dl-cta-primary__line">Flash in browser</span>
-                                <span class="dl-cta-primary__meta" data-handheld-meta>Takes a few minutes</span>
-                            </span>
-                        </button>
-                        <div class="dl-cta-secondary-row">
-                            <a href="/api/firmware?source=handheld&amp;device=tdeck&amp;package=full" data-handheld-download class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                Download<span class="dl-cta-meta">.bin</span>
-                            </a>
-                            <a href="https://github.com/ratspeak/ratspeak-handheld" class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                                Source code<span class="dl-cta-meta" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                    <ul class="dl-facts" role="list">
-                        <li>Messages over LoRa radio or Wi-Fi, with no phone needed.</li>
-                        <li>Touchscreen, trackball, and keyboard.</li>
-                        <li>Can also be the LoRa radio for Ratspeak on your phone or computer.</li>
-                    </ul>
-                    <a href="https://github.com/ratspeak/ratspeak-handheld/releases/latest" class="dl-release-link" data-release-notes="Ratspeak Handheld">Release notes</a>
-                </div>
-                <aside class="dl-next" aria-labelledby="dl-next-tdeck">
-                    <h3 class="dl-next__title" id="dl-next-tdeck">Before you start</h3>
-                    <ol class="dl-steps">
-                        <li><span class="dl-steps__title">A LilyGo T-Deck Plus</span><span class="dl-steps__text">Don’t have one? <a href="https://lilygo.cc/products/t-deck-plus-1">LilyGo store <span aria-hidden="true">↗</span></a></span></li>
-                        <li><span class="dl-steps__title">A USB-C cable that carries data</span><span class="dl-steps__text">Some cables only charge, and the computer won’t see the device.</span></li>
-                        <li class="dl-steps__browser"><span class="dl-steps__title">Chrome or Edge on a computer</span><span class="dl-steps__text">Phones and Safari can’t flash. You can still download the .bin.</span></li>
-                    </ol>
-                    <p class="dl-keeps">Updating Ratspeak Handheld 2.2 or later keeps your messages, settings, and identity. Changing firmware type, or coming from older firmware, needs a fresh install, and the installer asks before it erases anything.</p>
-                </aside>
-            </div>
-
-            <div class="dl-spotlight__case" id="dl-case-cardputer" data-platform="cardputer" role="tabpanel" aria-labelledby="dl-tab-cardputer" tabindex="0" hidden>
-                <div class="dl-spotlight__panel">
-                    <h2 class="dl-spotlight__title" id="dl-title-cardputer"><span class="nowrap">Cardputer Adv</span></h2>
-                    <p class="dl-spotlight__lede">M5Stack’s Cardputer Adv with the Cap LoRa-1262, running <span id="rscardputerReleaseTag">Ratspeak Handheld</span>.</p>
-                    <fieldset class="dl-firmware" data-firmware-for="cardputer">
-                        <legend class="dl-firmware__legend">Firmware</legend>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-cardputer" value="full" checked><span class="dl-firmware__copy"><span class="dl-firmware__name">Messenger and radio <span class="dl-firmware__tag">Recommended</span></span><span class="dl-firmware__desc">Pick the mode each time the Cardputer starts.</span></span></label>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-cardputer" value="standalone"><span class="dl-firmware__copy"><span class="dl-firmware__name">Messenger only</span><span class="dl-firmware__desc">Send and read messages on the Cardputer itself.</span></span></label>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-cardputer" value="rnode"><span class="dl-firmware__copy"><span class="dl-firmware__name">Radio for your phone or computer</span><span class="dl-firmware__desc">The Ratspeak app sends over its LoRa radio, by USB or Bluetooth.</span></span></label>
-                    </fieldset>
-                    <div class="dl-cta-row">
-                        <button type="button" class="nr-btn nr-btn-lg dl-cta-primary dl-cta-flash" data-flash="cardputer">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span class="dl-cta-primary__text">
-                                <span class="dl-cta-primary__line">Flash in browser</span>
-                                <span class="dl-cta-primary__meta" data-handheld-meta>Takes a few minutes</span>
-                            </span>
-                        </button>
-                        <div class="dl-cta-secondary-row">
-                            <a href="/api/firmware?source=handheld&amp;device=cardputer&amp;package=full" data-handheld-download class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                Download<span class="dl-cta-meta">.bin</span>
-                            </a>
-                            <a href="https://github.com/ratspeak/ratspeak-handheld" class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                                Source code<span class="dl-cta-meta" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                    <ul class="dl-facts" role="list">
-                        <li>LoRa needs the Cap LoRa-1262 module; Wi-Fi works without it.</li>
-                        <li>Keyboard navigation in your pocket.</li>
-                        <li>Can also be the LoRa radio for Ratspeak on your phone or computer.</li>
-                    </ul>
-                    <a href="https://github.com/ratspeak/ratspeak-handheld/releases/latest" class="dl-release-link" data-release-notes="Ratspeak Handheld">Release notes</a>
-                </div>
-                <aside class="dl-next" aria-labelledby="dl-next-cardputer">
-                    <h3 class="dl-next__title" id="dl-next-cardputer">Before you start</h3>
-                    <ol class="dl-steps">
-                        <li><span class="dl-steps__title">An M5Stack Cardputer Adv with the Cap LoRa-1262</span><span class="dl-steps__text">Don’t have one? <a href="https://shop.m5stack.com/products/m5stack-cardputer-adv-version-esp32-s3">Cardputer Adv <span aria-hidden="true">↗</span></a> and <a href="https://shop.m5stack.com/products/cap-lora-1262-for-cardputer-adv-sx1262-atgm336h">Cap LoRa-1262 <span aria-hidden="true">↗</span></a> at the M5Stack store</span></li>
-                        <li><span class="dl-steps__title">A USB-C cable that carries data</span><span class="dl-steps__text">Some cables only charge, and the computer won’t see the device.</span></li>
-                        <li class="dl-steps__browser"><span class="dl-steps__title">Chrome or Edge on a computer</span><span class="dl-steps__text">Phones and Safari can’t flash. You can still download the .bin.</span></li>
-                    </ol>
-                    <p class="dl-keeps">Updating Ratspeak Handheld 2.2 or later keeps your messages, settings, and identity. Changing firmware type, or coming from older firmware, needs a fresh install, and the installer asks before it erases anything.</p>
-                </aside>
-            </div>
-
-            <div class="dl-spotlight__case" id="dl-case-tpager" data-platform="tpager" role="tabpanel" aria-labelledby="dl-tab-tpager" tabindex="0" hidden>
-                <div class="dl-spotlight__panel">
-                    <h2 class="dl-spotlight__title" id="dl-title-tpager"><span class="nowrap">T-Pager</span></h2>
-                    <p class="dl-spotlight__lede">LilyGo’s LoRa pager, running <span id="rspagerReleaseTag">Ratspeak Handheld</span>.</p>
-                    <fieldset class="dl-firmware" data-firmware-for="tpager">
-                        <legend class="dl-firmware__legend">Firmware</legend>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-tpager" value="full" checked><span class="dl-firmware__copy"><span class="dl-firmware__name">Messenger and radio <span class="dl-firmware__tag">Recommended</span></span><span class="dl-firmware__desc">Pick the mode each time the T-Pager starts.</span></span></label>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-tpager" value="standalone"><span class="dl-firmware__copy"><span class="dl-firmware__name">Messenger only</span><span class="dl-firmware__desc">Send and read messages on the T-Pager itself.</span></span></label>
-                        <label class="dl-firmware__option"><input type="radio" name="dl-firmware-tpager" value="rnode"><span class="dl-firmware__copy"><span class="dl-firmware__name">Radio for your phone or computer</span><span class="dl-firmware__desc">The Ratspeak app sends over its LoRa radio, by USB or Bluetooth.</span></span></label>
-                    </fieldset>
-                    <div class="dl-cta-row">
-                        <button type="button" class="nr-btn nr-btn-lg dl-cta-primary dl-cta-flash" data-flash="tpager">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span class="dl-cta-primary__text">
-                                <span class="dl-cta-primary__line">Flash in browser</span>
-                                <span class="dl-cta-primary__meta" data-handheld-meta>Takes a few minutes</span>
-                            </span>
-                        </button>
-                        <div class="dl-cta-secondary-row">
-                            <a href="/api/firmware?source=handheld&amp;device=tpager&amp;package=full" data-handheld-download class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                Download<span class="dl-cta-meta">.bin</span>
-                            </a>
-                            <a href="https://github.com/ratspeak/ratspeak-handheld" class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                                Source code<span class="dl-cta-meta" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                    <ul class="dl-facts" role="list">
-                        <li>Messages over LoRa radio or Wi-Fi, with no phone needed.</li>
-                        <li>Scroll wheel and keyboard.</li>
-                        <li>Can also be the LoRa radio for Ratspeak on your phone or computer.</li>
-                    </ul>
-                    <a href="https://github.com/ratspeak/ratspeak-handheld/releases/latest" class="dl-release-link" data-release-notes="Ratspeak Handheld">Release notes</a>
-                </div>
-                <aside class="dl-next" aria-labelledby="dl-next-tpager">
-                    <h3 class="dl-next__title" id="dl-next-tpager">Before you start</h3>
-                    <ol class="dl-steps">
-                        <li><span class="dl-steps__title">A LilyGo T-Pager</span><span class="dl-steps__text">Don’t have one? <a href="https://lilygo.cc/products/t-lora-pager">LilyGo store <span aria-hidden="true">↗</span></a></span></li>
-                        <li><span class="dl-steps__title">A USB-C cable that carries data</span><span class="dl-steps__text">Some cables only charge, and the computer won’t see the device.</span></li>
-                        <li class="dl-steps__browser"><span class="dl-steps__title">Chrome or Edge on a computer</span><span class="dl-steps__text">Phones and Safari can’t flash. You can still download the .bin.</span></li>
-                    </ol>
-                    <p class="dl-keeps">Updating Ratspeak Handheld 2.2 or later keeps your messages, settings, and identity. Changing firmware type, or coming from older firmware, needs a fresh install, and the installer asks before it erases anything.</p>
-                </aside>
-            </div>
-
-            <div class="dl-spotlight__case" id="dl-case-m9" data-platform="m9" role="tabpanel" aria-labelledby="dl-tab-m9" tabindex="0" hidden>
-                <div class="dl-spotlight__panel">
-                    <h2 class="dl-spotlight__title" id="dl-title-m9"><span class="nowrap">ThinkNode M9</span></h2>
-                    <p class="dl-spotlight__lede">Elecrow’s full-keyboard handheld, running <span id="m9ReleaseTag">Ratspeak Handheld</span>.</p>
-                    <div class="dl-cta-row">
-                        <button type="button" class="nr-btn nr-btn-lg dl-cta-primary dl-cta-flash" data-flash="m9">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                            <span class="dl-cta-primary__text">
-                                <span class="dl-cta-primary__line">Flash in browser</span>
-                                <span class="dl-cta-primary__meta" data-handheld-meta>Takes a few minutes</span>
-                            </span>
-                        </button>
-                        <div class="dl-cta-secondary-row">
-                            <a href="/api/firmware?source=handheld&amp;device=m9&amp;package=standalone" data-handheld-download class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                Download<span class="dl-cta-meta">.bin</span>
-                            </a>
-                            <a href="https://github.com/ratspeak/ratspeak-handheld" class="nr-btn nr-btn-secondary dl-cta-secondary">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                                Source code<span class="dl-cta-meta" aria-hidden="true">↗</span>
-                            </a>
-                        </div>
-                    </div>
-                    <ul class="dl-facts" role="list">
-                        <li>Messages over LoRa radio or Wi-Fi, with no phone needed.</li>
-                        <li>Full keyboard and a built-in battery.</li>
-                        <li>Messenger firmware; radio mode is coming soon.</li>
-                    </ul>
-                    <a href="https://github.com/ratspeak/ratspeak-handheld/releases/latest" class="dl-release-link" data-release-notes="Ratspeak Handheld">Release notes</a>
-                </div>
-                <aside class="dl-next" aria-labelledby="dl-next-m9">
-                    <h3 class="dl-next__title" id="dl-next-m9">Before you start</h3>
-                    <ol class="dl-steps">
-                        <li><span class="dl-steps__title">An Elecrow ThinkNode M9</span><span class="dl-steps__text">Don’t have one? <a href="https://www.elecrow.com/thinknode-m9-meshtastic-communication-terminal-with-full-keyboard-2-4inch-lcd.html">Elecrow store <span aria-hidden="true">↗</span></a></span></li>
-                        <li><span class="dl-steps__title">A USB-C cable that carries data</span><span class="dl-steps__text">Some cables only charge, and the computer won’t see the device.</span></li>
-                        <li class="dl-steps__browser"><span class="dl-steps__title">Chrome or Edge on a computer</span><span class="dl-steps__text">Phones and Safari can’t flash. You can still download the .bin.</span></li>
-                    </ol>
-                    <p class="dl-keeps">Updating Ratspeak Handheld 2.2 or later keeps your messages, settings, and identity. Changing firmware type, or coming from older firmware, needs a fresh install, and the installer asks before it erases anything.</p>
-                </aside>
-            </div>
-
-        </div>
-        </section>
-
-        <section class="dl-platforms" aria-labelledby="dl-platforms-title">
-            <h2 class="dl-platforms__title" id="dl-platforms-title">All platforms</h2>
-        <div class="dl-picker" role="tablist" aria-labelledby="dl-platforms-title">
-
-            <button type="button" id="dl-tab-desktop" class="dl-picker__tile" role="tab" tabindex="0" aria-selected="true" aria-controls="dl-case-desktop" aria-label="Desktop" data-platform="desktop">
-                <span class="dl-picker__visual">
-                    <svg class="device" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="5" width="148" height="101" rx="7" fill="var(--bg-secondary)" stroke="currentColor"/><circle cx="100" cy="9.6" r="1" fill="currentColor" opacity="0.6" stroke="none"/><rect x="31.5" y="14" width="137" height="87" rx="2.5" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.8"/><rect x="35.5" y="18" width="41" height="79" rx="2" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.5"/><rect x="37.5" y="22.5" width="37" height="14" rx="2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.45"/><circle cx="43" cy="29.5" r="3.4" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="27.9" x2="69" y2="27.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="31.3" x2="64" y2="31.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="43" cy="43.5" r="3.4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="41.9" x2="64" y2="41.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="45.3" x2="61" y2="45.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="43" cy="57.5" r="3.4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="55.9" x2="69" y2="55.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="59.3" x2="58" y2="59.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="43" cy="71.5" r="3.4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="69.9" x2="64" y2="69.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="73.3" x2="64" y2="73.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="87" cy="24.5" r="3.4" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.55"/><line x1="93" y1="23.2" x2="112" y2="23.2" stroke="var(--accent)" stroke-width="0.9"/><line x1="93" y1="26.6" x2="105" y2="26.6" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><line x1="81" y1="32" x2="165" y2="32" stroke="var(--accent)" stroke-width="0.4" opacity="0.5"/><rect x="83" y="38" width="46" height="9" rx="4.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="83" y="50.5" width="32" height="9" rx="4.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="119" y="61" width="44" height="9" rx="4.5" fill="var(--accent)" stroke="none"/><rect x="133" y="73" width="30" height="9" rx="4.5" fill="var(--accent)" stroke="none"/><polyline points="156,86 158,88 161.6,84.4" stroke="var(--accent)" stroke-width="0.7"/><rect x="83" y="89.5" width="63" height="7" rx="3.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.5"/><circle cx="152" cy="93" r="3.6" fill="var(--accent)" stroke="none"/><path d="M150.4 93h3.2M152.3 91.5l1.5 1.5-1.5 1.5" stroke="var(--screen-ui)" stroke-width="0.65"/><path d="M12 106.5H188a2 2 0 0 1 1.9 2.6l-1.4 4.4a5 5 0 0 1-4.8 3.5H16.3a5 5 0 0 1-4.8-3.5l-1.4-4.4a2 2 0 0 1 1.9-2.6z" fill="var(--bg-secondary)" stroke="currentColor"/><path d="M86 106.5v1.2a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2v-1.2" stroke="currentColor" stroke-width="0.8" opacity="0.7"/></svg>
-                </span>
-                <span class="dl-picker__name">Desktop</span>
-                <span class="dl-picker__sub">macOS, Windows, Linux</span>
-            </button>
-
-            <button type="button" id="dl-tab-mobile" class="dl-picker__tile" role="tab" tabindex="-1" aria-selected="false" aria-controls="dl-case-mobile" aria-label="Mobile" data-platform="mobile">
-                <span class="dl-picker__visual">
-                    <svg class="device" viewBox="0 0 90 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="78" height="162" rx="13.5" fill="var(--bg-secondary)" stroke="currentColor"/><line x1="85" y1="40" x2="85" y2="56" stroke="currentColor" stroke-width="1.8"/><line x1="5" y1="34" x2="5" y2="42" stroke="currentColor" stroke-width="1.8"/><line x1="5" y1="47" x2="5" y2="59" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="8" width="70" height="154" rx="10" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.8"/><rect x="37" y="11.5" width="16" height="4.6" rx="2.3" fill="var(--accent)" stroke="none"/><line x1="15.5" y1="13.8" x2="21.5" y2="13.8" stroke="var(--accent)" stroke-width="0.9"/><rect x="67" y="12.2" width="7.5" height="3.4" rx="1" stroke="var(--accent)" stroke-width="0.6"/><path d="M16.5 26.5l-2.6 2.6 2.6 2.6" stroke="var(--accent)" stroke-width="0.9"/><circle cx="25" cy="29.1" r="4.6" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><line x1="32.5" y1="27.3" x2="49" y2="27.3" stroke="var(--accent)" stroke-width="1"/><line x1="32.5" y1="31.3" x2="44" y2="31.3" stroke="var(--accent)" stroke-width="0.55" opacity="0.6"/><line x1="10" y1="38" x2="80" y2="38" stroke="var(--accent)" stroke-width="0.45" opacity="0.5"/><rect x="14" y="45" width="42" height="11" rx="5.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="14" y="60" width="28" height="11" rx="5.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="35" y="78" width="41" height="11" rx="5.5" fill="var(--accent)" stroke="none"/><rect x="48" y="93" width="28" height="11" rx="5.5" fill="var(--accent)" stroke="none"/><polyline points="69.5,108.6 71.6,110.7 75.4,106.9" stroke="var(--accent)" stroke-width="0.8"/><rect x="14" y="141" width="49" height="11" rx="5.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><circle cx="70.5" cy="146.5" r="5.5" fill="var(--accent)" stroke="none"/><path d="M68.2 146.5h4.6M70.8 144.4l2.1 2.1-2.1 2.1" stroke="var(--screen-ui)" stroke-width="0.9"/><line x1="36" y1="157.6" x2="54" y2="157.6" stroke="var(--accent)" stroke-width="1.2"/></svg>
-                </span>
-                <span class="dl-picker__name">Mobile</span>
-                <span class="dl-picker__sub">Android, iOS</span>
-            </button>
-
-            <button type="button" id="dl-tab-tdeck" class="dl-picker__tile" role="tab" tabindex="-1" aria-selected="false" aria-controls="dl-case-tdeck" aria-label="T-Deck Plus" data-platform="tdeck">
-                <span class="dl-picker__visual">
-                    <svg class="device" viewBox="0 0 100 174" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="92" height="168" rx="15" fill="var(--bg-secondary)" stroke="currentColor"/><line x1="41" y1="9.5" x2="59" y2="9.5" stroke="currentColor" stroke-width="1.8" opacity="0.55"/><line x1="43" y1="16.5" x2="57" y2="16.5" stroke="currentColor" stroke-width="0.9" opacity="0.4"/><rect x="12" y="22" width="76" height="68" rx="2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1"/><line x1="16" y1="26.5" x2="22" y2="26.5" stroke="var(--accent)" stroke-width="0.6"/><line x1="44" y1="26.5" x2="56" y2="26.5" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="79" y1="26.5" x2="84" y2="26.5" stroke="var(--accent)" stroke-width="0.6"/><rect x="15" y="30" width="70" height="12.5" rx="1.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><circle cx="21.5" cy="36.25" r="3.8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="28" y1="34.6" x2="49" y2="34.6" stroke="var(--accent)" stroke-width="0.9"/><line x1="28" y1="38.4" x2="43" y2="38.4" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><rect x="15" y="45.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="18" y1="49.75" x2="26" y2="49.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="39" y="45.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="42" y1="49.75" x2="50" y2="49.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="63" y="45.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="66" y1="49.75" x2="74" y2="49.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="15" y="55.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="18" y1="59.75" x2="26" y2="59.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="39" y="55.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="42" y1="59.75" x2="50" y2="59.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="63" y="55.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="66" y1="59.75" x2="74" y2="59.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="15" y="65.5" width="46" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="18" y1="69.75" x2="40" y2="69.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="63" y="65.5" width="22" height="8.5" rx="1.2" fill="var(--accent)" stroke="none"/><line x1="12" y1="78.5" x2="88" y2="78.5" stroke="var(--accent)" stroke-width="0.4" opacity="0.5"/><line x1="15.600000000000001" y1="84" x2="23.6" y2="84" stroke="var(--accent)" stroke-width="0.9"/><line x1="30.799999999999997" y1="84" x2="38.8" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="46" y1="84" x2="54" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="61.2" y1="84" x2="69.2" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="76.4" y1="84" x2="84.4" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><path d="M10 101.8h9M22 99.3l2.5 2.5-2.5 2.5M26.5 99.3l2.5 2.5-2.5 2.5M31 99.3l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="0.7" opacity="0.6"/><path d="M90 101.8h-9M78 99.3l-2.5 2.5 2.5 2.5M73.5 99.3l-2.5 2.5 2.5 2.5M69 99.3l-2.5 2.5 2.5 2.5" stroke="currentColor" stroke-width="0.7" opacity="0.6"/><circle cx="50" cy="101.8" r="4.8" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.8"/><circle cx="50" cy="101.8" r="2.7" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.6"/><g fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.55"><rect x="9.75" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="9.75" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="9.75" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="9.75" y="146.2" width="6.88" height="8" rx="3.4"/><rect x="17.93" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="146.2" width="31.42" height="8" rx="1.8"/><rect x="67.01" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="146.2" width="6.88" height="8" rx="3.4"/></g><line x1="42" y1="161.5" x2="58" y2="161.5" stroke="currentColor" stroke-width="0.9" opacity="0.45"/></svg>
-                </span>
-                <span class="dl-picker__name">T-Deck Plus</span>
-                <span class="dl-picker__sub">LilyGo LoRa handheld</span>
-            </button>
-
-            <button type="button" id="dl-tab-cardputer" class="dl-picker__tile" role="tab" tabindex="-1" aria-selected="false" aria-controls="dl-case-cardputer" aria-label="Cardputer Adv" data-platform="cardputer">
-                <span class="dl-picker__visual">
-                    <svg class="device" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="4" y="6" width="152" height="88" rx="6" fill="var(--bg-secondary)" stroke="currentColor"/>
-                        <!-- pause icon top-left corner -->
-                        <g stroke="currentColor" stroke-width="0.6" opacity="0.55">
-                            <line x1="10" y1="11" x2="10" y2="14"/>
-                            <line x1="12" y1="11" x2="12" y2="14"/>
-                        </g>
-                        <!-- two function buttons LEFT of screen -->
-                        <rect x="18" y="14" width="9" height="6" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.6"/>
-                        <circle cx="22.5" cy="26" r="2.6" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6"/>
-                        <!-- screen — small, top-left -->
-                        <rect x="32" y="11" width="44" height="24" rx="1.5" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1"/>
-                        <line x1="38" y1="17" x2="56" y2="17" stroke="var(--accent)" stroke-width="0.6"/>
-                        <line x1="38" y1="22" x2="50" y2="22" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/>
-                        <line x1="38" y1="27" x2="58" y2="27" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/>
-                        <!-- 3 labels under screen (SCAN / RECORD / CHAT) -->
-                        <g stroke="currentColor" stroke-width="0.4" opacity="0.4">
-                            <line x1="36" y1="38" x2="44" y2="38"/>
-                            <line x1="48" y1="38" x2="58" y2="38"/>
-                            <line x1="62" y1="38" x2="70" y2="38"/>
-                        </g>
-                        <!-- sticker / S3A board info area top-right -->
-                        <rect x="82" y="11" width="68" height="24" rx="1.5" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                        <g stroke="currentColor" stroke-width="0.4" opacity="0.45">
-                            <line x1="86" y1="16" x2="100" y2="16"/>
-                            <line x1="86" y1="20" x2="108" y2="20"/>
-                            <line x1="86" y1="24" x2="96" y2="24"/>
-                            <line x1="86" y1="28" x2="104" y2="28"/>
-                            <line x1="86" y1="32" x2="98" y2="32"/>
-                        </g>
-                        <circle cx="138" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.5"/>
-                        <circle cx="138" cy="26" r="1.6" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.5"/>
-                        <!-- KEYBOARD: 4 rows. Number row, QWERTY, ASDF, ZXCV. -->
-                        <g stroke="currentColor" stroke-width="0.5" fill="var(--bg-tertiary)">
-                            <!-- Row 1: esc + 14 + del -->
-                            <rect x="10" y="44" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/>
-                            <rect x="20" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="27.6" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="35.2" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="42.8" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="50.4" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="58" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="65.6" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="73.2" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="80.8" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="88.4" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="96" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="103.6" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="111.2" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="118.8" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="126.4" y="44" width="5.6" height="5" rx="1.2"/>
-                            <rect x="134" y="44" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/>
-                            <!-- Row 2: tab + 14 + ] -->
-                            <rect x="10" y="55.5" width="8" height="5" rx="1.2"/>
-                            <rect x="20" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="27.6" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="35.2" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="42.8" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="50.4" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="58" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="65.6" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="73.2" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="80.8" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="88.4" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="96" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="103.6" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="111.2" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="118.8" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="126.4" y="55.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="134" y="55.5" width="8" height="5" rx="1.2"/>
-                            <!-- Row 3: fn/Aa + 14 + ok -->
-                            <rect x="10" y="67" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/>
-                            <rect x="20" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="27.6" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="35.2" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="42.8" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="50.4" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="58" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="65.6" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="73.2" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="80.8" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="88.4" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="96" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="103.6" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="111.2" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="118.8" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="126.4" y="67" width="5.6" height="5" rx="1.2"/>
-                            <rect x="134" y="67" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/>
-                            <!-- Row 4: ctrl, opt, alt + ZXCV...  + arrow -->
-                            <rect x="10" y="78.5" width="6.4" height="5" rx="1.2"/>
-                            <rect x="18.4" y="78.5" width="6.4" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/>
-                            <rect x="26.8" y="78.5" width="6.4" height="5" rx="1.2"/>
-                            <rect x="35.2" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="42.8" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="50.4" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="58" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="65.6" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="73.2" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="80.8" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="88.4" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="96" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="103.6" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="111.2" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="118.8" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="126.4" y="78.5" width="5.6" height="5" rx="1.2"/>
-                            <rect x="134" y="78.5" width="8" height="5" rx="1.2"/>
-                        </g>
-                    </svg>
-                </span>
-                <span class="dl-picker__name">Cardputer Adv</span>
-                <span class="dl-picker__sub">M5Stack + Cap LoRa-1262</span>
-            </button>
-
-            <button type="button" id="dl-tab-tpager" class="dl-picker__tile" role="tab" tabindex="-1" aria-selected="false" aria-controls="dl-case-tpager" aria-label="T-Pager" data-platform="tpager">
-                <span class="dl-picker__visual">
-                    <svg class="device" viewBox="-12 0 174 122" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <!-- body -->
-                        <rect x="5" y="6" width="140" height="110" rx="9" fill="var(--bg-secondary)" stroke="currentColor"/>
-                        <!-- speaker grille, top-left -->
-                        <g fill="currentColor" stroke="none" opacity="0.4">
-                            <circle cx="12" cy="16" r="0.8"/><circle cx="16" cy="16" r="0.8"/><circle cx="20" cy="16" r="0.8"/><circle cx="24" cy="16" r="0.8"/>
-                            <circle cx="12" cy="20" r="0.8"/><circle cx="16" cy="20" r="0.8"/><circle cx="20" cy="20" r="0.8"/><circle cx="24" cy="20" r="0.8"/>
-                            <circle cx="12" cy="24" r="0.8"/><circle cx="16" cy="24" r="0.8"/><circle cx="20" cy="24" r="0.8"/><circle cx="24" cy="24" r="0.8"/>
-                            <circle cx="12" cy="28" r="0.8"/><circle cx="16" cy="28" r="0.8"/><circle cx="20" cy="28" r="0.8"/><circle cx="24" cy="28" r="0.8"/>
-                        </g>
-                        <!-- LILYGO logo bar -->
-                        <line x1="11" y1="40" x2="26" y2="40" stroke="currentColor" stroke-width="0.5" opacity="0.45"/>
-                        <!-- screen -->
-                        <rect x="30" y="10" width="96" height="44" rx="3" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1"/>
-                        <!-- 3 app tiles -->
-                        <g fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6">
-                            <rect x="41" y="16" width="20" height="17" rx="2"/>
-                            <rect x="67" y="16" width="20" height="17" rx="2"/>
-                            <rect x="93" y="16" width="20" height="17" rx="2"/>
-                        </g>
-                        <g fill="none" stroke="var(--accent)" stroke-width="0.6" opacity="0.7">
-                            <circle cx="51" cy="24.5" r="1.8"/>
-                            <circle cx="77" cy="24.5" r="1.8"/>
-                            <circle cx="103" cy="24.5" r="1.8"/>
-                        </g>
-                        <!-- "LoRa Chat" label pill -->
-                        <rect x="46" y="40" width="64" height="7" rx="3.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/>
-                        <line x1="58" y1="43.5" x2="98" y2="43.5" stroke="var(--accent)" stroke-width="0.6" opacity="0.6"/>
-                        <!-- scroll wheel, right edge -->
-                        <rect x="131" y="18" width="6" height="20" rx="3" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6"/>
-                        <g stroke="currentColor" stroke-width="0.5" opacity="0.5">
-                            <line x1="132.5" y1="25" x2="135.5" y2="25"/>
-                            <line x1="132.5" y1="28" x2="135.5" y2="28"/>
-                            <line x1="132.5" y1="31" x2="135.5" y2="31"/>
-                        </g>
-                        <!-- back key, right edge -->
-                        <rect x="130" y="44" width="9" height="8" rx="2" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6"/>
-                        <path d="M136 48 l-3 0 M134.5 46.5 l-1.5 1.5 l1.5 1.5" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-                        <!-- keyboard: rounded pager keys (BlackBerry-style) -->
-                        <g stroke="currentColor" stroke-width="0.5" fill="var(--bg-tertiary)">
-                            <rect x="11" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="24" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="37" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="50" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="63" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="76" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="89" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="102" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="128" y="61" width="9.4" height="7.5" rx="2.6"/>
-                            <rect x="11" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="24" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="37" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="50" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="63" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="76" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="89" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="102" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="73.5" width="9.4" height="7.5" rx="2.6"/>
-                            <rect x="24" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="37" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="50" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="63" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="76" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="89" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="102" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="128" y="86" width="9.4" height="7.5" rx="2.6"/>
-                            <rect x="24" y="98.5" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="98.5" width="9.4" height="7.5" rx="2.6"/>
-                        </g>
-                        <!-- accent keys: enter / shift / fn / cap -->
-                        <g stroke="var(--accent)" stroke-width="0.5" fill="var(--accent-light)">
-                            <rect x="128" y="73.5" width="9.4" height="7.5" rx="2.6"/>
-                            <rect x="11" y="86" width="9.4" height="7.5" rx="2.6"/>
-                            <rect x="11" y="98.5" width="9.4" height="7.5" rx="2.6"/>
-                            <rect x="128" y="98.5" width="9.4" height="7.5" rx="2.6"/>
-                        </g>
-                        <!-- space bar (accent tint) -->
-                        <rect x="37" y="98.5" width="74.4" height="7.5" rx="3.7" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/>
-                    </svg>
-                </span>
-                <span class="dl-picker__name">T-Pager</span>
-                <span class="dl-picker__sub">LilyGo LoRa pager</span>
-            </button>
-
-            <button type="button" id="dl-tab-m9" class="dl-picker__tile" role="tab" tabindex="-1" aria-selected="false" aria-controls="dl-case-m9" aria-label="ThinkNode M9" data-platform="m9">
-                <span class="dl-picker__visual">
-                    <svg class="device" viewBox="0 0 82 136" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/devices/thinknode-m9.svg#thinknode-m9"/></svg>
-                </span>
-                <span class="dl-picker__name">ThinkNode M9</span>
-                <span class="dl-picker__sub">Elecrow LoRa handheld</span>
-            </button>
-
-        </div>
-            <p class="dl-byob"><span class="dl-byob__lead">Have a different LoRa board?</span> <span class="dl-byob__text">Flash rsNode, official RNode firmware, or your own file.</span> <a href="/flash.html">Open the advanced flasher <span aria-hidden="true">→</span></a></p>
-        </section>
-
-    </div>
-
-    <!-- Flash Interface -->
-    <div class="flash-interface" id="flashInterface">
-        <button type="button" class="flash-back" onclick="goBack()"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
-            All devices
+  <!-- Unified 2026 Topbar -->
+  <div class="hm-topbar-wrap">
+    <header class="topbar hm-topbar" id="navbar">
+      <a class="brand" href="/" aria-label="Ratspeak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+        <span class="brand-word">ratspeak</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/map.html">Map</a>
+        <a href="https://docs.ratspeak.org/">Docs</a>
+        <a href="/#reticulum">How it works</a>
+        <a href="/token.html">Token</a>
+      </nav>
+      <div class="topbar-end">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="rs-social">
+          <a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+        </div>
+        <a class="header-download" href="/download.html" aria-current="page">Download</a>
+      </div>
+    </header>
+  </div>
 
-        <aside class="flash-driver-note" id="m9DriverNotice" aria-label="USB driver help" hidden>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
-            <p>Device not showing? You may need to install the <a href="https://learn.adafruit.com/how-to-install-drivers-for-wch-usb-to-serial-chips-ch9102f-ch9102/overview" target="_blank" rel="noopener noreferrer">driver</a>.</p>
-            <button type="button" class="flash-driver-note__close" id="dismissM9DriverNotice" aria-label="Dismiss driver note">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-            </button>
-        </aside>
+  <main id="main-content" class="dl-main">
+    <section class="dl-hub" aria-labelledby="dl-hero-title">
+      <div class="dl-wrap">
+        <header class="dl-head">
+          <h1 class="dl-title" id="dl-hero-title">Get Ratspeak.</h1>
+          <p class="dl-lede">Free and open source. No account or phone number.</p>
+        </header>
 
-        <div class="flash-flow flash-flow--standalone" role="list" aria-label="Install progress">
-            <div class="flash-flow__item is-active" id="flowConnect" role="listitem">
-                <span class="flash-flow__index">1</span>
-                <span class="flash-flow__copy">
-                    <span class="flash-flow__label">Connect</span>
-                    <span class="flash-flow__state" id="flowConnectState">Not connected</span>
-                </span>
-            </div>
-            <div class="flash-flow__item is-blocked" id="flowFirmware" role="listitem">
-                <span class="flash-flow__index">2</span>
-                <span class="flash-flow__copy">
-                    <span class="flash-flow__label">Firmware</span>
-                    <span class="flash-flow__state" id="flowFirmwareState">Not started</span>
-                </span>
-            </div>
-            <div class="flash-flow__item is-blocked" id="flowFlash" role="listitem">
-                <span class="flash-flow__index">3</span>
-                <span class="flash-flow__copy">
-                    <span class="flash-flow__label">Install</span>
-                    <span class="flash-flow__state" id="flowFlashState">Not started</span>
-                </span>
-            </div>
+        <!-- Full-width architectural product family switcher -->
+        <div class="dl-tabs" role="tablist" aria-label="Choose product family">
+          <button type="button" class="dl-tab is-active" id="dl-tab-desktop" data-tab="desktop" role="tab" aria-selected="true" aria-controls="dlStageGrid" tabindex="0">
+            <span class="dl-tab__ic" aria-hidden="true"><svg><use href="#dl-ic-laptop"/></svg></span>
+            <span class="dl-tab__text"><b>Desktop</b><small>macOS, Windows, Linux</small></span>
+          </button>
+          <button type="button" class="dl-tab" id="dl-tab-mobile" data-tab="mobile" role="tab" aria-selected="false" aria-controls="dlStageGrid" tabindex="-1">
+            <span class="dl-tab__ic" aria-hidden="true"><svg><use href="#dl-ic-phone"/></svg></span>
+            <span class="dl-tab__text"><b>Mobile</b><small>Android, iPhone, GrapheneOS</small></span>
+          </button>
+          <button type="button" class="dl-tab" id="dl-tab-handhelds" data-tab="handhelds" role="tab" aria-selected="false" aria-controls="dlStageGrid" tabindex="-1">
+            <span class="dl-tab__ic" aria-hidden="true"><svg><use href="#dl-ic-handheld"/></svg></span>
+            <span class="dl-tab__text"><b>Handhelds</b><small>LoRa messengers</small></span>
+          </button>
+          <button type="button" class="dl-tab" id="dl-tab-flasher" data-tab="flasher" role="tab" aria-selected="false" aria-controls="dlStageGrid" tabindex="-1">
+            <span class="dl-tab__ic" aria-hidden="true"><svg><use href="#dl-ic-flash"/></svg></span>
+            <span class="dl-tab__text"><b><span class="dl-hide-xs">Web </span>Flasher</b><small>RNode, rsNode &amp; custom</small></span>
+          </button>
         </div>
 
-        <div class="flash-panel" id="flashPanel" data-accent="green">
-            <div class="flash-panel__header">
-                <div class="flash-panel__identity">
-                    <div class="flash-panel__device-icon" id="panelIcon">
-                        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="/assets/site/devices.svg#device-tdeck"/></svg>
+        <div class="dl-grid" id="dlStageGrid" role="tabpanel" aria-labelledby="dl-tab-desktop" data-active-tab="desktop">
+          <!-- ── LEFT: PRODUCT VISUAL ── -->
+          <div class="dl-left">
+
+            <!-- View 1: Desktop -->
+            <div class="dl-view is-active" data-view="desktop">
+              <div class="dl-carousel" data-carousel="desktop" aria-roledescription="carousel" aria-label="Ratspeak on desktop">
+                <div class="dl-frame">
+                  <div class="dl-carousel__stage">
+                    <img class="dl-carousel__slide is-active" src="/assets/site/carousel/dl-car-desktop-1-1140.webp" srcset="/assets/site/carousel/dl-car-desktop-1-760.webp 760w, /assets/site/carousel/dl-car-desktop-1-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-1-1520.webp 1520w" sizes="(max-width: 960px) calc(100vw - 48px), 52vw" width="1520" height="960" fetchpriority="high" decoding="async" alt="Ratspeak on a laptop: encrypted messages with Alice and a mountain ridge photo.">
+                    <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-desktop-2-1140.webp" data-srcset="/assets/site/carousel/dl-car-desktop-2-760.webp 760w, /assets/site/carousel/dl-car-desktop-2-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-2-1520.webp 1520w" sizes="(max-width: 960px) calc(100vw - 48px), 52vw" width="1520" height="960" loading="lazy" decoding="async" alt="Network view connected over internet, local Wi-Fi, Bluetooth, LoRa radio, and a home server." aria-hidden="true">
+                    <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-desktop-3-1140.webp" data-srcset="/assets/site/carousel/dl-car-desktop-3-760.webp 760w, /assets/site/carousel/dl-car-desktop-3-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-3-1520.webp 1520w" sizes="(max-width: 960px) calc(100vw - 48px), 52vw" width="1520" height="960" loading="lazy" decoding="async" alt="The #general channel on a community hub." aria-hidden="true">
+                    <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-desktop-4-1140.webp" data-srcset="/assets/site/carousel/dl-car-desktop-4-760.webp 760w, /assets/site/carousel/dl-car-desktop-4-1140.webp 1140w, /assets/site/carousel/dl-car-desktop-4-1520.webp 1520w" sizes="(max-width: 960px) calc(100vw - 48px), 52vw" width="1520" height="960" loading="lazy" decoding="async" alt="A chess game over the mesh." aria-hidden="true">
+                  </div>
+                  <div class="dl-frame__bar">
+                    <div class="dl-carousel__pills" role="tablist" aria-label="Desktop views">
+                      <button type="button" class="dl-carousel__pill is-active" data-slide="0" role="tab" aria-selected="true">Messages</button>
+                      <button type="button" class="dl-carousel__pill" data-slide="1" role="tab" aria-selected="false">Network</button>
+                      <button type="button" class="dl-carousel__pill" data-slide="2" role="tab" aria-selected="false">Channels</button>
+                      <button type="button" class="dl-carousel__pill" data-slide="3" role="tab" aria-selected="false">Games</button>
                     </div>
-                    <div class="flash-panel__copy">
-                        <span class="flash-panel__eyebrow">Flash firmware</span>
-                        <div class="flash-panel__device-name" id="panelName">T-Deck Plus</div>
-                        <div class="flash-panel__device-sub" id="panelSub">ESP32-S3 &middot; Ratspeak Firmware</div>
-                    </div>
+                  </div>
                 </div>
+              </div>
             </div>
 
-            <div class="flash-steps">
-                <!-- Step 1: Connect -->
-                <div class="flash-step">
-                    <div class="flash-step__number">Step 1</div>
-                    <div class="flash-step__title">Connect your device</div>
-                    <button type="button" class="connect-btn connect-btn--idle" id="connectBtn" onclick="connectDevice()">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6"/><path d="M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0V8z"/><path d="M12 18v4"/></svg>
-                        Select USB device
-                    </button>
-                    <div class="connect-device-info" id="deviceInfo">
-                        <span class="connect-status__dot connect-status__dot--off" id="statusDot"></span>
-                        <span class="connect-status__text" id="statusText">No device selected</span>
+            <!-- View 2: Mobile -->
+            <div class="dl-view" data-view="mobile" hidden>
+              <div class="dl-carousel" data-carousel="mobile" aria-roledescription="carousel" aria-label="Ratspeak on mobile">
+                <div class="dl-frame">
+                  <div class="dl-carousel__stage">
+                    <img class="dl-carousel__slide is-active" data-src="/assets/site/carousel/dl-car-mobile-1-750.webp" data-srcset="/assets/site/carousel/dl-car-mobile-1-500.webp 500w, /assets/site/carousel/dl-car-mobile-1-750.webp 750w, /assets/site/carousel/dl-car-mobile-1-1000.webp 1000w" sizes="(max-width: 960px) calc(100vw - 48px), 460px" width="1000" height="1040" loading="lazy" decoding="async" alt="Ratspeak on iPhone and Android: direct messages and #general channel.">
+                    <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-mobile-2-750.webp" data-srcset="/assets/site/carousel/dl-car-mobile-2-500.webp 500w, /assets/site/carousel/dl-car-mobile-2-750.webp 750w, /assets/site/carousel/dl-car-mobile-2-1000.webp 1000w" sizes="(max-width: 960px) calc(100vw - 48px), 460px" width="1000" height="1040" loading="lazy" decoding="async" alt="Peers reached by LoRa radio and the Network view on Android." aria-hidden="true">
+                    <img class="dl-carousel__slide" data-src="/assets/site/carousel/dl-car-mobile-3-750.webp" data-srcset="/assets/site/carousel/dl-car-mobile-3-500.webp 500w, /assets/site/carousel/dl-car-mobile-3-750.webp 750w, /assets/site/carousel/dl-car-mobile-3-1000.webp 1000w" sizes="(max-width: 960px) calc(100vw - 48px), 460px" width="1000" height="1040" loading="lazy" decoding="async" alt="Contact card with QR code and conversation on Android." aria-hidden="true">
+                  </div>
+                  <div class="dl-frame__bar">
+                    <div class="dl-carousel__pills" role="tablist" aria-label="Mobile views">
+                      <button type="button" class="dl-carousel__pill is-active" data-slide="0" role="tab" aria-selected="true">Messages</button>
+                      <button type="button" class="dl-carousel__pill" data-slide="1" role="tab" aria-selected="false">Peers</button>
+                      <button type="button" class="dl-carousel__pill" data-slide="2" role="tab" aria-selected="false">Contact card</button>
                     </div>
-                    <p class="connect-help" id="connectHelp" role="status" hidden></p>
+                  </div>
                 </div>
-
-                <!-- Step 2: Firmware -->
-                <div class="flash-step">
-                    <div class="flash-step__number">Step 2</div>
-                    <div class="flash-step__title" id="firmwareTitle">Choose firmware</div>
-
-                    <!-- Pre-configured handheld firmware -->
-                    <div id="firmwarePreset" style="display: none;">
-                        <div class="firmware-ready" id="firmwareReadyBox">
-                            <div class="firmware-ready__icon">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                            </div>
-                            <div>
-                                <button class="firmware-version-btn" id="versionBtn" type="button">
-                                    <span id="presetName">Ratspeak Handheld</span>
-                                    <svg class="firmware-version-chevron" id="versionChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                                </button>
-                                <div class="firmware-ready__size" id="presetSize" role="status">Not started</div>
-                                <button type="button" class="firmware-retry" id="firmwareRetry" hidden>Try again</button>
-                            </div>
-                        </div>
-                        <div class="firmware-packages" id="firmwarePackagePicker" style="display: none;"></div>
-                        <div class="firmware-versions" id="versionDropdown" style="display: none;"></div>
-                        <p class="flash-connect-tips">Updating Ratspeak Handheld 2.2 or later keeps your messages, settings, and identity. The installer checks the device first and asks before it erases anything.</p>
-                    </div>
-                </div>
+              </div>
             </div>
 
-            <!-- Flash Action -->
-            <div class="flash-action">
-                <details class="flash-advanced" id="flashAdvanced">
-                    <summary class="flash-advanced__summary">
-                        <span class="flash-advanced__label">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg>
-                            Advanced options
-                        </span>
-                        <span class="flash-advanced__meta" id="advancedMeta">Default install</span>
-                        <svg class="flash-advanced__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="flash-advanced__body">
-                        <div class="flash-options" id="flashOptions">
-                            <label class="flash-option-pill" id="eraseOption">
-                                <input type="checkbox" id="eraseToggle" onchange="toggleErase(this.checked)">
-                                <span class="flash-option-pill__icon" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
-                                </span>
-                                <span class="flash-option-pill__copy">
-                                    <span class="flash-option-pill__label">Full Erase</span>
-                                    <span class="flash-option-pill__hint">Erases everything on the device first</span>
-                                </span>
-                                <span class="flash-option-pill__check" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12 10 17 19 7"/></svg>
-                                </span>
-                            </label>
-                        </div>
-                            <details class="flash-connect-tips" id="legacyRecoveryDownloads">
-                                <summary>Older firmware for recovery</summary>
-                                <p>Older firmware is separate from Ratspeak Handheld. Use only for deliberate recovery, with a backup and its original installation instructions. It is never selected automatically.</p>
-                                <ul class="legacy-links"><li data-legacy="tdeck"><a href="https://github.com/ratspeak/rsDeck/releases" target="_blank" rel="noopener noreferrer">T-Deck legacy recovery <span aria-hidden="true">↗</span></a></li><li data-legacy="tpager"><a href="https://github.com/ratspeak/rsPager/releases" target="_blank" rel="noopener noreferrer">T-Pager legacy recovery <span aria-hidden="true">↗</span></a></li><li data-legacy="cardputer"><a href="https://github.com/ratspeak/rsCardputer/releases" target="_blank" rel="noopener noreferrer">Cardputer legacy recovery <span aria-hidden="true">↗</span></a></li></ul>
-                            </details>
-                    </div>
-                </details>
-
+            <!-- View 3: Handhelds -->
+            <div class="dl-view" data-view="handhelds" hidden>
+              <div class="dl-frame">
+                <div class="dl-frame--hw">
+                  <div class="dl-hw-art" id="dlHwArt" aria-hidden="true">
+                    <svg class="dl-hw-svg dl-hw-svg--tall"><use href="#dl-hw-tdeck"/></svg>
+                  </div>
+                  <div class="dl-hw-info">
+                    <h2 class="dl-hw-name" id="dlHwStageName">T-Deck Plus</h2>
+                    <p class="dl-hw-sub" id="dlHwMaker">LilyGO · Ratspeak Handheld v2.4.0</p>
+                    <ul class="dl-hw-facts" id="dlHwFacts">
+                      <li>Encrypted text &amp; voice messages</li>
+                      <li>LoRa radio &amp; Wi-Fi networking</li>
+                      <li>Dual-boot RNode mode (USB or BLE)</li>
+                      <li>GPS time sync &amp; microSD storage</li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="dl-frame__meta">
+                  <span id="dlHwStore"><a href="https://lilygo.cc/products/t-deck-plus-1">LilyGO store ↗</a></span>
+                </div>
+              </div>
             </div>
+
+            <!-- View 4: Web Flasher (clean hardware spec sheet, zero clipart) -->
+            <div class="dl-view" data-view="flasher" hidden>
+              <div class="dl-spec-sheet">
+                <p class="dl-spec-sheet__label">Supported boards</p>
+                <dl class="dl-spec-rows">
+                  <div>
+                    <dt>Heltec</dt>
+                    <dd>V2, V3, V4, T114</dd>
+                  </div>
+                  <div>
+                    <dt>LilyGO</dt>
+                    <dd>T-Beam, T-Beam Supreme, T-Echo, T3S3, LoRa32, T-Deck, T-Pager</dd>
+                  </div>
+                  <div>
+                    <dt>RAK Wireless</dt>
+                    <dd>RAK4631</dd>
+                  </div>
+                  <div>
+                    <dt>Elecrow</dt>
+                    <dd>ThinkNode M9</dd>
+                  </div>
+                  <div>
+                    <dt>Other</dt>
+                    <dd>Seeed XIAO ESP32-S3, Cardputer Adv, Feather ESP32, or custom <code>.bin</code> / <code>.zip</code></dd>
+                  </div>
+                </dl>
+                <div class="dl-frame__meta">
+                  <span>Flashes over USB in desktop Chrome or Edge.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── RIGHT: ARCHITECTURAL DOWNLOAD CARD ── -->
+          <div class="dl-right">
+            <div class="dl-card">
+              <!-- Pane A: Desktop & Mobile -->
+              <div class="dl-pane is-active" data-pane="apps">
+                <div class="dl-pane__head">
+                  <div class="dl-picker" id="dlOsDesktop" role="tablist" aria-label="Desktop operating system">
+                    <button type="button" class="dl-picker__btn is-active" data-os="macos" role="tab" aria-selected="true">macOS</button>
+                    <button type="button" class="dl-picker__btn" data-os="windows" role="tab" aria-selected="false">Windows</button>
+                    <button type="button" class="dl-picker__btn" data-os="linux" role="tab" aria-selected="false">Linux</button>
+                  </div>
+
+                  <div class="dl-picker" id="dlOsMobile" role="tablist" aria-label="Mobile platform" hidden>
+                    <button type="button" class="dl-picker__btn is-active" data-os="android" role="tab" aria-selected="true">Android</button>
+                    <button type="button" class="dl-picker__btn" data-os="ios" role="tab" aria-selected="false">iPhone &amp; iPad</button>
+                  </div>
+                </div>
+
+                <div class="dl-list">
+                  <div class="dl-row" data-app-card="core">
+                    <img class="dl-app-icon" src="/assets/site/ratspeak-core-app-icon.svg" alt="" width="40" height="40" decoding="async">
+                    <div class="dl-row__copy">
+                      <div class="dl-row__title">
+                        <h2>Ratspeak Core</h2>
+                        <span class="dl-req">Required</span>
+                      </div>
+                      <p class="dl-row__sub" data-card-sub="core">Network</p>
+                    </div>
+                    <div class="dl-row__cta" data-card-cta="core">
+                      <a class="dl-btn" href="https://github.com/ratspeak/ratspeak-core/releases/latest" data-release-repo="core" data-release-asset="macos-arm64">Download</a>
+                    </div>
+                  </div>
+
+                  <div class="dl-row" data-app-card="ratspeak">
+                    <img class="dl-app-icon" src="/assets/site/ratspeak-app-icon.svg" alt="" width="40" height="40" decoding="async">
+                    <div class="dl-row__copy">
+                      <h2>Ratspeak</h2>
+                      <p class="dl-row__sub" data-card-sub="ratspeak">Messenger</p>
+                    </div>
+                    <div class="dl-row__cta" data-card-cta="ratspeak">
+                      <a class="dl-btn" href="https://github.com/ratspeak/Ratspeak/releases/latest" data-release-repo="ratspeak" data-release-asset="macos-arm64">Download</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dl-foot-row">
+                  <a id="dlPanelGuide" href="https://docs.ratspeak.org/docs/getting-started/install-and-platform-setup">Setup guide ↗</a>
+                </div>
+              </div>
+
+              <!-- Pane B: Handhelds -->
+              <div class="dl-pane" data-pane="handhelds" hidden>
+                <div class="dl-pane__head">
+                  <div class="dl-picker dl-picker--hw" id="dlHwBar" role="tablist" aria-label="LoRa handheld device">
+                    <button type="button" class="dl-picker__btn is-active" data-board="tdeck" role="tab" aria-selected="true">T-Deck Plus</button>
+                    <button type="button" class="dl-picker__btn" data-board="cardputer" role="tab" aria-selected="false">Cardputer</button>
+                    <button type="button" class="dl-picker__btn" data-board="tpager" role="tab" aria-selected="false">T-Pager</button>
+                    <button type="button" class="dl-picker__btn" data-board="m9" role="tab" aria-selected="false">M9</button>
+                  </div>
+                </div>
+
+                <fieldset class="dl-radio-list" id="dlFwGroup">
+                  <legend class="sr-only">Firmware mode</legend>
+                  <label class="dl-radio">
+                    <input type="radio" name="dl-hw-pkg" value="full" checked>
+                    <span class="dl-radio__dot" aria-hidden="true"></span>
+                    <span class="dl-radio__copy">
+                      <strong>Messenger &amp; radio</strong>
+                      <span id="dlFwDescFull">Pick the mode each time the T-Deck starts.</span>
+                    </span>
+                  </label>
+                  <label class="dl-radio">
+                    <input type="radio" name="dl-hw-pkg" value="standalone">
+                    <span class="dl-radio__dot" aria-hidden="true"></span>
+                    <span class="dl-radio__copy">
+                      <strong>Messenger only</strong>
+                      <span id="dlFwDescStandalone">Send and read messages on the T-Deck itself.</span>
+                    </span>
+                  </label>
+                  <label class="dl-radio">
+                    <input type="radio" name="dl-hw-pkg" value="rnode">
+                    <span class="dl-radio__dot" aria-hidden="true"></span>
+                    <span class="dl-radio__copy">
+                      <strong>Radio for phone or computer</strong>
+                      <span>Use its LoRa radio with Ratspeak over USB or Bluetooth.</span>
+                    </span>
+                  </label>
+                </fieldset>
+
+                <div class="dl-single-note" id="dlFwSingle" hidden>
+                  <strong>Standalone messenger firmware</strong>
+                  <p>Send and read messages directly on the ThinkNode M9 over LoRa radio or Wi-Fi. Radio mode is coming soon.</p>
+                </div>
+
+                <div class="dl-pane__action">
+                  <a class="dl-btn dl-btn--full" id="dlHwFlashBtn" href="/flash.html?device=tdeck&amp;package=full" data-flash="tdeck">Flash in browser →</a>
+                  <p class="dl-inline-msg" id="dlHwBrowserNote" hidden>In-browser flashing needs desktop Chrome or Edge.</p>
+                </div>
+
+                <div class="dl-foot-row">
+                  <span class="dl-links">
+                    <a id="dlHwNotes" href="https://github.com/ratspeak/ratspeak-handheld/releases/tag/v2.4.0" data-release-notes="Ratspeak Handheld">Release notes</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="https://github.com/ratspeak/ratspeak-handheld">Source ↗</a>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Pane C: Web Flasher -->
+              <div class="dl-pane" data-pane="flasher" hidden>
+                <div class="dl-pane__head">
+                  <h2 class="dl-pane-title">Web Flasher</h2>
+                  <p class="dl-note">Flash your device directly in your browser.</p>
+                </div>
+
+                <ul class="dl-wf-list">
+                  <li>
+                    <strong>RNode</strong>
+                    <span>Official Reticulum radio firmware for ESP32 and nRF52.</span>
+                  </li>
+                  <li>
+                    <strong>rsNode</strong>
+                    <span>Our LoRa firmware. Works as an RNode or a Repeater. Private beta.</span>
+                  </li>
+                  <li>
+                    <strong>Custom</strong>
+                    <span>Write your own <code>.bin</code> or <code>.zip</code> file over USB.</span>
+                  </li>
+                </ul>
+
+                <div class="dl-pane__action">
+                  <a class="dl-btn dl-btn--full" href="/flash.html">Open Web Flasher →</a>
+                </div>
+
+                <div class="dl-foot-row">
+                  <a href="https://docs.ratspeak.org/docs/hardware/flashing-firmware">Flashing guide ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <!-- ── Action CTA — primary flash + post-flash RNode tools ── -->
-        <section class="flash-cta">
-            <div class="flash-primary-action">
-                <div class="flash-primary-action__copy">
-                    <div class="flash-primary-action__label">Step 3</div>
-                    <span class="flash-primary-action__title">Install</span>
-                    <div class="flash-primary-action__hint" id="flashBtnNote" role="status">Select a USB device to continue.</div>
-                </div>
-                <button type="button" class="flash-btn flash-btn--disabled" id="flashBtn" onclick="startFlash()" disabled>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                    Install Ratspeak
-                </button>
-            </div>
+        <footer class="dl-more-line" id="more" aria-label="More ways to run Ratspeak">
+          <a href="https://docs.ratspeak.org/docs/getting-started/install-and-platform-setup">Server &amp; Raspberry Pi ↗</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/ratspeak">Build from source ↗</a>
+        </footer>
+      </div>
+    </section>
+  </main>
 
-            <!-- Progress -->
-            <div class="flash-progress" id="flashProgress">
-                <div class="progress-header">
-                    <span class="progress-status" id="progressStatus" aria-live="polite">Preparing…</span>
-                    <span class="progress-pct" id="progressPct">0%</span>
-                </div>
-                <div class="progress-bar-track">
-                    <div class="progress-bar-fill" id="progressBar"></div>
-                </div>
-                <details class="progress-details"><summary>Show log</summary><div class="progress-log" id="progressLog"></div></details>
-            </div>
-
-            <!-- Result -->
-            <div class="flash-result" id="flashResult" role="region" aria-labelledby="resultTitle">
-                <div class="flash-result__icon" id="resultIcon">
-                    <svg id="resultSvg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></svg>
-                </div>
-                <h3 class="flash-result__title" id="resultTitle" tabindex="-1"></h3>
-                <div class="flash-result__desc" id="resultDesc"></div>
-                <div class="flash-result__actions" id="resultActions" hidden>
-                    <button type="button" class="flash-result__btn" id="resultActionBtn">
-                        <svg id="resultActionSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>
-                        <span id="resultActionText">Continue</span>
-                    </button>
-                </div>
-                <ol class="flash-result__fixes" id="resultFixes" hidden></ol>
-                <div class="flash-result__actions" id="resultRecovery" hidden>
-                    <button type="button" class="flash-result__btn" id="resultRetry">Try again <span aria-hidden="true">→</span></button>
-                    <button type="button" class="rsnode-beta__button" id="resultPort">Choose the port again</button>
-                </div>
-                <details class="flash-result__tech" id="resultTech" hidden>
-                    <summary>Technical details</summary>
-                    <div class="flash-result__tech-body">
-                        <pre class="flash-result__log" id="resultLog" tabindex="0" aria-label="Technical details"></pre>
-                        <button type="button" class="flash-result__copy" id="resultCopy" aria-describedby="resultCopied">Copy</button>
-                        <span class="flash-result__copied" id="resultCopied" role="status"></span>
-                    </div>
-                </details>
-            </div>
-        </section>
-    </div>
-
-</main>
-
-<dialog class="install-dialog" id="installDialog" aria-labelledby="installDialogTitle" aria-describedby="installDialogIntro installDialogRisk">
-    <div class="install-dialog__device" id="installDialogDevice"></div>
-    <h2 id="installDialogTitle">Erase and install</h2>
-    <p id="installDialogIntro"></p>
-    <p id="installDialogRisk"></p>
-    <label class="rsnode-beta__check rsnode-beta__variant" id="installDialogVariant" hidden><input type="checkbox" id="installDialogVariantConfirmed"><span id="installDialogVariantLabel"></span></label>
-    <a class="install-dialog__guide" href="https://docs.ratspeak.org/docs/hardware/flashing-firmware#before-flashing" target="_blank" rel="noopener noreferrer">Flashing guide <span aria-hidden="true">↗</span></a>
-    <div class="install-dialog__actions">
-        <button class="install-dialog__cancel" id="installDialogCancel" type="button" autofocus>Cancel</button>
-        <button class="install-dialog__continue" id="installDialogContinue" type="button">Erase and install</button>
-    </div>
-</dialog>
-
-<footer class="site-foot">
+  <!-- Unified 2026 Footer -->
+  <footer class="site-foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <div class="brand"><a class="brand" href="/letter.html" aria-label="A letter to the community"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></a><a class="brand" href="/" aria-label="Ratspeak home"><span class="brand-word">ratspeak</span></a></div>
+        <div class="brand">
+          <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
+        </div>
         <p>Built on <a href="https://docs.ratspeak.org/docs/concepts/what-is-reticulum">Reticulum</a></p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h2>Product</h2><ul><li><a href="/download.html" aria-current="page">Download</a></li><li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/map.html">Map</a></li><li><a href="/portal.html">Holder portal</a></li></ul></div>
-        <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
-        <div><h2>Community</h2><ul><li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/community-guidelines.html">Guidelines</a></li><li><a href="/token.html">Community token</a></li><li><a href="/zen.html">Zen of Reticulum</a></li></ul></div>
-        <div><h2>Help &amp; legal</h2><ul><li><a href="/support.html">Support</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/download.html" aria-current="page">Download</a></li>
+            <li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/map.html">Map</a></li>
+            <li><a href="/portal.html">Holder portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/community-guidelines.html">Guidelines</a></li>
+            <li><a href="/token.html">Community token</a></li>
+            <li><a href="/zen.html">Zen of Reticulum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help &amp; legal</h2>
+          <ul>
+            <li><a href="/support.html">Support</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="foot-bar">
-        <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
-      </div>
+      <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
+    </div>
   </footer>
-
-<script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
-<script type="module" src="/assets/site/flasher.js"></script>
-<!-- ── Download page: platform panels, release facts, handheld choices ── -->
-<script type="module">
-import { handheldRelease } from '/assets/js/handheld-release.js';
-(function () {
-    var picker = document.querySelector('.dl-picker');
-    var spotlight = document.getElementById('dlSpotlight');
-    var platformPanel = document.getElementById('dlPlatformPanel');
-    if (!picker || !spotlight) return;
-
-    var tiles = picker.querySelectorAll('.dl-picker__tile');
-    var cases = spotlight.querySelectorAll('.dl-spotlight__case');
-    var validPlatforms = ['desktop', 'mobile', 'tdeck', 'cardputer', 'tpager', 'm9'];
-    var reduceMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-
-    function scrollBehavior() {
-        return reduceMotionQuery && reduceMotionQuery.matches ? 'auto' : 'smooth';
-    }
-
-    // Brings the panel into view when its top is off screen or low on a phone.
-    function revealPanel() {
-        var top = platformPanel.getBoundingClientRect().top;
-        if (top < 0 || top > window.innerHeight * 0.35) platformPanel.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    }
-
-    function setPlatform(id, opts) {
-        if (validPlatforms.indexOf(id) === -1) id = 'desktop';
-        opts = opts || {};
-        tiles.forEach(function (t) {
-            var on = t.dataset.platform === id;
-            t.classList.toggle('is-selected', on);
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-            t.tabIndex = on ? 0 : -1;
-        });
-        cases.forEach(function (c) {
-            if (c.dataset.platform === id) c.removeAttribute('hidden');
-            else c.setAttribute('hidden', '');
-        });
-        spotlight.dataset.activePlatform = id;
-        platformPanel.dataset.activePlatform = id;
-        if (!opts.skipHash) {
-            try { history.replaceState(history.state, '', '#' + id); } catch (e) {}
-        }
-        if (opts.reveal) revealPanel();
-    }
-
-    picker.addEventListener('click', function (e) {
-        var tile = e.target.closest('.dl-picker__tile');
-        if (!tile || !tile.dataset.platform) return;
-        setPlatform(tile.dataset.platform, { reveal: true });
-    });
-
-    // One tab stop; arrows follow the responsive grid, Home/End its bounds.
-    picker.addEventListener('keydown', function (e) {
-        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) === -1) return;
-        var current = document.activeElement;
-        if (!current || !current.classList || !current.classList.contains('dl-picker__tile')) return;
-        e.preventDefault();
-        var arr = Array.prototype.slice.call(tiles);
-        var idx = arr.indexOf(current);
-        var columns = getComputedStyle(picker).gridTemplateColumns.split(' ').length;
-        var delta = e.key === 'ArrowDown' ? columns : e.key === 'ArrowUp' ? -columns : e.key === 'ArrowRight' ? 1 : -1;
-        var next = e.key === 'Home' ? 0 : e.key === 'End' ? arr.length - 1 : (idx + delta + arr.length) % arr.length;
-        setPlatform(arr[next].dataset.platform);
-        arr[next].focus();
-    });
-
-    // "Flash in browser" opens the installer with the firmware chosen here; Back returns focus to the button.
-    var lastFlashTrigger = null;
-    var flashBack = document.querySelector('.flash-back');
-    if (flashBack) flashBack.addEventListener('click', function () {
-        var trigger = lastFlashTrigger;
-        lastFlashTrigger = null;
-        if (trigger) setTimeout(function () {
-            revealPanel();
-            trigger.focus({ preventScroll: true });
-        }, 50);
-    });
-
-    function chosenPackage(board) {
-        var checked = document.querySelector('input[name="dl-firmware-' + board + '"]:checked');
-        return checked ? checked.value : null;
-    }
-
-    document.querySelectorAll('[data-flash]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            if (typeof window.selectDevice !== 'function') return;
-            window.selectDevice(btn.dataset.flash, { package: chosenPackage(btn.dataset.flash) });
-            setTimeout(function () {
-                var fi = document.getElementById('flashInterface');
-                if (fi && fi.classList.contains('active')) {
-                    fi.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-                    lastFlashTrigger = btn;
-                    var back = fi.querySelector('.flash-back');
-                    if (back) back.focus({ preventScroll: true });
-                }
-            }, 480);
-        });
-    });
-
-    // ── App releases: direct files, version and size ─────────
-    var APPS = {
-        core: {
-            name: 'Ratspeak Core',
-            icon: '/assets/site/ratspeak-core-app-icon.svg',
-            prefix: 'ratspeakcore-',
-            api: 'https://api.github.com/repos/ratspeak/ratspeak-core/releases/latest',
-            releases: 'https://github.com/ratspeak/ratspeak-core/releases/latest',
-            play: 'https://play.google.com/store/apps/details?id=org.ratspeak.core',
-            testflight: 'https://testflight.apple.com/join/ArVPdJCY'
-        },
-        ratspeak: {
-            name: 'Ratspeak',
-            icon: '/assets/site/ratspeak-app-icon.svg',
-            prefix: 'ratspeak-',
-            api: 'https://api.github.com/repos/ratspeak/Ratspeak/releases/latest',
-            releases: 'https://github.com/ratspeak/Ratspeak/releases/latest',
-            play: 'https://play.google.com/store/apps/details?id=org.ratspeak.android',
-            testflight: 'https://testflight.apple.com/join/AzzW4Jg6'
-        }
-    };
-    var RELEASE_ASSET_SUFFIX = {
-        'macos-arm64': '-macos-arm64.dmg', 'macos-x64': '-macos-x64.dmg',
-        'windows-exe': '-windows-x64-setup.exe',
-        'linux-appimage': '-linux-x86_64.appimage', 'linux-deb': '-linux-amd64.deb',
-        'linux-deb-arm64': '-linux-arm64.deb', 'linux-rpm': '-linux-x86_64.rpm',
-        'android-arm64': '-android-arm64.apk', 'android-armv7': '-android-armv7.apk', 'android-x86_64': '-android-x86_64.apk'
-    };
-    var releaseState = { core: null, ratspeak: null };
-    var activeApp = 'core';
-    var desktopOs = 'macos';
-    var desktopIntel = false;
-
-    function formatSize(bytes) { var mb = bytes / 1048576; return (mb < 10 ? mb.toFixed(1) : Math.round(mb)) + ' MB'; }
-
-
-    function applyReleaseAssets(root) {
-        root.querySelectorAll('[data-release-repo][data-release-asset]').forEach(function (link) {
-            var repo = link.dataset.releaseRepo;
-            var kind = link.dataset.releaseAsset;
-            var app = APPS[repo] || APPS.core;
-            var state = releaseState[repo];
-            var asset = state && state.assets[kind];
-            var meta = link.querySelector('[data-release-meta]');
-            if (meta) {
-                meta.textContent = meta.dataset.releaseMeta + (asset && state.version ? ' · ' + state.version + ' · ' + formatSize(asset.size) : '');
-            }
-            link.href = asset ? asset.url : app.releases;
-            if (asset) link.dataset.releaseResolved = 'true';
-            else link.removeAttribute('data-release-resolved');
-        });
-        root.querySelectorAll('[data-release-all]').forEach(function (link) {
-            link.href = APPS[activeApp].releases;
-        });
-    }
-
-    function resolveRatspeakReleaseAssets() {
-        if (typeof fetch !== 'function') return;
-        // Shared with release-notes.js so the notes dialog reuses these responses.
-        var cache = window.ratspeakReleaseCache = window.ratspeakReleaseCache || {};
-        ['core', 'ratspeak'].forEach(function (repo) {
-            var app = APPS[repo];
-            if (!cache[app.api]) cache[app.api] = fetch(app.api, {
-                headers: { Accept: 'application/vnd.github+json' }
-            }).then(function (response) {
-                if (!response.ok) throw new Error('Release lookup failed');
-                return response.json();
-            });
-            cache[app.api].then(function (release) {
-                var assets = {};
-                (Array.isArray(release.assets) ? release.assets : []).forEach(function (asset) {
-                    var name = String(asset.name || '').toLowerCase();
-                    if (name.indexOf(app.prefix) !== 0 || !asset.browser_download_url) return;
-                    Object.keys(RELEASE_ASSET_SUFFIX).forEach(function (kind) {
-                        var suffix = RELEASE_ASSET_SUFFIX[kind];
-                        if (name.slice(-suffix.length) === suffix) assets[kind] = { url: asset.browser_download_url, size: asset.size };
-                    });
-                });
-                releaseState[repo] = { version: release.tag_name || null, assets: assets };
-                applyReleaseAssets(document);
-            }).catch(function () {
-                // Version-free labels and static links stay.
-            });
-        });
-    }
-
-    function detectDevice() {
-        var ua = (navigator.userAgent || '').toLowerCase();
-        // iPadOS Safari reports a Mac user agent; touch support gives it away.
-        if (/iphone|ipad|ipod/.test(ua) || (/macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
-        if (/android/.test(ua)) return 'android';
-        if (/windows/.test(ua)) return 'windows';
-        if (/macintosh|mac os x/.test(ua)) return 'macos';
-        if (/linux|cros|x11/.test(ua)) return 'linux';
-        return 'macos';
-    }
-
-    var desktopBody = document.getElementById('dlDesktopBody');
-    var desktopIcons = {
-        macos: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>',
-        windows: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>',
-        linux: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.5c-2.21 0-4 1.79-4 4 0 .68.18 1.31.48 1.87C7 8.27 5.5 10.32 5.5 12.7c0 1.4.51 2.69 1.36 3.69-.65.46-1.21 1.16-1.55 2.05-.31.81-.83 1.45-1.49 1.81-.4.21-.4.78-.01 1 .29.16.63.18.94.06l1.92-.74c.42-.16.89.05 1.06.45.18.4.55.66.97.66h6.6c.42 0 .79-.26.97-.66.17-.4.64-.61 1.06-.45l1.92.74c.31.12.65.1.94-.06.39-.22.39-.79-.01-1-.66-.36-1.18-1-1.49-1.81-.34-.89-.9-1.59-1.55-2.05.85-1 1.36-2.29 1.36-3.69 0-2.38-1.5-4.43-2.98-5.33.3-.56.48-1.19.48-1.87 0-2.21-1.79-4-4-4zm-1.5 4c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25zm3 0c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25z"/></svg>'
-    };
-    var DESKTOP_OS = {
-        macos: { name: 'macOS', asset: 'macos-arm64', meta: 'Apple Silicon', short: '.dmg', also: [['macos-x64', 'Intel Mac .dmg']] },
-        intelMac: { name: 'macOS', asset: 'macos-x64', meta: 'Intel', also: [['macos-arm64', 'Apple Silicon .dmg']] },
-        windows: { name: 'Windows', asset: 'windows-exe', meta: '64-bit', short: '.exe', also: [] },
-        linux: { name: 'Linux', asset: 'linux-appimage', meta: 'x86_64', short: '.AppImage', also: [['linux-deb', '.deb'], ['linux-rpm', '.rpm'], ['linux-deb-arm64', 'arm64 .deb']] }
-    };
-
-    function assetLink(asset, className, html) {
-        var app = APPS[activeApp];
-        var link = document.createElement('a');
-        link.href = app.releases;
-        if (className) link.className = className;
-        link.dataset.releaseRepo = activeApp;
-        link.dataset.releaseAsset = asset;
-        link.innerHTML = html;
-        return link;
-    }
-
-    function alsoLine(also) {
-        var line = document.createElement('p');
-        line.className = 'dl-cta-also';
-        line.append('Also: ');
-        also.forEach(function (entry) { line.append(assetLink(entry[0], '', entry[1]), ' '); });
-        var all = document.createElement('a');
-        all.href = APPS[activeApp].releases;
-        all.setAttribute('data-release-all', '');
-        all.innerHTML = 'All downloads <span aria-hidden="true">↗</span>';
-        line.append(all);
-        return line;
-    }
-
-    function renderDesktopCtas(os, intel) {
-        desktopOs = os;
-        desktopIntel = !!intel;
-        var app = APPS[activeApp];
-        var primary = DESKTOP_OS[os === 'macos' && intel ? 'intelMac' : os];
-        var secondary = document.createElement('div');
-        secondary.className = 'dl-cta-secondary-row';
-        ['macos', 'windows', 'linux'].forEach(function (other) {
-            if (other === os) return;
-            var item = DESKTOP_OS[other];
-            secondary.append(assetLink(item.asset, 'nr-btn nr-btn-secondary dl-cta-secondary', desktopIcons[other] + item.name + '<span class="dl-cta-meta">' + item.short + '</span>'));
-        });
-        var primaryHtml = '<img class="dl-app-tile-icon" src="' + app.icon + '" alt="" width="38" height="38">' +
-            '<span class="dl-cta-primary__text"><span class="dl-cta-primary__line">' + 'Download ' + app.name + ' for ' + primary.name + '</span>' +
-            '<span class="dl-cta-primary__meta" data-release-meta="' + primary.meta + '">' + primary.meta + '</span></span>';
-        desktopBody.replaceChildren(
-            assetLink(primary.asset, 'nr-btn nr-btn-lg dl-cta-primary', primaryHtml),
-            secondary,
-            alsoLine(primary.also)
-        );
-        applyReleaseAssets(desktopBody);
-    }
-
-    function setApp(which) {
-        activeApp = APPS[which] ? which : 'core';
-        var app = APPS[activeApp];
-        document.querySelectorAll('[data-app-tab]').forEach(function (tab) {
-            var on = tab.dataset.app === activeApp;
-            tab.setAttribute('aria-selected', on ? 'true' : 'false');
-            tab.tabIndex = on ? 0 : -1;
-        });
-        if (desktopBody) desktopBody.setAttribute('aria-labelledby', 'dl-app-tab-d-' + activeApp);
-        var mobileBody = document.getElementById('dlMobileBody');
-        if (mobileBody) mobileBody.setAttribute('aria-labelledby', 'dl-app-tab-m-' + activeApp);
-        document.querySelectorAll('#dlMobileCtas [data-release-repo]').forEach(function (el) {
-            el.dataset.releaseRepo = activeApp;
-        });
-        var mobLabel = 'Get ' + app.name;
-        var mAnd = document.getElementById('dlMobileAndroid');
-        if (mAnd) {
-            var mAndLine = mAnd.querySelector('.dl-cta-primary__line');
-            if (mAndLine) mAndLine.textContent = mobLabel;
-            mAnd.href = app.play;
-            mAnd.setAttribute('aria-label', 'Get ' + app.name + ' on Google Play');
-        }
-        document.querySelectorAll('[data-play-link]').forEach(function (el) { el.href = app.play; });
-        var mIos = document.getElementById('dlMobileIos');
-        if (mIos) {
-            var mIosLine = mIos.querySelector('.dl-cta-primary__line');
-            if (mIosLine) mIosLine.textContent = mobLabel;
-            mIos.href = app.testflight;
-            mIos.setAttribute('aria-label', 'Get ' + app.name + ' on TestFlight');
-        }
-        document.querySelectorAll('[data-testflight-link]').forEach(function (el) { el.href = app.testflight; });
-        var relLink = document.querySelector('#dl-case-desktop .dl-release-link');
-        if (relLink) {
-            relLink.href = app.releases;
-            relLink.dataset.releaseNotes = app.name;
-        }
-        renderDesktopCtas(desktopOs, desktopIntel);
-        applyReleaseAssets(document.getElementById('dlMobileCtas'));
-    }
-
-    document.querySelectorAll('.dl-app-switch').forEach(function (bar) {
-        bar.addEventListener('click', function (e) {
-            var tab = e.target.closest('[data-app-tab]');
-            if (tab) setApp(tab.dataset.app);
-        });
-        bar.addEventListener('keydown', function (e) {
-            if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) === -1) return;
-            var current = e.target.closest('[data-app-tab]');
-            if (!current) return;
-            e.preventDefault();
-            var tabs = Array.prototype.slice.call(bar.querySelectorAll('[data-app-tab]'));
-            var idx = tabs.indexOf(current);
-            var next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (idx + 1) % tabs.length;
-            setApp(tabs[next].dataset.app);
-            tabs[next].focus();
-        });
-    });
-
-    // On an actual Android or iOS device, show only the single primary button for that OS
-    // and move the alternative OS into the "Also:" line (desktop visitors still see both side by side).
-    function renderMobileForDevice(dev) {
-        var mob = document.getElementById('dlMobileCtas');
-        var pair = mob && mob.querySelector('.dl-cta-pair');
-        var andBtn = document.getElementById('dlMobileAndroid');
-        var iosBtn = document.getElementById('dlMobileIos');
-        var also = mob && mob.querySelector('.dl-cta-also');
-        if (!pair || !andBtn || !iosBtn || !also) return;
-        pair.classList.add('dl-cta-pair--single');
-        if (dev === 'android') {
-            iosBtn.hidden = true;
-            var allLink = also.querySelector('[data-release-all]');
-            if (allLink && !also.querySelector('[data-testflight-link]')) {
-                var iosAlt = document.createElement('a');
-                iosAlt.href = APPS[activeApp].testflight;
-                iosAlt.setAttribute('data-testflight-link', '');
-                iosAlt.textContent = 'iOS TestFlight';
-                also.insertBefore(iosAlt, allLink);
-                also.insertBefore(document.createTextNode(' '), allLink);
-            }
-        } else if (dev === 'ios') {
-            andBtn.hidden = true;
-            also.replaceChildren();
-            var play = document.createElement('a');
-            play.href = APPS[activeApp].play;
-            play.setAttribute('data-play-link', '');
-            play.textContent = 'Google Play';
-            also.append('Also: ', play, ' ', assetLink('android-arm64', '', 'Android .apk'), ' ');
-            var all = document.createElement('a');
-            all.href = APPS[activeApp].releases;
-            all.setAttribute('data-release-all', '');
-            all.innerHTML = 'All downloads <span aria-hidden="true">↗</span>';
-            also.append(all);
-        }
-    }
-
-    var device = detectDevice();
-    if (device === 'ios' || device === 'android') {
-        document.body.classList.add('dl-on-phone');
-        renderMobileForDevice(device);
-    }
-    if (device === 'windows' || device === 'linux') desktopOs = device;
-    var initApp = new URLSearchParams(location.search).get('app');
-    if (initApp === 'ratspeak' || initApp === 'core') activeApp = initApp;
-    setApp(activeApp);
-    if (device === 'macos' && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-        navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) {
-            if (v.architecture === 'x86') renderDesktopCtas('macos', true);
-        }).catch(function () {});
-    }
-    applyReleaseAssets(document);
-
-    // ── Handheld releases: pinned version, chosen firmware ─────
-    var handheldInfo = {};
-
-    function renderHandheld(board) {
-        var release = handheldRelease(board);
-        var panel = document.getElementById('dl-case-' + board);
-        var tag = panel.querySelector('[id$="ReleaseTag"]');
-        var meta = panel.querySelector('[data-handheld-meta]');
-        if (!release) {
-            tag.textContent = 'Ratspeak Handheld';
-            meta.textContent = 'Takes a few minutes';
-            return;
-        }
-        var pkg = chosenPackage(board) || release.defaultPackage;
-        var query = 'source=handheld&device=' + board + '&package=' + pkg + '&version=' + encodeURIComponent(release.tag);
-        panel.querySelector('[data-handheld-download]').href = '/api/firmware?' + query;
-        panel.querySelector('.dl-release-link').href = 'https://github.com/' + release.repo + '/releases/tag/' + encodeURIComponent(release.tag);
-        tag.textContent = 'Ratspeak Handheld';
-        var key = board + '/' + pkg;
-        var show = function (info) {
-            meta.textContent = 'Takes a few minutes' + (info ? ' · ' + release.tag + ' · ' + formatSize(info.size) : '');
-        };
-        if (handheldInfo[key]) { show(handheldInfo[key]); return; }
-        show(null);
-        fetch('/api/firmware?' + query + '&info=true')
-            .then(function (response) {
-                if (!response.ok) throw new Error('Release unavailable');
-                return response.json();
-            }).then(function (info) {
-                if (info.board !== board || info.version !== release.tag || info.package !== pkg) throw new Error('Release mismatch');
-                handheldInfo[key] = info;
-                if (chosenPackage(board) === null || chosenPackage(board) === pkg) show(info);
-            }).catch(function () {});
-    }
-
-    ['tdeck', 'cardputer', 'tpager', 'm9'].forEach(function (board) {
-        renderHandheld(board);
-        document.querySelectorAll('input[name="dl-firmware-' + board + '"]').forEach(function (radio) {
-            radio.addEventListener('change', function () { renderHandheld(board); });
-        });
-    });
-    resolveRatspeakReleaseAssets();
-
-    // Initial selection: hash > UA guess > desktop. On phones a deep link brings its panel into view.
-    var initial = (location.hash || '').replace('#', '');
-    var deepLinked = validPlatforms.indexOf(initial) !== -1;
-    if (!deepLinked) initial = device === 'ios' || device === 'android' ? 'mobile' : 'desktop';
-    setPlatform(initial, { skipHash: true });
-    if (deepLinked && !/[?&]device=/.test(location.search) && window.matchMedia('(max-width: 700px)').matches) requestAnimationFrame(function () {
-        platformPanel.scrollIntoView({ behavior: 'auto', block: 'start' });
-    });
-
-    window.addEventListener('hashchange', function () {
-        var h = (location.hash || '').replace('#', '');
-        if (validPlatforms.indexOf(h) !== -1) setPlatform(h, { skipHash: true, reveal: true });
-    });
-})();
-</script>
-
-<!-- Vercel Web Analytics -->
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
-
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

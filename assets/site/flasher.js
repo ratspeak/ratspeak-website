@@ -7014,6 +7014,15 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
             await fetchFirmwareFromRelease(DEVICES[state.device]);
             if (!state.firmwareReady) throw new Error('Could not load firmware for the installed package. Nothing was written.');
             prepared = await prepareFileArray(logMessage);
+        } else if (installed.status === 'recognized' && state.device === 'custom' &&
+            installed.package !== prepared.package && window.handheldInstalledImage) {
+            // The Handhelds tab preselects a package. Unless the visitor chose it, an update keeps the installed one.
+            var image = await window.handheldInstalledImage(prepared.board, installed.package);
+            if (image) {
+                state.customFile = image;
+                prepared = await prepareFileArray(logMessage);
+                logMessage('Keeping the installed package.', '');
+            }
         }
         var plan = await handheldUpdatePlan(prepared, installed);
         if (plan.installMode === 'update' && !state.eraseAll) {
@@ -7365,7 +7374,12 @@ import { inspectHandheld, handheldUpdatePlan, handheldConfirmation } from '/asse
                 showRsnodeReady(prepared.board, state.rsnodeFinish);
             } else if (ADVANCED && !rnodeSetupIssue && !rnodeSetupCompleted) {
                 progressPanel('done');
-                showInstallDone('Firmware written', 'Restart the board to run it.');
+                if (handheldRunning) {
+                    showInstallDone(state.handheldUpToDate ? 'No update needed' : 'Firmware written',
+                        handheldStampsNote(state.handheldStamps.outcome, state.handheldUpToDate));
+                } else {
+                    showInstallDone('Firmware written', 'Restart the board to run it.');
+                }
             }
             if (rnodeSetupCompleted) showRnodeSetupComplete();
             if (state.handheldStamps && state.handheldStamps.outcome === 'port') showHandheldStampsCard(false);

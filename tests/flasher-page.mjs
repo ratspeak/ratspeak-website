@@ -10,5 +10,5 @@ export function flasherPage(name) {
   return html.replace(FLASHER_TAG, () => `<script type="module">\n${flasher}</script>`);
 }
 
-// Both flasher pages, for assertions that no page may contain something.
-export const allFlasherPages = () => flasherPage('download.html') + flasherPage('flash.html');
+// All flasher views now live on flash.html.
+export const allFlasherPages = () => flasherPage('flash.html');

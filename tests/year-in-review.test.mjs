@@ -55,7 +55,7 @@ test('2026.html omits analytics, inline scripts, and external assets', () => {
   assert.ok(!/unknown|shame|joke|0 bytes/i.test(ogDesc), 'OG description must not spoil the punchline');
 
   // Matches real site chrome (header + footer), omits bottom status line, and links finale "How it works" to docs
-  assert.match(html, /<header class="topbar" id="navbar">/);
+  assert.match(html, /<header class="topbar hm-topbar" id="navbar">/);
   assert.match(html, /<footer class="site-foot">/);
   assert.ok(!html.includes('id="yir-foot"'), 'bottom status line should be omitted');
   assert.match(

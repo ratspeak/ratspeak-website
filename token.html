@@ -1,351 +1,215 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="page-token">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10208c"><meta name="color-scheme" content="light dark">
-  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
+  <meta name="theme-color" content="#111b2e"><meta name="color-scheme" content="dark light">
+  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111b2e':'#fbfcff')})()</script>
   <title>Token — Ratspeak</title>
-  <meta name="description" content="What the RATSPEAK Base community token is, how it started, what works today, and why its future stays deliberately open.">
+  <meta name="description" content="The $RATSPEAK community token on Base: verified contract address, Holder Portal badges, open-source impact, and ongoing ecosystem R&amp;D.">
   <link rel="canonical" href="https://ratspeak.org/token.html">
   <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
   <meta name="application-name" content="Ratspeak"><meta name="apple-mobile-web-app-title" content="Ratspeak">
   <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Ratspeak">
-  <meta property="og:title" content="Token — Ratspeak"><meta property="og:description" content="What the RATSPEAK Base community token is, how it started, what works today, and why its future stays deliberately open."><meta property="og:url" content="https://ratspeak.org/token.html">
-  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-token.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ratspeak token — An experiment, on Base.">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="Token — Ratspeak"><meta name="twitter:description" content="What the RATSPEAK Base community token is, how it started, what works today, and why its future stays deliberately open.">
-  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-token.png"><meta name="twitter:image:alt" content="Ratspeak token — An experiment, on Base.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Token — Ratspeak", "url": "https://ratspeak.org/token.html", "description": "What the RATSPEAK Base community token is, how it started, what works today, and why its future stays deliberately open.", "isPartOf": {"@type": "WebSite", "name": "Ratspeak", "url": "https://ratspeak.org"}}</script>
-  <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site/site.css"><link rel="stylesheet" href="/assets/site/pages.css"><link rel="stylesheet" href="/assets/site/token.css">
-  <script src="/assets/site/token.js" defer></script>
+  <meta property="og:title" content="Token — Ratspeak"><meta property="og:description" content="The $RATSPEAK community token on Base: verified contract address, Holder Portal badges, open-source impact, and ongoing ecosystem R&amp;D."><meta property="og:url" content="https://ratspeak.org/token.html">
+  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-token.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ratspeak token — Community token on Base.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="Token — Ratspeak"><meta name="twitter:description" content="The $RATSPEAK community token on Base: verified contract address, Holder Portal badges, open-source impact, and ongoing ecosystem R&amp;D."><meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-token.png"><meta name="twitter:image:alt" content="Ratspeak token — Community token on Base.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Token — Ratspeak", "url": "https://ratspeak.org/token.html", "description": "The $RATSPEAK community token on Base: verified contract address, Holder Portal badges, open-source impact, and ongoing ecosystem R&D.", "isPartOf": {"@type": "WebSite", "name": "Ratspeak", "url": "https://ratspeak.org/"}}</script>
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <link rel="stylesheet" href="/assets/site/token.css">
   <script src="/assets/site/theme.js" defer></script>
+  <script src="/assets/site/token.js" defer></script>
 </head>
-<body class="page-token">
+<body>
   <a class="skip" href="#main-content">Skip to content</a>
-  <div class="band">
-    <header class="topbar" id="navbar">
-      <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
-      <nav aria-label="Main navigation"><a href="/map.html">Map</a><a href="https://docs.ratspeak.org/">Docs</a><a href="/#play">How it works</a><a href="/token.html" aria-current="page">Token</a></nav>
-      <div class="topbar-end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span class="topbar-sep" aria-hidden="true"></span><div class="rs-social"><a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div><a class="header-download" href="/download.html">Download</a></div>
-    </header>
-    <nav class="policy-nav token-subnav" aria-label="On this page">
-      <a href="#origin">Origin</a>
-      <a href="#boundaries">The Token</a>
-      <a href="#today">Today</a>
-      <a href="#next">Future</a>
-      <a href="#faq">Questions</a>
-      <a class="token-subnav__portal" href="/portal.html">Holder portal<span aria-hidden="true">&nbsp;→</span></a>
-    </nav>
-    <section class="token-poster" id="main-content">
-      <div>
-        <h1 class="token-poster__title">Ratspeak<br>token.</h1>
-        <p class="token-poster__lede">
-          $RATSPEAK is a token on Base which is under active R&amp;D. Currently, the token&rsquo;s trading fees help fund further development and open-source work while we consider future integrations. You don&rsquo;t need tokens to use any Ratspeak software.
-        </p>
-        <div class="token-poster__actions">
-          <a class="block-button" href="#today">See what works today <span aria-hidden="true">→</span></a>
-          <a class="band-link" href="#next"><span class="band-link-label">Why the future stays open</span><span aria-hidden="true">&nbsp;↓</span></a>
-        </div>
-      </div>
 
-      <aside class="token-slip" aria-label="Verified token facts">
-        <div class="slip-heading"><span>ratspeak</span><span aria-hidden="true">✳&#xFE0E;</span></div>
-        <p class="slip-title">Ratspeak<br>token.</p>
-        <div class="slip-answer">OPTIONAL.</div>
-        <dl>
-          <div><dt>Network</dt><dd>Base</dd></div>
-          <div><dt>Supply</dt><dd>100B<span class="slip-long"> fixed</span></dd></div>
-          <div><dt><span class="slip-desk">Creator vest</span><span class="slip-mob">Vest</span></dt><dd>None</dd></div>
-          <div><dt>Launched</dt><dd>May 2026</dd></div>
-        </dl>
-        <div class="slip-contract">
-          <div class="slip-contract__head">
-            <span>Base contract</span>
-            <a class="slip-contract__scan" href="https://basescan.org/token/0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3" target="_blank" rel="noopener noreferrer">BaseScan<span aria-hidden="true">&nbsp;↗</span></a>
-          </div>
-          <button class="slip-copy-btn" type="button" data-copy-contract aria-label="Copy canonical Base contract address">
-            <span class="slip-copy-addr">0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3</span>
-            <span class="slip-copy-tag" data-copy-label>Copy</span>
-          </button>
+  <div class="hm-topbar-wrap">
+    <header class="topbar hm-topbar" id="navbar">
+      <a class="brand" href="/" aria-label="Ratspeak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+        <span class="brand-word">ratspeak</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/map.html">Map</a>
+        <a href="https://docs.ratspeak.org/">Docs</a>
+        <a href="/#reticulum">How it works</a>
+        <a href="/token.html" aria-current="page">Token</a>
+      </nav>
+      <div class="topbar-end">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="rs-social">
+          <a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
         </div>
-        <div class="barcode" aria-hidden="true"></div>
-      </aside>
-    </section>
+        <a class="header-download" href="/download.html">Download</a>
+      </div>
+    </header>
   </div>
 
-  <main>
-    <section class="token-section" id="origin" aria-labelledby="origin-title">
-      <div class="token-head">
-        <div>
-          <h2 id="origin-title">How it started.</h2>
-        </div>
-        <p class="token-intro">
-          We didn&rsquo;t run a presale or design a token before writing code. It started in the community, and it gave us the freedom to build faster and full-time.
-        </p>
-      </div>
+  <main id="main-content">
+    <!-- Band 1: Asymmetric Hero + Contract & Portal Rail -->
+    <section class="tk-hero-band">
+      <div class="tk-wrap">
+        <div class="tk-hero">
+          <div class="tk-hero__copy">
+            <h1>Ratspeak token.</h1>
+            <p class="tk-lede">
+              The community token behind Ratspeak. It fuels open source, off-grid software today, while we actively explore how it plugs into the network in the future.
+            </p>
+            <nav class="tk-refs" aria-label="Token references">
+              <a href="https://github.com/ratspeak" target="_blank" rel="noopener">GitHub<span aria-hidden="true">&nbsp;↗</span></a>
+              <a class="tk-mail" href="mailto:mail@ratspeak.org?subject=Ratspeak%20token" data-copy-email="mail@ratspeak.org">mail@ratspeak.org</a>
+            </nav>
+          </div>
 
-      <div class="origin-grid">
-        <article class="origin-card">
-          <span class="origin-num" aria-hidden="true">1</span>
-          <h3>Created on Base by the community</h3>
-          <p>In May 2026, a community member deployed RATSPEAK on Base with 100% of supply on the curve and no creator vest. They set the pool up so trading fees could be claimed to support Ratspeak.</p>
-          <div class="origin-foot"><a href="https://x.com/defidude/status/2058685755413918103" target="_blank" rel="noopener noreferrer">Read the original post<span aria-hidden="true">&nbsp;↗</span></a></div>
-        </article>
-        <article class="origin-card">
-          <span class="origin-num" aria-hidden="true">2</span>
-          <h3>Support with clear lines</h3>
-          <p>We sat on the fence for a while. Crypto has earned its skepticism. We chose to support the token openly on one condition: the messenger and protocol stay free, open source, and verifiable.</p>
-          <div class="origin-foot"><a href="/letter.html">Read our day-one letter<span aria-hidden="true">&nbsp;→</span></a></div>
-        </article>
-        <article class="origin-card">
-          <span class="origin-num" aria-hidden="true">3</span>
-          <h3>Putting fees to real work</h3>
-          <p>Trading fees went straight into practical work: community node giveaways, donations back to open-source maintainers, devices for testing firmware, and time to keep building.</p>
-          <div class="origin-foot"><a href="https://github.com/ratspeak" target="_blank" rel="noopener noreferrer">Judge us by the code we ship<span aria-hidden="true">&nbsp;↗</span></a></div>
-        </article>
+          <aside class="tk-rail" aria-label="Verified token contract and portal">
+            <div class="tk-rail__head">
+              <div class="tk-rail__id">
+                <svg class="tk-rail__mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+                <strong>$RATSPEAK</strong>
+              </div>
+              <span class="tk-rail__net">Base Blockchain</span>
+            </div>
+
+            <div class="tk-contract">
+              <div class="tk-contract__head">
+                <span>Base contract</span>
+                <a href="https://basescan.org/token/0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3" target="_blank" rel="noopener">BaseScan<span aria-hidden="true">&nbsp;↗</span></a>
+              </div>
+              <button
+                type="button"
+                class="tk-copy"
+                data-copy-contract="0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3"
+                aria-label="Copy Base contract address"
+              >
+                <code class="tk-copy__addr">0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3</code>
+                <span class="tk-copy__act" aria-hidden="true">
+                  <span class="tk-copy__ico" data-copy-icon>
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 13V5a1 1 0 0 1 1-1h8"/></svg>
+                  </span>
+                  <span class="tk-copy__lbl" data-copy-label>Copy</span>
+                </span>
+              </button>
+              <span class="sr-only" aria-live="polite" data-copy-status></span>
+            </div>
+
+            <dl class="tk-facts">
+              <div><dt>Fixed supply</dt><dd title="100B initial supply, ~4B permanently burned">~96B</dd></div>
+              <div><dt>Creator vest</dt><dd>None</dd></div>
+              <div><dt>Launched</dt><dd>May 2026</dd></div>
+              <div><dt>Distributed</dt><dd>100%</dd></div>
+            </dl>
+
+            <a class="tk-btn" href="/portal.html">Open Holder Portal <span aria-hidden="true">→</span></a>
+          </aside>
+        </div>
       </div>
     </section>
 
-    <section class="token-strike" id="boundaries" aria-labelledby="boundaries-title">
-      <h2 id="boundaries-title" class="token-strike__title"><span>Token:</span> The truth.</h2>
-      <ol class="token-strike__list" role="list">
-        <li class="token-strike__row">
-          <p class="token-strike__word"><span class="sr-only">Not a paywall.</span><s aria-hidden="true">A paywall.</s></p>
-          <p class="token-strike__note"><b>Ratspeak stays free.</b> We take communication seriously, so Ratspeak will never be gated behind a token paywall.</p>
-        </li>
-        <li class="token-strike__row">
-          <p class="token-strike__word"><span class="sr-only">Not ownership.</span><s aria-hidden="true">Ownership.</s></p>
-          <p class="token-strike__note"><b>No equity or rights.</b> Holding RATSPEAK grants no ownership, profit share, or legal claim in Ratspeak LLC or its software.</p>
-        </li>
-        <li class="token-strike__row">
-          <p class="token-strike__word"><span class="sr-only">Not a promise.</span><s aria-hidden="true">A promise.</s></p>
-          <p class="token-strike__note"><b>No fake roadmap.</b> We won&rsquo;t bolt premature token mechanics onto the network just to check boxes or chase hype.</p>
-        </li>
-        <li class="token-strike__row">
-          <p class="token-strike__word"><span class="sr-only">Not a requirement.</span><s aria-hidden="true">A requirement.</s></p>
-          <p class="token-strike__note"><b>Easy to ignore.</b> If you dislike crypto, you can use Ratspeak every day without ever touching a wallet or this page again.</p>
-        </li>
-        <li class="token-strike__row token-strike__end">
-          <p class="token-strike__word">Still building.</p>
-          <p class="token-strike__note"><b>A long-term part of Ratspeak.</b> It already funds open-source work and optional perks. We see room for much larger ideas as more people and nodes come online, and we&rsquo;ll share them as they develop.</p>
-        </li>
-      </ol>
-    </section>
+    <!-- Band 2 & 3: Matched Elevated Panels + Integrated Recessed Notice -->
+    <section class="tk-body-band" aria-label="Present, future, and token notice">
+      <div class="tk-wrap">
+        <div class="tk-body-grid">
+          <section class="tk-panel" aria-labelledby="live-title">
+            <h2 id="live-title">Present</h2>
+            <p class="tk-panel__lead">
+              Wallet pairing and holder badges are live in the portal, and pool fees fund ongoing software and hardware work.
+            </p>
+            <ul class="tk-list" role="list">
+              <li>
+                <svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <div class="tk-list__body">
+                  <strong>Private wallet pairing</strong>
+                  <p>Link your Base wallet to your Ratspeak address with a one-time mesh code and a gas-free signature. Stored encrypted off-chain and unlinkable anytime.</p>
+                </div>
+              </li>
+              <li>
+                <svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+                <div class="tk-list__body">
+                  <strong>What it has helped build</strong>
+                  <p>Supports full-time engineering across Core, Messenger, Browser, and handhelds, funds free LoRa node giveaways and hardware testing, and has helped donate over $2,000 to open-source projects.</p>
+                </div>
+              </li>
+              <li>
+                <svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.5 13.2 7 21l5-2.6L17 21l-1.5-7.8"/></svg>
+                <div class="tk-list__body">
+                  <strong>Permanent holder badges</strong>
+                  <p>Claim a tier in the Holder Portal with a free signature. Badges only move up, so you keep the highest tier you earn.</p>
+                </div>
+                <div class="tk-tiers" aria-label="Holder badge tiers">
+                  <div class="tk-tier tk-tier--bronze">
+                    <span class="tk-tier__medal tk-tier__medal--bronze" aria-hidden="true"><svg class="tk-tier__mark" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
+                    <span class="tk-tier__meta"><b>Bronze</b><em>1M+</em></span>
+                  </div>
+                  <div class="tk-tier tk-tier--silver">
+                    <span class="tk-tier__medal tk-tier__medal--silver" aria-hidden="true"><svg class="tk-tier__mark" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
+                    <span class="tk-tier__meta"><b>Silver</b><em>10M+</em></span>
+                  </div>
+                  <div class="tk-tier tk-tier--gold">
+                    <span class="tk-tier__medal tk-tier__medal--gold" aria-hidden="true"><svg class="tk-tier__mark" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
+                    <span class="tk-tier__meta"><b>Gold</b><em>100M+</em></span>
+                  </div>
+                  <div class="tk-tier tk-tier--diamond">
+                    <span class="tk-tier__medal tk-tier__medal--diamond" aria-hidden="true"><svg class="tk-tier__mark" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
+                    <span class="tk-tier__meta"><b>Diamond</b><em>1B+</em></span>
+                  </div>
+                </div>
+              </li>
+            </ul>
+            <p class="tk-panel__foot">
+              <a href="/privacy.html#portal">Portal privacy<span aria-hidden="true">&nbsp;→</span></a>
+            </p>
+          </section>
 
-    <section class="token-section" id="today" aria-labelledby="today-title">
-      <div class="token-head">
-        <div>
-          <h2 id="today-title">What it does today.</h2>
+          <section class="tk-panel" aria-labelledby="heading-title">
+            <h2 id="heading-title">Future</h2>
+            <p class="tk-panel__lead">
+              As Ratspeak Core, Ratspeak Browser, and the SDK mature, we&rsquo;re exploring optional ways for $RATSPEAK to fit in.
+            </p>
+            <ul class="tk-list" role="list">
+              <li>
+                <svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11.5" r="2"/><path d="M6.2 16a3.5 3.5 0 0 1 5.6 0M14.5 10h3.5M14.5 13.5h2.5"/></svg>
+                <div class="tk-list__body">
+                  <strong>On-mesh badges &amp; identity</strong>
+                  <p>Exploring opt-in ways to carry earned holder badges and readable names directly into Ratspeak apps and Ratspeak Browser, verified without central servers.</p>
+                </div>
+              </li>
+              <li>
+                <svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+                <div class="tk-list__body">
+                  <strong>Future integrations</strong>
+                  <p>Evaluating optional roles for $RATSPEAK across upcoming apps, community services, and developer tools.</p>
+                </div>
+              </li>
+              <li>
+                <svg class="tk-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg>
+                <div class="tk-list__body">
+                  <strong>Community voice &amp; early access</strong>
+                  <p>Growing the Holder Portal into a home for supporter input on priorities, hardware initiatives, and early experiments.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="tk-panel__foot">Our focus is integrations that make practical sense for the network.</p>
+          </section>
         </div>
-        <p class="token-intro">
-          The holder portal is open now, and trading fees are already paying for real work.
-        </p>
-      </div>
 
-      <div class="token-bento">
-        <article class="bento-card">
-          <span class="token-tag token-tag--live">Live</span>
-          <h3>The holder portal</h3>
-          <p class="bento-desc">Link your Base wallet to your Ratspeak address to unlock holder perks. Linking is free, and the link stays private. It&rsquo;s stored encrypted and never goes on-chain.</p>
-
-          <div class="id-badges" aria-label="Holder badge tiers">
-            <div class="id-badge">
-              <span class="id-badge-tile bronze"><svg aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
-              <span class="id-badge-name">Bronze</span>
-              <span class="id-badge-min">1M+</span>
-            </div>
-            <div class="id-badge">
-              <span class="id-badge-tile silver"><svg aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
-              <span class="id-badge-name">Silver</span>
-              <span class="id-badge-min">10M+</span>
-            </div>
-            <div class="id-badge">
-              <span class="id-badge-tile gold"><svg aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
-              <span class="id-badge-name">Gold</span>
-              <span class="id-badge-min">100M+</span>
-            </div>
-            <div class="id-badge">
-              <span class="id-badge-tile diamond"><svg aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
-              <span class="id-badge-name">Diamond</span>
-              <span class="id-badge-min">1B+</span>
-            </div>
+        <aside class="tk-notice" aria-labelledby="notice-title">
+          <h2 id="notice-title" class="tk-notice__title">Community token notice</h2>
+          <div class="tk-notice__body">
+            <p>
+              $RATSPEAK is a community-launched token on Base and is not equity, shares, debt, or an investment contract in Ratspeak LLC. Holding $RATSPEAK confers no ownership, profit share, governance control, or legal claim over Ratspeak LLC or its software, and comes with no promise of price, liquidity, or specific future features.
+            </p>
+            <p>
+              Nothing on this page is financial, legal, or investment advice. All Ratspeak software, firmware, and Reticulum networking remain free, open source, and usable without holding any token. Portal features and ongoing R&amp;D are optional, experimental, and subject to change. See our <a href="/terms.html">Terms</a> and <a href="/privacy.html#portal">Privacy Policy</a>.
+            </p>
           </div>
-          <p class="badge-caption">Claim the badge for your tier with a free signature. Badges only go up, so you keep the highest tier you&rsquo;ve earned.</p>
-
-          <div class="portal-grid">
-            <div class="portal-cell">
-              <strong>Private pairing</strong>
-              <span>Confirm your Ratspeak address with a one-time code sent over the mesh.</span>
-            </div>
-            <div class="portal-cell">
-              <strong>VIP inbox</strong>
-              <span>An opt-in Offline Inbox run by Ratspeak, with more room for holders.</span>
-            </div>
-            <div class="portal-cell">
-              <strong>Arrival alerts</strong>
-              <span>Get a Ratspeak message when offline mail has been waiting longer than you&rsquo;d like.</span>
-            </div>
-            <div class="portal-cell">
-              <strong>Unlink anytime</strong>
-              <span>Remove the link between your wallet and your Ratspeak address whenever you want.</span>
-            </div>
-          </div>
-
-          <a class="token-btn" href="/portal.html">Holder Portal<span aria-hidden="true">&nbsp;→</span></a>
-        </article>
-
-        <article class="bento-card">
-          <span class="token-tag token-tag--live">Live</span>
-          <h3>Funding the work</h3>
-          <p class="bento-desc">Trading fees go back into building Ratspeak.</p>
-          <ul class="impact-list" role="list">
-            <li>
-              <strong>Node giveaways</strong>
-              <span>We send free nodes to people building coverage where they live.</span>
-            </li>
-            <li>
-              <strong>Open-source donations</strong>
-              <span>We&rsquo;ve donated more than $1,500 to other open-source projects and communities.</span>
-            </li>
-            <li>
-              <strong>Test hardware</strong>
-              <span>We buy the boards Ratspeak runs on and test releases on real hardware.</span>
-            </li>
-            <li>
-              <strong>Full-time development</strong>
-              <span>Fees let us work on Ratspeak full time.</span>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="token-section token-section--tight" id="next" aria-labelledby="next-title">
-      <div class="token-head">
-        <div>
-          <h2 id="next-title">Where it&rsquo;s going.</h2>
-        </div>
-        <p class="token-intro">
-          Here are some of the ideas we&rsquo;ve been working on that we can share publicly.
-        </p>
-      </div>
-
-      <div class="frontier-grid">
-        <article class="frontier-card">
-          <span class="token-tag token-tag--design">Designing</span>
-          <h3>Readable names</h3>
-          <p>Human-readable names for Ratspeak identities that anyone can verify, even offline.</p>
-        </article>
-        <article class="frontier-card">
-          <span class="token-tag token-tag--design">Designing</span>
-          <h3>Rewarded public nodes</h3>
-          <p>Recognition, and in time rewards, for people who run reliable public relays and Offline Inboxes, based on measured service. Public networks only.</p>
-        </article>
-        <article class="frontier-card">
-          <span class="token-tag token-tag--explore">Exploring</span>
-          <h3>Supporter services</h3>
-          <p>Optional extras on our infrastructure, like larger offline inboxes and longer storage. Messaging itself stays free for everyone, always.</p>
-        </article>
-        <article class="frontier-card">
-          <span class="token-tag token-tag--explore">Exploring</span>
-          <h3>Ecosystem fund</h3>
-          <p>Funding for developers, node operators, and projects that grow Ratspeak and Reticulum, from apps and integrations to hardware and new coverage.</p>
-        </article>
-        <article class="frontier-card">
-          <span class="token-tag token-tag--explore">Exploring</span>
-          <h3>Holder badges in Ratspeak</h3>
-          <p>Show your portal badge on your Ratspeak profile, verifiable by other users over the mesh. Opt-in and off by default.</p>
-        </article>
-        <article class="frontier-card is-open">
-          <span class="token-tag token-tag--open">R&amp;D</span>
-          <h3>More in development</h3>
-          <p>Our team is actively researching bigger uses for the token as the network grows. We&rsquo;ll add them here when they&rsquo;re ready, and we&rsquo;re always glad to hear ideas from the community.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="token-section token-section--tight" id="faq" aria-labelledby="faq-title">
-      <div class="token-head">
-        <div>
-          <h2 id="faq-title">Q&amp;A</h2>
-        </div>
-      </div>
-
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a-1">
-            <span>Do I need to hold RATSPEAK to use Ratspeak?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-1">
-            <p>No, and you never will. The Ratspeak apps, handheld firmware, encryption, and Reticulum networking are free and open source. You don&rsquo;t need a wallet, a token, or an account.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2">
-            <span>Why isn&rsquo;t there a fixed roadmap for the token?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-2">
-            <p>Locking into a rigid token plan before a decentralized network matures is how projects end up bolting on things nobody asked for. We publish what works today and stay candid about what is still being explored.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3">
-            <span>Does pairing my wallet in the portal expose my Ratspeak identity?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-3">
-            <p>Pairing is optional, off-chain, and stored encrypted in a private registry. Nothing is published to Base. If you opt into network perks, your LXMF address and badge tier are shared with our Offline Inbox service so it can prioritize and watch mail for you, so you should never pair a wallet and identity you wouldn&rsquo;t want associated.</p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-4">
-            <span>How do I make sure I&rsquo;m looking at the real contract?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-4">
-            <p>The only Base contract recognized by ratspeak.org is:</p>
-            <div class="inline-code-row">
-              <code>0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3</code>
-              <button class="mini-copy" type="button" data-copy-contract data-copy-label>Copy</button>
-              <a class="inline-scan" href="https://basescan.org/token/0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3" target="_blank" rel="noopener noreferrer">BaseScan<span aria-hidden="true">&nbsp;↗</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-5">
-            <span>What if I just dislike crypto?</span>
-            <span class="faq-plus" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-a" id="faq-a-5">
-            <p>Fair enough. The industry has earned a lot of skepticism. You can ignore the token completely, inspect the open-source repositories, and judge Ratspeak over time by whether the software holds to its principles.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="contact-card token-contact">
-        <div>
-          <strong>Questions, concerns, or ideas</strong>
-          <p>Reach out directly if you have a question about the token or an idea worth exploring as the mesh grows.</p>
-        </div>
-        <a class="button" href="mailto:mail@ratspeak.org?subject=Ratspeak%20token">mail@ratspeak.org</a>
-      </div>
-    </section>
-
-    <section class="token-join band" aria-labelledby="join-title">
-      <h2 id="join-title">Holding<br>already?</h2>
-      <div class="token-join__foot">
-        <p>Pair your identity privately, claim a holder badge, or read the open letter we published on day one.</p>
-        <div class="token-join__actions">
-          <a class="band-link" href="/letter.html"><span class="band-link-label">Day-one letter</span><span aria-hidden="true">&nbsp;↗</span></a>
-          <a class="block-button" href="/portal.html">Holder Portal <span aria-hidden="true">→</span></a>
-        </div>
+        </aside>
       </div>
     </section>
   </main>
@@ -353,27 +217,56 @@
   <footer class="site-foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <div class="brand"><a class="brand" href="/letter.html" aria-label="A letter to the community"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></a><a class="brand" href="/" aria-label="Ratspeak home"><span class="brand-word">ratspeak</span></a></div>
+        <div class="brand">
+          <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
+        </div>
         <p>Built on <a href="https://docs.ratspeak.org/docs/concepts/what-is-reticulum">Reticulum</a></p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h2>Product</h2><ul><li><a href="/download.html">Download</a></li><li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/map.html">Map</a></li><li><a href="/portal.html">Holder portal</a></li></ul></div>
-        <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
-        <div><h2>Community</h2><ul><li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/community-guidelines.html">Guidelines</a></li><li><a href="/token.html" aria-current="page">Community token</a></li><li><a href="/zen.html">Zen of Reticulum</a></li></ul></div>
-        <div><h2>Help &amp; legal</h2><ul><li><a href="/support.html">Support</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/download.html">Download</a></li>
+            <li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/map.html">Map</a></li>
+            <li><a href="/portal.html">Holder portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/community-guidelines.html">Guidelines</a></li>
+            <li><a href="/token.html" aria-current="page">Community token</a></li>
+            <li><a href="/zen.html">Zen of Reticulum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help &amp; legal</h2>
+          <ul>
+            <li><a href="/support.html">Support</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="foot-bar">
-        <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
-        <p class="foot-disclaimer"><strong>Disclaimer:</strong> RATSPEAK does not represent ownership or rights in Ratspeak LLC or its products, is not financial or investment advice, and is never required to use Ratspeak.</p>
-      </div>
+      <p>&copy; 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
+    </div>
   </footer>
 
-  <div class="token-toast" id="tokenToast" role="status" aria-live="polite"></div>
-
-  <script>
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-  </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

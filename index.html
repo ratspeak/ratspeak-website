@@ -1,220 +1,1021 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10208c"><meta name="color-scheme" content="light dark">
-  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111b2e">
+  <meta name="color-scheme" content="dark light">
+  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111b2e':'#fbfcff')})()</script>
   <title>Ratspeak — Reticulum Mesh Network &amp; Messenger</title>
-  <meta name="description" content="End-to-end encrypted Reticulum mesh messenger for desktop, mobile, and LoRa handhelds. Works over the internet, Wi-Fi, Bluetooth, or off-grid radio.">
+  <meta name="description" content="Encrypted chat, voice, files, and mesh apps built on Reticulum. Run Ratspeak and Ratspeak Core over internet, Wi-Fi, Bluetooth, or LoRa radio with no accounts or central servers.">
   <meta name="base:app_id" content="6a3c6e26bff5f57cb7afde68">
   <link rel="canonical" href="https://ratspeak.org/">
-  <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-  <meta name="application-name" content="Ratspeak"><meta name="apple-mobile-web-app-title" content="Ratspeak">
-  <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Ratspeak">
-  <meta property="og:title" content="Ratspeak — Reticulum Mesh Network &amp; Messenger"><meta property="og:description" content="End-to-end encrypted Reticulum mesh messenger for desktop, mobile, and LoRa handhelds. Works over the internet, Wi-Fi, Bluetooth, or off-grid radio."><meta property="og:url" content="https://ratspeak.org/">
-  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ratspeak: squeak freely. Encrypted messaging over the internet, Wi-Fi, Bluetooth, or radio.">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="Ratspeak — Reticulum Mesh Network &amp; Messenger"><meta name="twitter:description" content="End-to-end encrypted Reticulum mesh messenger for desktop, mobile, and LoRa handhelds. Works over the internet, Wi-Fi, Bluetooth, or off-grid radio.">
-  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-home.png"><meta name="twitter:image:alt" content="Ratspeak: squeak freely. Encrypted messaging over the internet, Wi-Fi, Bluetooth, or radio.">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://ratspeak.org/#organization", "name": "Ratspeak", "url": "https://ratspeak.org/", "logo": "https://ratspeak.org/assets/seo/web-app-icon-512.png", "description": "End-to-end encrypted Reticulum mesh messenger for desktop, mobile, and LoRa handhelds. Works over the internet, Wi-Fi, Bluetooth, or off-grid radio.", "sameAs": ["https://github.com/ratspeak", "https://github.com/ratspeak/Ratspeak", "https://github.com/ratspeak/ratspeak-core", "https://github.com/ratspeak/rsReticulum", "https://github.com/ratspeak/rsLXMF", "https://github.com/ratspeak/ratspeak-handheld", "https://x.com/ratspeakorg", "https://docs.ratspeak.org/", "https://t.me/ratspeak", "https://discord.gg/mvS6adBEdW"]}, {"@context": "https://schema.org", "@type": "WebSite", "@id": "https://ratspeak.org/#website", "name": "Ratspeak", "url": "https://ratspeak.org/", "inLanguage": "en", "publisher": {"@id": "https://ratspeak.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ratspeak", "applicationCategory": "CommunicationApplication", "operatingSystem": "macOS, Windows, Linux, Android, iOS", "url": "https://ratspeak.org/", "downloadUrl": "https://ratspeak.org/download.html", "license": "https://github.com/ratspeak/Ratspeak/blob/main/LICENSE", "isAccessibleForFree": true, "description": "End-to-end encrypted Reticulum mesh messenger for desktop, mobile, and LoRa handhelds. Works over the internet, Wi-Fi, Bluetooth, or off-grid radio.", "keywords": "Reticulum, LXMF, LoRa, mesh network, encrypted messenger, off-grid messaging, Bluetooth, RNode", "featureList": ["End-to-end encrypted messaging over Reticulum and LXMF", "No account, phone number, or email required", "Works over the internet, local Wi-Fi or LAN, Bluetooth, and LoRa radio", "Multi-hop mesh relaying across connected devices and LoRa handhelds"], "publisher": {"@id": "https://ratspeak.org/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
-  <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site/site.css"><link rel="stylesheet" href="/assets/site/home.css">
-  <script src="/assets/vendor/lxmface/lxmface.js"></script><script type="module" src="/assets/site/home.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="application-name" content="Ratspeak">
+  <meta name="apple-mobile-web-app-title" content="Ratspeak">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ratspeak">
+  <meta property="og:title" content="Ratspeak — Reticulum Mesh Network &amp; Messenger">
+  <meta property="og:description" content="Encrypted chat, voice, files, and mesh apps built on Reticulum. Run Ratspeak and Ratspeak Core over internet, Wi-Fi, Bluetooth, or LoRa radio with no accounts or central servers.">
+  <meta property="og:url" content="https://ratspeak.org/">
+  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ratspeak — Private applications, messaging, browsing, and networks on or off the grid.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ratspeakorg">
+  <meta name="twitter:title" content="Ratspeak — Reticulum Mesh Network &amp; Messenger">
+  <meta name="twitter:description" content="Encrypted chat, voice, files, and mesh apps built on Reticulum. Run Ratspeak and Ratspeak Core over internet, Wi-Fi, Bluetooth, or LoRa radio with no accounts or central servers.">
+  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-home.png">
+  <meta name="twitter:image:alt" content="Ratspeak — Private applications, messaging, browsing, and networks on or off the grid.">
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://ratspeak.org/#organization", "name": "Ratspeak", "url": "https://ratspeak.org/", "logo": "https://ratspeak.org/assets/seo/web-app-icon-512.png", "description": "Encrypted chat, voice, files, and mesh apps built on Reticulum. Run Ratspeak and Ratspeak Core over internet, Wi-Fi, Bluetooth, or LoRa radio with no accounts or central servers.", "sameAs": ["https://github.com/ratspeak", "https://github.com/ratspeak/Ratspeak", "https://github.com/ratspeak/ratspeak-core", "https://github.com/ratspeak/rsReticulum", "https://github.com/ratspeak/rsLXMF", "https://github.com/ratspeak/ratspeak-handheld", "https://x.com/ratspeakorg", "https://docs.ratspeak.org/", "https://t.me/ratspeak", "https://discord.gg/mvS6adBEdW"]}, {"@context": "https://schema.org", "@type": "WebSite", "@id": "https://ratspeak.org/#website", "name": "Ratspeak", "url": "https://ratspeak.org/", "inLanguage": "en", "publisher": {"@id": "https://ratspeak.org/#organization"}}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ratspeak", "applicationCategory": "CommunicationApplication", "operatingSystem": "macOS, Windows, Linux, Android, iOS", "url": "https://ratspeak.org/", "downloadUrl": "https://ratspeak.org/download.html", "license": "https://github.com/ratspeak/Ratspeak/blob/main/LICENSE", "isAccessibleForFree": true, "description": "Encrypted chat, voice, files, and mesh apps built on Reticulum. Run Ratspeak and Ratspeak Core over internet, Wi-Fi, Bluetooth, or LoRa radio with no accounts or central servers.", "keywords": "Reticulum, Ratspeak Core, LXMF, LoRa, mesh network, encrypted messenger, off-grid messaging, Bluetooth, RNode", "featureList": ["End-to-end encrypted messaging, files, and voice calls over Reticulum and LXMF", "Ratspeak Core shared mesh daemon for desktop, mobile, and connected apps", "No account, phone number, or email required", "Works over the internet, local Wi-Fi or LAN, Bluetooth, and LoRa radio", "Multi-hop mesh relaying across connected devices and LoRa handhelds"], "publisher": {"@id": "https://ratspeak.org/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]</script>
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <link rel="stylesheet" href="/assets/site/home.css">
+  <script src="/assets/vendor/lxmface/lxmface.js" defer></script>
   <script src="/assets/site/theme.js" defer></script>
+  <script type="module" src="/assets/site/home.js"></script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip" href="#main">Skip to content</a>
-  <div class="band">
-    <header class="topbar" id="navbar">
-      <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
-      <nav aria-label="Main navigation"><a href="/map.html">Map</a><a href="https://docs.ratspeak.org/">Docs</a><a href="#play">How it works</a><a href="/token.html">Token</a></nav>
-      <div class="topbar-end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span class="topbar-sep" aria-hidden="true"></span><div class="rs-social"><a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div><a class="header-download" href="/download.html">Download</a></div>
+
+  <svg class="hm-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <!-- Ratspeak Core emblem -->
+    <symbol id="core-mark" viewBox="243 243 282 282" fill="currentColor">
+      <path d="M337.394 492.442C354.546 499.698 372.606 502.549 391.12 501.432C430.143 499.077 461.157 481.838 483.765 449.935C488.956 442.609 492.878 434.451 495.593 425.789C496.34 423.407 496.11 421.715 493.903 420.233C488.765 416.781 486.501 411.76 486.863 405.675C487.078 402.08 485.744 399.846 482.66 397.953C460.744 384.501 437.768 373.843 411.933 370.578C402.813 369.426 393.658 369.383 384.519 370.441C375.259 371.514 371.809 371.729 368.91 361.449C367.286 355.69 364.875 350.18 361.403 345.183C355.444 336.607 345.845 332.73 336.617 335.343C328.091 337.757 320.994 347.181 320.482 356.848C319.799 369.713 326.193 385.634 345.831 388.59C349.237 389.103 351.754 390.692 352.331 394.456C352.863 397.917 351.19 400.243 348.495 401.964C346.566 403.196 344.297 403.106 342.17 402.721C324.868 399.589 313.006 389.724 307.896 372.951C302.849 356.38 305.79 341.199 319.107 329.135C335.581 314.212 360.407 317.568 372.569 336.223C375.302 340.414 377.862 344.774 379.358 349.547C380.577 353.438 382.729 354.741 386.706 354.481C405.662 353.241 424.315 354.971 442.455 360.893C468.372 369.353 491.8 382.536 513.632 398.687C520.671 403.894 520.183 411.329 518.92 418.719C514.264 445.962 500.449 468.113 480.182 486.336C459.649 504.798 435.709 516.63 408.363 521.229C384.936 525.169 361.941 523.417 339.343 516.01C331.576 513.464 324.061 510.075 316.897 506.14C289.101 490.868 267.345 466.573 255.223 437.266C243.101 407.96 241.337 375.395 250.224 344.95C259.111 314.506 278.116 288.003 304.101 269.82C330.086 251.637 361.496 242.861 393.142 244.942C424.789 247.022 454.779 259.835 478.16 281.263C501.54 302.692 516.912 331.455 521.737 362.8C522.17 365.618 521.467 368.493 519.781 370.792C518.095 373.091 515.565 374.627 512.747 375.06C509.929 375.494 507.055 374.791 504.755 373.105C502.456 371.419 500.921 368.889 500.487 366.071C496.407 339.561 483.406 315.236 463.633 297.113C443.859 278.991 418.496 268.155 391.732 266.395C364.967 264.636 338.404 272.058 316.428 287.436C294.452 302.814 278.379 325.227 270.863 350.975C263.347 376.722 264.838 404.263 275.09 429.048C285.342 453.834 303.742 474.381 327.25 487.296C330.573 489.122 333.902 490.965 337.394 492.442Z"/>
+      <path d="M413.359 349.096C404.919 349.646 396.814 348.577 388.705 349.554C386.166 349.86 384.95 347.768 383.968 345.78C379.901 337.544 375.376 329.66 367.941 323.878C365.646 322.093 366.394 320.716 368.598 319.336C378.7 313.009 388.783 312.929 398.353 320.198C407.69 327.29 413.242 336.805 413.359 349.096z"/>
+      <path d="M416.259 403.921C409.831 402.488 406.506 398.314 407.266 393.149C407.978 388.313 412.475 384.62 417.476 384.765C422.283 384.905 426.108 388.728 426.433 393.715C426.797 399.32 423.344 402.931 416.259 403.921z"/>
+      <path d="M429.996 432.425C428.635 432.945 427.755 433.966 426.193 433.304C425.977 431.311 427.687 430.538 428.939 429.779C440.791 422.589 453.018 416.276 466.958 414.13C468.616 413.875 470.243 413.535 471.859 414.238C473.59 414.99 474.4 416.368 474.26 418.205C474.088 420.461 472.438 421.315 470.506 421.507C464.878 422.066 459.283 422.766 453.754 424.01C445.609 425.843 437.731 428.396 429.996 432.425z"/>
+      <path d="M447.801 446.334C454.332 438.529 460.71 431.013 469.38 426.065C472.339 424.376 476.492 421.189 478.867 425.889C481.255 430.614 476.074 431.38 473.14 432.701C464.067 436.787 456.552 443.062 449.014 449.34C447.84 450.318 447.113 452.136 444.96 451.752C444.784 449.433 446.559 448.205 447.801 446.334z"/>
+    </symbol>
+
+    <!-- Ratspeak Browser emblem -->
+    <symbol id="browser-mark" viewBox="243 243 282 282" fill="currentColor">
+      <path d="M384.206 487.954C386.779 487.955 389.362 487.876 391.954 487.72C430.976 485.365 461.99 468.126 484.598 436.223C489.79 428.897 493.712 420.739 496.427 412.078C497.174 409.695 496.943 408.003 494.737 406.521C489.598 403.069 487.335 398.048 487.697 391.963C487.911 388.368 486.577 386.134 483.494 384.241C461.578 370.789 438.602 360.131 412.767 356.866C403.647 355.714 394.492 355.671 385.353 356.729C376.093 357.802 372.643 358.017 369.744 347.737C368.12 341.978 365.709 336.468 362.237 331.471C356.278 322.895 346.679 319.018 337.451 321.631C328.925 324.045 321.828 333.469 321.315 343.136C320.633 356.001 327.026 371.922 346.664 374.878C350.071 375.391 352.587 376.98 353.165 380.744C353.696 384.205 352.023 386.531 349.329 388.252C347.399 389.484 345.131 389.394 343.004 389.009C325.702 385.877 313.839 376.012 308.73 359.239C303.682 342.668 306.623 327.487 319.94 315.423C336.414 300.5 361.241 303.856 373.403 322.511C376.135 326.702 378.695 331.062 380.191 335.835C381.411 339.726 383.562 341.029 387.54 340.769C406.496 339.529 425.149 341.259 443.288 347.181C469.206 355.641 492.633 368.824 514.465 384.975C521.504 390.182 521.016 397.617 519.753 405.007C515.098 432.25 501.283 454.401 481.016 472.624C460.482 491.086 436.542 502.918 409.196 507.517C401.09 508.881 393.037 509.562 385.033 509.564C384.757 509.546 384.482 509.528 384.206 509.509C351.637 509.509 319.069 509.509 286.5 509.509C263.994 509.509 245.75 491.265 245.75 468.759C245.75 408.073 245.75 347.386 245.75 286.7C245.75 264.194 263.994 245.95 286.5 245.95C341.557 245.95 396.615 245.95 451.672 245.95C456.91 245.95 461.934 248.031 465.637 251.735C481.88 267.977 498.123 284.22 514.365 300.463C518.069 304.166 520.15 309.19 520.15 314.428C520.15 325.985 520.15 337.543 520.15 349.1C520.15 355.037 515.337 359.85 509.4 359.85C503.463 359.85 498.65 355.037 498.65 349.1C498.65 337.991 498.65 326.883 498.65 315.774C498.65 315.376 498.492 314.995 498.211 314.713C482.603 299.105 466.995 283.497 451.387 267.889C451.105 267.608 450.724 267.45 450.326 267.45C395.717 267.45 341.109 267.45 286.5 267.45C275.869 267.45 267.25 276.069 267.25 286.7C267.25 347.386 267.25 408.073 267.25 468.759C267.25 479.391 275.869 488.009 286.5 488.009C319.069 488.009 351.637 488.009 384.206 488.009Z"/>
+      <path d="M455.4 256.7C473.4 274.7 491.4 292.7 509.4 310.7C493.733 310.7 478.067 310.7 462.4 310.7C458.534 310.7 455.4 307.566 455.4 303.7C455.4 288.033 455.4 272.367 455.4 256.7Z"/>
+      <path d="M414.193 335.384C405.753 335.934 397.647 334.865 389.539 335.842C387 336.148 385.784 334.056 384.802 332.068C380.735 323.832 376.21 315.948 368.775 310.166C366.479 308.381 367.227 307.004 369.431 305.624C379.534 299.297 389.617 299.217 399.187 306.486C408.523 313.578 414.076 323.093 414.193 335.384z"/>
+      <path d="M417.092 390.209C410.665 388.776 407.339 384.602 408.1 379.437C408.811 374.601 413.309 370.908 418.31 371.053C423.116 371.193 426.942 375.016 427.266 380.003C427.631 385.608 424.177 389.219 417.092 390.209z"/>
+      <path d="M430.83 418.713C429.468 419.233 428.589 420.254 427.026 419.592C426.81 417.599 428.52 416.826 429.772 416.067C441.625 408.877 453.852 402.564 467.792 400.418C469.45 400.163 471.077 399.823 472.693 400.526C474.424 401.279 475.234 402.656 475.094 404.493C474.922 406.749 473.272 407.603 471.339 407.795C465.711 408.354 460.116 409.054 454.587 410.298C446.443 412.131 438.565 414.684 430.83 418.713z"/>
+      <path d="M448.634 432.622C455.166 424.817 461.543 417.301 470.214 412.353C473.172 410.665 477.326 407.477 479.7 412.177C482.088 416.902 476.908 417.668 473.974 418.989C464.9 423.075 457.385 429.35 449.847 435.628C448.674 436.606 447.946 438.424 445.793 438.04C445.618 435.721 447.392 434.493 448.634 432.622z"/>
+    </symbol>
+
+    <!-- Pixel identicons -->
+    <symbol id="av-alice" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#28c2a6" d="M0 0h8v8H0z"/><path fill="#3d2088" d="M3 0h2v1h-2zM0 1h1v1h-1zM3 1h2v1h-2zM7 1h1v1h-1zM0 2h2v1h-2zM3 2h2v1h-2zM6 2h2v1h-2zM2 3h1v1h-1zM5 3h1v1h-1zM3 4h2v1h-2zM1 5h2v1h-2zM5 5h2v1h-2zM2 6h4v1h-4zM2 7h4v1h-4z"/><path fill="#67db08" d="M1 7h1v1h-1zM6 7h1v1h-1z"/></symbol>
+    <symbol id="av-sam" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#5f67f4" d="M0 0h8v8H0z"/><path fill="#4de9bc" d="M1 0h1v1h-1zM3 0h2v1h-2zM6 0h1v1h-1zM1 1h1v1h-1zM3 1h2v1h-2zM6 1h1v1h-1zM2 2h4v1h-4zM0 3h1v1h-1zM3 3h2v1h-2zM7 3h1v1h-1zM1 4h2v1h-2zM5 4h2v1h-2zM2 6h4v1h-4z"/><path fill="#254e89" d="M0 0h1v1h-1zM7 0h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM6 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1z"/></symbol>
+    <symbol id="av-maya" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#ebcaba" d="M0 0h8v8H0z"/><path fill="#738dff" d="M3 0h2v1h-2zM0 1h3v1h-3zM5 1h3v1h-3zM0 3h3v1h-3zM5 3h3v1h-3zM0 4h2v1h-2zM6 4h2v1h-2zM1 5h1v1h-1zM3 5h2v1h-2zM6 5h1v1h-1zM0 6h1v1h-1zM3 6h2v1h-2zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h2v1h-2zM6 7h1v1h-1z"/><path fill="#8fca24" d="M3 3h2v1h-2z"/></symbol>
+    <symbol id="av-tomas" viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="#4370a4" d="M0 0h8v8H0z"/><path fill="#94a03c" d="M1 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM2 1h4v1h-4zM7 1h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM3 4h2v1h-2zM0 5h1v1h-1zM3 5h2v1h-2zM7 5h1v1h-1zM3 6h2v1h-2zM1 7h6v1h-6z"/><path fill="#25abb4" d="M2 2h1v1h-1zM5 2h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM1 6h2v1h-2zM5 6h2v1h-2z"/></symbol>
+
+    <!-- Line icons -->
+    <symbol id="i-call" viewBox="0 0 20 20"><path d="M5.2 3.5h2.4l1.1 3.1-1.5 1.1a9.8 9.8 0 0 0 5.1 5.1l1.1-1.5 3.1 1.1v2.4a1.7 1.7 0 0 1-1.7 1.7A12.4 12.4 0 0 1 3.5 5.2 1.7 1.7 0 0 1 5.2 3.5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 20 20"><path d="M3.5 4.5h13v9H8l-4.5 3z"/></symbol>
+    <symbol id="i-channels" viewBox="0 0 20 20"><path d="M8 3.5 6.5 16.5M13.5 3.5 12 16.5M4 7.5h13M3 12.5h13"/></symbol>
+    <symbol id="i-people" viewBox="0 0 20 20"><circle cx="8" cy="7" r="3"/><path d="M2.5 16.5c.4-3 2.6-4.5 5.5-4.5s5.1 1.5 5.5 4.5M13 4.3a3 3 0 0 1 0 5.4M15 12.3c1.5.6 2.3 2 2.5 4.2"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 20 20"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 20 20"><path d="M5 2.5h6.5L15.5 6.5v11H5zM11.5 2.5v4h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.5v11M4.5 10h11"/></symbol>
+    <symbol id="i-ticks" viewBox="0 0 20 20"><path d="m2 10.5 3.5 3.5L12 6.5M9.5 13l1 1L17.5 6.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4.5 10.5 3.7 3.7 7.3-8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.5" y="9" width="11" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></symbol>
+    <symbol id="i-key" viewBox="0 0 20 20"><circle cx="6.5" cy="10" r="3.5"/><path d="M10 10h7.5v3M14 10v2.5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 20 20"><rect x="4" y="4.5" width="12" height="8.5" rx="1.5"/><path d="M2 16h16"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 20 20"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M9 15h2"/></symbol>
+    <symbol id="i-messenger" viewBox="0 0 20 20"><path d="M13 5V1.8"/><rect x="4.5" y="5" width="11" height="13" rx="2"/><path d="M7 7.5h6V11H7zM7.2 13.3h.01M10 13.3h.01M12.8 13.3h.01M7.2 15.5h.01M10 15.5h.01M12.8 15.5h.01"/></symbol>
+    <symbol id="i-server" viewBox="0 0 20 20"><rect x="3" y="3.5" width="14" height="5.5" rx="1.5"/><rect x="3" y="11" width="14" height="5.5" rx="1.5"/><path d="M6 6.25h.01M6 13.75h.01M10 6.25h4M10 13.75h4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M3.4 10h13.2M10 3c2 2 3 4.5 3 7s-1 5-3 7c-2-2-3-4.5-3-7s1-5 3-7z"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 20 20"><path d="M3.2 8.2a9.8 9.8 0 0 1 13.6 0M5.8 11a6.2 6.2 0 0 1 8.4 0M8.4 13.8a2.5 2.5 0 0 1 3.2 0"/><circle cx="10" cy="16.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-ble" viewBox="0 0 20 20"><path d="m6.2 6.6 7.4 6.8-3.6 3.6V3l3.6 3.6-7.4 6.8"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2"/><path d="M6.8 6.8a4.5 4.5 0 0 0 0 6.4M13.2 6.8a4.5 4.5 0 0 1 0 6.4M4.3 4.3a8 8 0 0 0 0 11.4M15.7 4.3a8 8 0 0 1 0 11.4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6M14.7 2.5v3.2h-3.2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M4.5 10h11M11 5.5 15.5 10 11 14.5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 20 20"><path d="M11 2.5 4.5 11H10l-1 6.5L15.5 9H10z"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 7.5h15"/><circle cx="10" cy="12" r="2.2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 20 20"><path d="m7 6.5-3.5 3.5L7 13.5M13 6.5l3.5 3.5-3.5 3.5M11.2 4.5l-2.4 11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 20 20"><rect x="7.5" y="3" width="5" height="8.5" rx="2.5"/><path d="M5 9.8a5 5 0 0 0 10 0M10 14.8V17.5M7.5 17.5h5"/></symbol>
+    <symbol id="i-cut" viewBox="0 0 20 20"><circle cx="6" cy="6.5" r="2.2"/><circle cx="6" cy="13.5" r="2.2"/><path d="M7.9 7.8 16 14M7.9 12.2 16 6"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="m6.2 8.2 2.8 2.3-2.8 2.3M10.8 12.8h3.2"/></symbol>
+
+    <!-- CTA platform & source icons -->
+    <symbol id="i-dl" viewBox="1 1 22 22">
+      <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+    </symbol>
+    <symbol id="i-os-macos" viewBox="1.8 1.6 20.4 20.4">
+      <path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+    </symbol>
+    <symbol id="i-os-windows" viewBox="1.5 1.5 21 21">
+      <path fill="currentColor" d="M3 3h8.2v8.2H3V3zm9.8 0H21v8.2h-8.2V3zM3 12.8h8.2V21H3v-8.2zm9.8 0H21V21h-8.2v-8.2z"/>
+    </symbol>
+    <symbol id="i-os-linux" viewBox="0.5 0.5 23 23">
+      <path fill="currentColor" fill-rule="evenodd" d="M12 1.5c-2.21 0-4 1.79-4 4 0 .68.18 1.31.48 1.87C7 8.27 5.5 10.32 5.5 12.7c0 1.4.51 2.69 1.36 3.69-.65.46-1.21 1.16-1.55 2.05-.31.81-.83 1.45-1.49 1.81-.4.21-.4.78-.01 1 .29.16.63.18.94.06l1.92-.74c.42-.16.89.05 1.06.45.18.4.55.66.97.66h6.6c.42 0 .79-.26.97-.66.17-.4.64-.61 1.06-.45l1.92.74c.31.12.65.1.94-.06.39-.22.39-.79-.01-1-.66-.36-1.18-1-1.49-1.81-.34-.89-.9-1.59-1.55-2.05.85-1 1.36-2.29 1.36-3.69 0-2.38-1.5-4.43-2.98-5.33.3-.56.48-1.19.48-1.87 0-2.21-1.79-4-4-4zm-1.5 4c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25zm3 0c.55 0 1 .56 1 1.25s-.45 1.25-1 1.25-1-.56-1-1.25.45-1.25 1-1.25z"/>
+    </symbol>
+    <symbol id="i-os-android" viewBox="-0.5 -1 25 26">
+      <path fill="currentColor" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/>
+    </symbol>
+    <symbol id="i-os-ios" viewBox="1.2 1.2 21.6 21.6">
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.7 4.2 19.5 19.4"/>
+        <path d="M13.3 4.2 7.16 14.8"/>
+        <path d="M5.37 17.9 4.5 19.4"/>
+        <path d="M3.4 14.8h10.2"/>
+        <path d="M20 14.8h.6"/>
+      </g>
+    </symbol>
+    <symbol id="i-github" viewBox="-1 -1 26 26">
+      <path fill="currentColor" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+    </symbol>
+  </svg>
+
+  <!-- Sticky Topbar -->
+  <div class="hm-topbar-wrap">
+    <header class="topbar hm-topbar" id="navbar">
+      <a class="brand" href="/" aria-label="Ratspeak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+        <span class="brand-word">ratspeak</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/map.html">Map</a>
+        <a href="https://docs.ratspeak.org/">Docs</a>
+        <a href="#reticulum">How it works</a>
+        <a href="/token.html">Token</a>
+      </nav>
+      <div class="topbar-end">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="rs-social">
+          <a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+        </div>
+        <a class="header-download" href="/download.html">Download</a>
+      </div>
     </header>
   </div>
-  <main id="main">
-  <div class="band">
-    <div class="poster-container">
-      <section class="poster" aria-labelledby="poster-title">
-        <h1 id="poster-title"><span class="sr-only">Squeak freely.</span><span class="ln ln-1" aria-hidden="true">Squeak</span> <span class="ln ln-2" aria-hidden="true">freely.</span></h1>
-        <div class="poster-foot">
-          <p class="poster-sub">End-to-end encrypted messenger for desktop, mobile, and LoRa handhelds. If the internet goes down, messages can still travel over Wi-Fi, Bluetooth, or radio.</p>
-          <div class="poster-cta">
-            <div class="poster-actions">
-              <a class="block-button" id="hero-get" href="/download.html"><span class="hero-get-label">Download Ratspeak</span> <span class="hero-get-arrow" aria-hidden="true">→</span></a>
-              <a class="band-link" href="#play"><span class="band-link-label">See it work</span><span aria-hidden="true">&nbsp;↓</span></a>
+
+  <!-- Hero Band -->
+  <div class="hm-hero-band">
+
+    <section class="hm-hero" id="main" aria-labelledby="hero-title">
+      <div class="hm-hero__copy">
+        <p class="hm-kicker">Built on Reticulum</p>
+        <h1 class="hm-hero__title" id="hero-title"><span class="hm-hero__line hm-hero__line--rot">Private <span class="hm-rot" id="heroRot"><span class="hm-rot__strut" aria-hidden="true">M</span><span class="hm-rot__word is-current">applications</span><span class="hm-rot__word" aria-hidden="true">messaging</span><span class="hm-rot__word" aria-hidden="true">browsing</span><span class="hm-rot__word" aria-hidden="true">networks</span></span>,</span> <span class="hm-hero__line">on or off the grid.</span></h1>
+        <p class="hm-hero__sub">Encrypted chat, voice, files, and mesh apps over internet, Wi&#8209;Fi, Bluetooth, or LoRa radio. No accounts, no central servers.</p>
+        <div class="hm-hero__actions">
+          <a class="hm-btn hm-btn--primary" id="hero-get" href="/download.html"><svg class="hm-btn__ic" aria-hidden="true" focusable="false"><use href="#i-dl"/></svg><span class="hero-get-label">Download</span></a>
+          <a class="hm-btn hm-btn--ghost" href="https://github.com/ratspeak" target="_blank" rel="noopener"><svg class="hm-btn__ic" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span>Source</span><span class="hm-btn__ext" aria-hidden="true">&#8599;</span></a>
+        </div>
+        <p class="hm-hero__also" id="hero-also">For <a href="/download.html#macos">macOS</a>, <a href="/download.html#windows">Windows</a>, <a href="/download.html#linux">Linux</a>, <a href="/download.html#android">Android</a>, <a href="/download.html#ios">iOS</a>, and <a href="/download.html#android">GrapheneOS</a>.</p>
+      </div>
+
+      <div class="hm-hero__stage" role="img" aria-label="Ratspeak messenger on desktop with an active encrypted voice call, image preview, and markdown file alongside Ratspeak Core on a phone showing Internet, Local Wi-Fi, Bluetooth, and LoRa radio active.">
+        <div class="ui-win hm-hero-win">
+          <div class="ui-bar"><i></i><i></i><i></i></div>
+          <div class="ui-body">
+            <div class="ui-rail">
+              <svg class="ui-logo" aria-hidden="true"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+              <span class="ui-nav"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg></span>
+              <span class="ui-nav is-on"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+              <span class="ui-nav"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
+              <span class="ui-nav"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span>
             </div>
-            <p class="poster-also" id="hero-also">For macOS, Windows, Linux, Android, iPhone, and more.</p>
+            <div class="ui-list">
+              <div class="ui-list__h">Messages</div>
+              <div class="ui-row is-on">
+                <svg class="ui-av" aria-hidden="true"><use href="#av-alice"/></svg>
+                <span class="ui-row__t"><b>Alice</b><small class="hm-call-sub"><span class="hm-call-sub__wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-call-sub__lbl">Active call</span></small></span>
+              </div>
+              <div class="ui-row">
+                <span class="ui-ch" aria-hidden="true">#</span>
+                <span class="ui-row__t"><b>NYC Mesh</b><small>#general</small></span>
+              </div>
+              <div class="ui-row">
+                <svg class="ui-av" aria-hidden="true"><use href="#av-sam"/></svg>
+                <span class="ui-row__t"><span class="ui-row__top"><b>Bob</b><time>2m</time></span><small>Sounds good!</small></span>
+              </div>
+              <div class="ui-row">
+                <svg class="ui-av" aria-hidden="true"><use href="#av-maya"/></svg>
+                <span class="ui-row__t"><span class="ui-row__top"><b>David</b><time>1h</time></span><small>Sent over the spreadsheet yet?</small></span>
+              </div>
+            </div>
+            <div class="ui-main">
+              <div class="ui-head">
+                <svg class="ui-av" aria-hidden="true"><use href="#av-alice"/></svg>
+                <span><b>Alice</b><small>Peer-to-peer &middot; Encrypted</small></span>
+              </div>
+              <div class="hm-call-bar">
+                <span class="hm-call-dot" aria-hidden="true"></span>
+                <b>Voice call</b>
+                <span class="hm-call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="hm-call-sep" aria-hidden="true">&middot;</span>
+                <time>04:19</time>
+              </div>
+              <div class="ui-thread hm-hero-thread">
+                <div class="ui-bub ui-bub--in hm-bub-img">
+                  <div class="hm-banner-img" aria-hidden="true">
+                    <svg viewBox="0 0 210 68" preserveAspectRatio="xMidYMid slice" fill="none">
+                      <defs>
+                        <linearGradient id="hmBannerBg" x1="0" y1="0" x2="210" y2="68" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-sky-a)"/>
+                          <stop offset="55%" stop-color="var(--ban-sky-b)"/>
+                          <stop offset="100%" stop-color="var(--ban-sky-c)"/>
+                        </linearGradient>
+                        <radialGradient id="hmBannerGlow" cx="162" cy="21" r="60" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-glow)" stop-opacity=".55"/>
+                          <stop offset="52%" stop-color="var(--ban-glow)" stop-opacity=".16"/>
+                          <stop offset="100%" stop-color="var(--ban-glow)" stop-opacity="0"/>
+                        </radialGradient>
+                        <radialGradient id="hmBannerHalo" cx="162" cy="21" r="14" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-orb-a)" stop-opacity=".5"/>
+                          <stop offset="60%" stop-color="var(--ban-orb-b)" stop-opacity=".14"/>
+                          <stop offset="100%" stop-color="var(--ban-orb-b)" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="hmBannerOrb" x1="162" y1="15.5" x2="162" y2="26.5" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-orb-a)"/>
+                          <stop offset="100%" stop-color="var(--ban-orb-b)"/>
+                        </linearGradient>
+                        <linearGradient id="hmBannerW1" x1="105" y1="26" x2="105" y2="68" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-w1-a)" stop-opacity=".46"/>
+                          <stop offset="100%" stop-color="var(--ban-w1-b)" stop-opacity=".18"/>
+                        </linearGradient>
+                        <linearGradient id="hmBannerW2" x1="105" y1="36" x2="105" y2="68" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-w2-a)" stop-opacity=".56"/>
+                          <stop offset="100%" stop-color="var(--ban-w2-b)" stop-opacity=".72"/>
+                        </linearGradient>
+                        <linearGradient id="hmBannerW3" x1="105" y1="48" x2="105" y2="68" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="var(--ban-w3-a)" stop-opacity=".68"/>
+                          <stop offset="100%" stop-color="var(--ban-w3-b)" stop-opacity=".86"/>
+                        </linearGradient>
+                      </defs>
+                      <rect width="210" height="68" fill="url(#hmBannerBg)"/>
+                      <rect width="210" height="68" fill="url(#hmBannerGlow)"/>
+                      <circle cx="162" cy="21" r="14" fill="url(#hmBannerHalo)"/>
+                      <circle cx="162" cy="21" r="5.5" fill="url(#hmBannerOrb)" opacity=".95"/>
+                      <path d="M -4 45 C 52 22, 132 50, 214 31 L 214 70 L -4 70 Z" fill="url(#hmBannerW1)"/>
+                      <path d="M -4 53 C 64 58, 128 33, 214 44 L 214 70 L -4 70 Z" fill="url(#hmBannerW2)"/>
+                      <path d="M -4 53 C 64 58, 128 33, 214 44" stroke="var(--ban-rim)" stroke-opacity=".42" stroke-width=".9"/>
+                      <path d="M -4 57 C 58 46, 138 62, 214 51 L 214 70 L -4 70 Z" fill="url(#hmBannerW3)"/>
+                    </svg>
+                    <span class="hm-banner-cap">banner.png &middot; 38 KB</span>
+                  </div>
+                  <p>Any thoughts on this banner?</p>
+                </div>
+                <div class="ui-bub ui-bub--out">
+                  <div class="hm-file-chip">
+                    <svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>
+                    <b>notes.md</b>
+                    <small>2.8 KB</small>
+                  </div>
+                  <p>Sure, here.<time><svg class="ic" aria-hidden="true"><use href="#i-ticks"/></svg></time></p>
+                </div>
+              </div>
+              <div class="ui-comp hm-hero-comp">
+                <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+                <svg class="ic hm-hero-comp__mic" aria-hidden="true"><use href="#i-mic"/></svg>
+                <span>Message</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="permission-slip" role="img" aria-label="Receipt: no account, no phone number, no email. Total $0.00.">
-          <div class="slip-heading"><span>ratspeak</span><span aria-hidden="true">✳&#xFE0E;</span></div>
-          <p class="slip-title">Your next<br> conversation.</p>
-          <div class="slip-answer">ENCRYPTED.</div>
-          <dl><div><dt>Account</dt><dd>None</dd></div><div><dt>Phone<span class="slip-long"> number</span></dt><dd>None</dd></div><div><dt>Email</dt><dd>None</dd></div></dl>
-          <div class="slip-total"><span>Total</span><span>$0.00</span></div>
-          <div class="barcode" aria-hidden="true"></div>
-          <p class="slip-foot">Free and open source.</p>
+
+        <div class="ui-phone">
+          <div class="ui-screen ui-screen--core">
+            <div class="ui-head ui-head--core">
+              <span class="ui-core-badge" aria-hidden="true"><svg focusable="false"><use href="#core-mark"/></svg></span>
+              <span><b>Ratspeak Core</b><small>Mesh active &middot; 4 peers</small></span>
+            </div>
+            <ul class="ui-links hm-links-meta">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Internet</b><small>On</small><i class="ui-dot" aria-hidden="true"></i></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg><b>LAN</b><small>2 peers</small><i class="ui-dot" aria-hidden="true"></i></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-ble"/></svg><b>Bluetooth</b><small>On</small><i class="ui-dot" aria-hidden="true"></i></li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg><b>Radio</b><small data-lora-freq>915 MHz</small><i class="ui-dot" aria-hidden="true"></i></li>
+            </ul>
+            <div class="ui-addr-pill">
+              <svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>
+              <span data-hero-addr>Keys on device</span>
+            </div>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
-  <section class="devices" id="devices" aria-labelledby="devices-title">
-    <div class="devices-heading">
-      <h2 id="devices-title">Pick a device.</h2>
-      <p>Start on your phone or computer. Add a LoRa radio when you want range without cell towers. <a class="inline-link" href="https://docs.ratspeak.org/">Setup guides<span aria-hidden="true">&nbsp;↗</span></a></p>
-    </div>
-    <ul class="device-lineup app-lineup" role="list" aria-label="Apps">
-      <li class="device-item device-desktop">
-        <a class="device-link" href="/download.html#desktop">
-          <span class="device-art"><svg class="device-svg" focusable="false" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="5" width="148" height="101" rx="7" fill="var(--bg-secondary)" stroke="currentColor"/><circle cx="100" cy="9.6" r="1" fill="currentColor" opacity="0.6" stroke="none"/><rect x="31.5" y="14" width="137" height="87" rx="2.5" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.8"/><rect x="35.5" y="18" width="41" height="79" rx="2" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.5"/><rect x="37.5" y="22.5" width="37" height="14" rx="2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.45"/><circle cx="43" cy="29.5" r="3.4" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="27.9" x2="69" y2="27.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="31.3" x2="64" y2="31.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="43" cy="43.5" r="3.4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="41.9" x2="64" y2="41.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="45.3" x2="61" y2="45.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="43" cy="57.5" r="3.4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="55.9" x2="69" y2="55.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="59.3" x2="58" y2="59.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="43" cy="71.5" r="3.4" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="49" y1="69.9" x2="64" y2="69.9" stroke="var(--accent)" stroke-width="0.8"/><line x1="49" y1="73.3" x2="64" y2="73.3" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><circle cx="87" cy="24.5" r="3.4" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.55"/><line x1="93" y1="23.2" x2="112" y2="23.2" stroke="var(--accent)" stroke-width="0.9"/><line x1="93" y1="26.6" x2="105" y2="26.6" stroke="var(--accent)" stroke-width="0.5" opacity="0.55"/><line x1="81" y1="32" x2="165" y2="32" stroke="var(--accent)" stroke-width="0.4" opacity="0.5"/><rect x="83" y="38" width="46" height="9" rx="4.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="83" y="50.5" width="32" height="9" rx="4.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="119" y="61" width="44" height="9" rx="4.5" fill="var(--accent)" stroke="none"/><rect x="133" y="73" width="30" height="9" rx="4.5" fill="var(--accent)" stroke="none"/><polyline points="156,86 158,88 161.6,84.4" stroke="var(--accent)" stroke-width="0.7"/><rect x="83" y="89.5" width="63" height="7" rx="3.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.5"/><circle cx="152" cy="93" r="3.6" fill="var(--accent)" stroke="none"/><path d="M150.4 93h3.2M152.3 91.5l1.5 1.5-1.5 1.5" stroke="var(--screen-ui)" stroke-width="0.65"/><path d="M12 106.5H188a2 2 0 0 1 1.9 2.6l-1.4 4.4a5 5 0 0 1-4.8 3.5H16.3a5 5 0 0 1-4.8-3.5l-1.4-4.4a2 2 0 0 1 1.9-2.6z" fill="var(--bg-secondary)" stroke="currentColor"/><path d="M86 106.5v1.2a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2v-1.2" stroke="currentColor" stroke-width="0.8" opacity="0.7"/></svg></span>
-          <span class="device-copy"><span class="device-name">Desktop</span><span class="device-platforms">macOS, Windows, Linux</span><span class="device-action">Download <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
-      <li class="device-item device-mobile">
-        <a class="device-link" href="/download.html#mobile">
-          <span class="device-art"><svg class="device-svg" focusable="false" viewBox="0 0 90 170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="78" height="162" rx="13.5" fill="var(--bg-secondary)" stroke="currentColor"/><line x1="85" y1="40" x2="85" y2="56" stroke="currentColor" stroke-width="1.8"/><line x1="5" y1="34" x2="5" y2="42" stroke="currentColor" stroke-width="1.8"/><line x1="5" y1="47" x2="5" y2="59" stroke="currentColor" stroke-width="1.8"/><rect x="10" y="8" width="70" height="154" rx="10" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.8"/><rect x="37" y="11.5" width="16" height="4.6" rx="2.3" fill="var(--accent)" stroke="none"/><line x1="15.5" y1="13.8" x2="21.5" y2="13.8" stroke="var(--accent)" stroke-width="0.9"/><rect x="67" y="12.2" width="7.5" height="3.4" rx="1" stroke="var(--accent)" stroke-width="0.6"/><path d="M16.5 26.5l-2.6 2.6 2.6 2.6" stroke="var(--accent)" stroke-width="0.9"/><circle cx="25" cy="29.1" r="4.6" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><line x1="32.5" y1="27.3" x2="49" y2="27.3" stroke="var(--accent)" stroke-width="1"/><line x1="32.5" y1="31.3" x2="44" y2="31.3" stroke="var(--accent)" stroke-width="0.55" opacity="0.6"/><line x1="10" y1="38" x2="80" y2="38" stroke="var(--accent)" stroke-width="0.45" opacity="0.5"/><rect x="14" y="45" width="42" height="11" rx="5.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="14" y="60" width="28" height="11" rx="5.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><rect x="35" y="78" width="41" height="11" rx="5.5" fill="var(--accent)" stroke="none"/><rect x="48" y="93" width="28" height="11" rx="5.5" fill="var(--accent)" stroke="none"/><polyline points="69.5,108.6 71.6,110.7 75.4,106.9" stroke="var(--accent)" stroke-width="0.8"/><rect x="14" y="141" width="49" height="11" rx="5.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><circle cx="70.5" cy="146.5" r="5.5" fill="var(--accent)" stroke="none"/><path d="M68.2 146.5h4.6M70.8 144.4l2.1 2.1-2.1 2.1" stroke="var(--screen-ui)" stroke-width="0.9"/><line x1="36" y1="157.6" x2="54" y2="157.6" stroke="var(--accent)" stroke-width="1.2"/></svg></span>
-          <span class="device-copy"><span class="device-name">Mobile</span><span class="device-platforms">Android, iOS, GrapheneOS</span><span class="device-action">Download <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
-    </ul>
-    <ul class="device-lineup handheld-lineup" role="list" aria-label="LoRa handhelds">
-      <li class="device-item device-tdeck">
-        <a class="device-link" href="/download.html#tdeck">
-          <span class="device-art"><svg class="device-svg" focusable="false" viewBox="0 0 100 174" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="92" height="168" rx="15" fill="var(--bg-secondary)" stroke="currentColor"/><line x1="41" y1="9.5" x2="59" y2="9.5" stroke="currentColor" stroke-width="1.8" opacity="0.55"/><line x1="43" y1="16.5" x2="57" y2="16.5" stroke="currentColor" stroke-width="0.9" opacity="0.4"/><rect x="12" y="22" width="76" height="68" rx="2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1"/><line x1="16" y1="26.5" x2="22" y2="26.5" stroke="var(--accent)" stroke-width="0.6"/><line x1="44" y1="26.5" x2="56" y2="26.5" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="79" y1="26.5" x2="84" y2="26.5" stroke="var(--accent)" stroke-width="0.6"/><rect x="15" y="30" width="70" height="12.5" rx="1.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/><circle cx="21.5" cy="36.25" r="3.8" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.55"/><line x1="28" y1="34.6" x2="49" y2="34.6" stroke="var(--accent)" stroke-width="0.9"/><line x1="28" y1="38.4" x2="43" y2="38.4" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><rect x="15" y="45.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="18" y1="49.75" x2="26" y2="49.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="39" y="45.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="42" y1="49.75" x2="50" y2="49.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="63" y="45.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="66" y1="49.75" x2="74" y2="49.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="15" y="55.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="18" y1="59.75" x2="26" y2="59.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="39" y="55.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="42" y1="59.75" x2="50" y2="59.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="63" y="55.5" width="22" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="66" y1="59.75" x2="74" y2="59.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="15" y="65.5" width="46" height="8.5" rx="1.2" stroke="var(--accent)" stroke-width="0.6"/><line x1="18" y1="69.75" x2="40" y2="69.75" stroke="var(--accent)" stroke-width="0.6"/><rect x="63" y="65.5" width="22" height="8.5" rx="1.2" fill="var(--accent)" stroke="none"/><line x1="12" y1="78.5" x2="88" y2="78.5" stroke="var(--accent)" stroke-width="0.4" opacity="0.5"/><line x1="15.600000000000001" y1="84" x2="23.6" y2="84" stroke="var(--accent)" stroke-width="0.9"/><line x1="30.799999999999997" y1="84" x2="38.8" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="46" y1="84" x2="54" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="61.2" y1="84" x2="69.2" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><line x1="76.4" y1="84" x2="84.4" y2="84" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/><path d="M10 101.8h9M22 99.3l2.5 2.5-2.5 2.5M26.5 99.3l2.5 2.5-2.5 2.5M31 99.3l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="0.7" opacity="0.6"/><path d="M90 101.8h-9M78 99.3l-2.5 2.5 2.5 2.5M73.5 99.3l-2.5 2.5 2.5 2.5M69 99.3l-2.5 2.5 2.5 2.5" stroke="currentColor" stroke-width="0.7" opacity="0.6"/><circle cx="50" cy="101.8" r="4.8" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.8"/><circle cx="50" cy="101.8" r="2.7" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.6"/><g fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.55"><rect x="9.75" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="112.4" width="6.88" height="8" rx="1.8"/><rect x="9.75" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="123.6" width="6.88" height="8" rx="1.8"/><rect x="9.75" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="17.93" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="42.47" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="50.65" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="58.83" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="67.01" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="134.9" width="6.88" height="8" rx="1.8"/><rect x="9.75" y="146.2" width="6.88" height="8" rx="3.4"/><rect x="17.93" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="26.11" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="34.29" y="146.2" width="31.42" height="8" rx="1.8"/><rect x="67.01" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="75.19" y="146.2" width="6.88" height="8" rx="1.8"/><rect x="83.37" y="146.2" width="6.88" height="8" rx="3.4"/></g><line x1="42" y1="161.5" x2="58" y2="161.5" stroke="currentColor" stroke-width="0.9" opacity="0.45"/></svg></span>
-          <span class="device-copy"><span class="device-name">T-Deck Plus</span><span class="device-platforms">LilyGo LoRa handheld</span><span class="device-action">Download <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
-      <li class="device-item device-cardputer">
-        <a class="device-link" href="/download.html#cardputer">
-          <span class="device-art"><svg aria-hidden="true" class="device-svg" focusable="false" viewBox="0 0 160 100" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"> <rect x="4" y="6" width="152" height="88" rx="6" fill="var(--bg-secondary)" stroke="currentColor"/> <g stroke="currentColor" stroke-width="0.6" opacity="0.55"> <line x1="10" y1="11" x2="10" y2="14"/> <line x1="12" y1="11" x2="12" y2="14"/> </g> <rect x="18" y="14" width="9" height="6" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.6"/> <circle cx="22.5" cy="26" r="2.6" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6"/> <rect x="32" y="11" width="44" height="24" rx="1.5" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1"/> <line x1="38" y1="17" x2="56" y2="17" stroke="var(--accent)" stroke-width="0.6"/> <line x1="38" y1="22" x2="50" y2="22" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/> <line x1="38" y1="27" x2="58" y2="27" stroke="var(--accent)" stroke-width="0.5" opacity="0.6"/> <g stroke="currentColor" stroke-width="0.4" opacity="0.4"> <line x1="36" y1="38" x2="44" y2="38"/> <line x1="48" y1="38" x2="58" y2="38"/> <line x1="62" y1="38" x2="70" y2="38"/> </g> <rect x="82" y="11" width="68" height="24" rx="1.5" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6" opacity="0.7"/> <g stroke="currentColor" stroke-width="0.4" opacity="0.45"> <line x1="86" y1="16" x2="100" y2="16"/> <line x1="86" y1="20" x2="108" y2="20"/> <line x1="86" y1="24" x2="96" y2="24"/> <line x1="86" y1="28" x2="104" y2="28"/> <line x1="86" y1="32" x2="98" y2="32"/> </g> <circle cx="138" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.5"/> <circle cx="138" cy="26" r="1.6" fill="none" stroke="currentColor" stroke-width="0.4" opacity="0.5"/> <g stroke="currentColor" stroke-width="0.5" fill="var(--bg-tertiary)"> <rect x="10" y="44" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/> <rect x="20" y="44" width="5.6" height="5" rx="1.2"/> <rect x="27.6" y="44" width="5.6" height="5" rx="1.2"/> <rect x="35.2" y="44" width="5.6" height="5" rx="1.2"/> <rect x="42.8" y="44" width="5.6" height="5" rx="1.2"/> <rect x="50.4" y="44" width="5.6" height="5" rx="1.2"/> <rect x="58" y="44" width="5.6" height="5" rx="1.2"/> <rect x="65.6" y="44" width="5.6" height="5" rx="1.2"/> <rect x="73.2" y="44" width="5.6" height="5" rx="1.2"/> <rect x="80.8" y="44" width="5.6" height="5" rx="1.2"/> <rect x="88.4" y="44" width="5.6" height="5" rx="1.2"/> <rect x="96" y="44" width="5.6" height="5" rx="1.2"/> <rect x="103.6" y="44" width="5.6" height="5" rx="1.2"/> <rect x="111.2" y="44" width="5.6" height="5" rx="1.2"/> <rect x="118.8" y="44" width="5.6" height="5" rx="1.2"/> <rect x="126.4" y="44" width="5.6" height="5" rx="1.2"/> <rect x="134" y="44" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/> <rect x="10" y="55.5" width="8" height="5" rx="1.2"/> <rect x="20" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="27.6" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="35.2" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="42.8" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="50.4" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="58" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="65.6" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="73.2" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="80.8" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="88.4" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="96" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="103.6" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="111.2" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="118.8" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="126.4" y="55.5" width="5.6" height="5" rx="1.2"/> <rect x="134" y="55.5" width="8" height="5" rx="1.2"/> <rect x="10" y="67" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/> <rect x="20" y="67" width="5.6" height="5" rx="1.2"/> <rect x="27.6" y="67" width="5.6" height="5" rx="1.2"/> <rect x="35.2" y="67" width="5.6" height="5" rx="1.2"/> <rect x="42.8" y="67" width="5.6" height="5" rx="1.2"/> <rect x="50.4" y="67" width="5.6" height="5" rx="1.2"/> <rect x="58" y="67" width="5.6" height="5" rx="1.2"/> <rect x="65.6" y="67" width="5.6" height="5" rx="1.2"/> <rect x="73.2" y="67" width="5.6" height="5" rx="1.2"/> <rect x="80.8" y="67" width="5.6" height="5" rx="1.2"/> <rect x="88.4" y="67" width="5.6" height="5" rx="1.2"/> <rect x="96" y="67" width="5.6" height="5" rx="1.2"/> <rect x="103.6" y="67" width="5.6" height="5" rx="1.2"/> <rect x="111.2" y="67" width="5.6" height="5" rx="1.2"/> <rect x="118.8" y="67" width="5.6" height="5" rx="1.2"/> <rect x="126.4" y="67" width="5.6" height="5" rx="1.2"/> <rect x="134" y="67" width="8" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/> <rect x="10" y="78.5" width="6.4" height="5" rx="1.2"/> <rect x="18.4" y="78.5" width="6.4" height="5" rx="1.2" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/> <rect x="26.8" y="78.5" width="6.4" height="5" rx="1.2"/> <rect x="35.2" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="42.8" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="50.4" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="58" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="65.6" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="73.2" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="80.8" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="88.4" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="96" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="103.6" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="111.2" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="118.8" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="126.4" y="78.5" width="5.6" height="5" rx="1.2"/> <rect x="134" y="78.5" width="8" height="5" rx="1.2"/> </g> </svg></span>
-          <span class="device-copy"><span class="device-name">Cardputer Adv</span><span class="device-platforms">M5Stack with Cap LoRa&#8209;1262</span><span class="device-action">Download <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
-      <li class="device-item device-tpager">
-        <a class="device-link" href="/download.html#tpager">
-          <span class="device-art"><svg class="device-svg" focusable="false" viewBox="-12 0 174 122" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <rect x="5" y="6" width="140" height="110" rx="9" fill="var(--bg-secondary)" stroke="currentColor"/> <g fill="currentColor" stroke="none" opacity="0.4"> <circle cx="12" cy="16" r="0.8"/><circle cx="16" cy="16" r="0.8"/><circle cx="20" cy="16" r="0.8"/><circle cx="24" cy="16" r="0.8"/> <circle cx="12" cy="20" r="0.8"/><circle cx="16" cy="20" r="0.8"/><circle cx="20" cy="20" r="0.8"/><circle cx="24" cy="20" r="0.8"/> <circle cx="12" cy="24" r="0.8"/><circle cx="16" cy="24" r="0.8"/><circle cx="20" cy="24" r="0.8"/><circle cx="24" cy="24" r="0.8"/> <circle cx="12" cy="28" r="0.8"/><circle cx="16" cy="28" r="0.8"/><circle cx="20" cy="28" r="0.8"/><circle cx="24" cy="28" r="0.8"/> </g> <line x1="11" y1="40" x2="26" y2="40" stroke="currentColor" stroke-width="0.5" opacity="0.45"/> <rect x="30" y="10" width="96" height="44" rx="3" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="1"/> <g fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"> <rect x="41" y="16" width="20" height="17" rx="2"/> <rect x="67" y="16" width="20" height="17" rx="2"/> <rect x="93" y="16" width="20" height="17" rx="2"/> </g> <g fill="none" stroke="var(--accent)" stroke-width="0.6" opacity="0.7"> <circle cx="51" cy="24.5" r="1.8"/> <circle cx="77" cy="24.5" r="1.8"/> <circle cx="103" cy="24.5" r="1.8"/> </g> <rect x="46" y="40" width="64" height="7" rx="3.5" fill="var(--screen-ui)" stroke="var(--accent)" stroke-width="0.6"/> <line x1="58" y1="43.5" x2="98" y2="43.5" stroke="var(--accent)" stroke-width="0.6" opacity="0.6"/> <rect x="131" y="18" width="6" height="20" rx="3" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6"/> <g stroke="currentColor" stroke-width="0.5" opacity="0.5"> <line x1="132.5" y1="25" x2="135.5" y2="25"/> <line x1="132.5" y1="28" x2="135.5" y2="28"/> <line x1="132.5" y1="31" x2="135.5" y2="31"/> </g> <rect x="130" y="44" width="9" height="8" rx="2" fill="var(--bg-tertiary)" stroke="currentColor" stroke-width="0.6"/> <path d="M136 48 l-3 0 M134.5 46.5 l-1.5 1.5 l1.5 1.5" stroke="currentColor" stroke-width="0.6" opacity="0.7"/> <g stroke="currentColor" stroke-width="0.5" fill="var(--bg-tertiary)"> <rect x="11" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="24" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="37" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="50" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="63" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="76" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="89" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="102" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="61" width="9.4" height="7.5" rx="2.6"/><rect x="128" y="61" width="9.4" height="7.5" rx="2.6"/> <rect x="11" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="24" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="37" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="50" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="63" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="76" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="89" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="102" y="73.5" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="73.5" width="9.4" height="7.5" rx="2.6"/> <rect x="24" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="37" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="50" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="63" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="76" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="89" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="102" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="86" width="9.4" height="7.5" rx="2.6"/><rect x="128" y="86" width="9.4" height="7.5" rx="2.6"/> <rect x="24" y="98.5" width="9.4" height="7.5" rx="2.6"/><rect x="115" y="98.5" width="9.4" height="7.5" rx="2.6"/> </g> <g stroke="var(--accent)" stroke-width="0.5" fill="var(--accent-light)"> <rect x="128" y="73.5" width="9.4" height="7.5" rx="2.6"/> <rect x="11" y="86" width="9.4" height="7.5" rx="2.6"/> <rect x="11" y="98.5" width="9.4" height="7.5" rx="2.6"/> <rect x="128" y="98.5" width="9.4" height="7.5" rx="2.6"/> </g> <rect x="37" y="98.5" width="74.4" height="7.5" rx="3.7" fill="var(--accent-light)" stroke="var(--accent)" stroke-width="0.5"/> </svg></span>
-          <span class="device-copy"><span class="device-name">T-Pager</span><span class="device-platforms">LilyGo LoRa pager</span><span class="device-action">Download <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
-      <li class="device-item device-m9">
-        <a class="device-link" href="/download.html#m9">
-          <span class="device-art"><svg class="device-svg" focusable="false" viewBox="0 0 82 136" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/devices/thinknode-m9.svg#thinknode-m9"/></svg></span>
-          <span class="device-copy"><span class="device-name">ThinkNode M9</span><span class="device-platforms">Elecrow LoRa handheld</span><span class="device-action">Download <span aria-hidden="true">→</span></span></span>
-        </a>
-      </li>
-    </ul>
-  </section>
-  <section class="mesh band" id="mesh" aria-labelledby="mesh-title">
-    <h2 id="mesh-title" class="sr-only">No internet? Still talking.</h2>
-    <p class="mesh-lead">Most days, Ratspeak runs over the internet, like any app. <b>Now take things away.</b></p>
-    <ol class="mesh-list" role="list">
-      <li class="mesh-row"><p class="mesh-word"><span class="sr-only">No internet.</span><s aria-hidden="true">Internet.</s></p><p class="mesh-note"><b>Same Wi-Fi.</b> Devices on one Wi-Fi or LAN still find each other.</p></li>
-      <li class="mesh-row"><p class="mesh-word"><span class="sr-only">No Wi-Fi.</span><s aria-hidden="true">Wi-Fi.</s></p><p class="mesh-note"><b>Bluetooth.</b> Phones in the same room talk directly.</p></li>
-      <li class="mesh-row"><p class="mesh-word"><span class="sr-only">Not in the same room.</span><s aria-hidden="true">Same room.</s></p><p class="mesh-note"><b>LoRa radio.</b> Long range with no towers or internet. Needs a LoRa radio or one of the handhelds above.</p></li>
-      <li class="mesh-row"><p class="mesh-word"><span class="sr-only">No central server.</span><s aria-hidden="true">Central server.</s></p><p class="mesh-note"><b>Devices relay for each other.</b> One message can hop across all of the above.</p></li>
-      <li class="mesh-row mesh-end"><p class="mesh-word" aria-hidden="true">Still talking.</p><p class="mesh-note"><a class="band-link" href="#play"><span class="band-link-label">See what a relay sees</span><span aria-hidden="true">&nbsp;↓</span></a></p></li>
-    </ol>
-  </section>
-  <section class="manifesto" id="idea" aria-labelledby="manifesto-title">
-    <div class="manifesto-copy">
-      <h2 id="manifesto-title">No sign-up.</h2>
-      <p>Ratspeak makes your address on your device. People reach you with it, and it says nothing about who you are.</p>
-    </div>
-    <div class="tag-wrap">
-      <figure class="key-tag">
-        <div class="tag-head" aria-hidden="true"><svg focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>ratspeak</div>
-        <div class="tag-body">
-          <span class="tag-face" aria-hidden="true"></span>
-          <div><p class="tag-label">Your address<button class="tag-new" type="button" aria-label="New address" title="New address"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66M17.66 2.6v3.74h-3.74"/></svg></button></p><p class="tag-addr">Made on your device</p></div>
+
+  <main>
+    <!-- 01 · HOW RETICULUM WORKS (Interactive Visual Explainer) -->
+    <section class="hm-section hm-ret-sec" id="reticulum" aria-labelledby="ret-title">
+      <div class="hm-wrap">
+        <div class="hm-head">
+          <h2 id="ret-title">How it works.</h2>
+          <p>Ratspeak runs on our Rust implementation of Reticulum, a distributed mesh network that uses cryptography instead of cloud servers.</p>
         </div>
-        <figcaption class="tag-foot"></figcaption>
-      </figure>
-      <p class="sr-only tag-status" aria-live="polite"></p>
-    </div>
-    <div class="find">
-      <h3 class="find-title">So how do people find you?</h3>
-      <ul class="find-list" role="list">
-        <li><b>Join a public network.</b> Pick a public server in the app. People there show up under Peers, and every message stays end-to-end encrypted.</li>
-        <li><b>Add friends.</b> Scan their contact card QR in person, or paste the address they send you.</li>
-        <li><b>Meet people nearby.</b> Turn on Local network or Bluetooth and people close by show up too, no internet needed.</li>
-      </ul>
-      <a class="band-link" href="https://docs.ratspeak.org/docs/getting-started/your-first-session"><span class="band-link-label">Your first session</span><span aria-hidden="true">&nbsp;↗</span></a>
-    </div>
-  </section>
-  <section class="playground" id="play" aria-labelledby="play-title">
-    <div class="play-head">
-      <h2 id="play-title">Only Alice<br class="br-narrow"> can read it.</h2>
-    </div>
-    <p class="demo-unsupported" id="demo-unsupported" hidden>This demo needs a recent browser. Current Chrome, Edge, Firefox, and Safari all work.</p>
-    <div class="demo play-grid" id="demo">
-      <div class="phone phone-you">
-        <p class="phone-label">Your phone</p>
-        <div class="handset">
-          <div class="chat" id="chat-you" role="group" aria-label="Your phone, chatting with Alice">
-            <div class="status-bar" aria-hidden="true"><span class="status-time">9:41</span><span class="island"></span><span class="status-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect class="batt" x=".75" y=".75" width="22.5" height="10.5" rx="3"/><rect x="2.75" y="2.75" width="15" height="6.5" rx="1.5"/><path d="M25 4.2v3.6a2 2 0 0 0 0-3.6z"/></svg></span></div>
-            <div class="chat-head"><span class="chat-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="avatar" data-avatar="alice"></span><span class="chat-who"><b>Alice</b><span class="chat-addr" data-addr="alice"></span></span></div>
-            <div class="chat-log" role="log" aria-live="off"></div>
-            <div class="reply-row" hidden></div>
-            <p class="composer-note" hidden></p>
-            <form class="composer"><label class="sr-only" for="say-you">Message Alice</label><input id="say-you" maxlength="200" autocomplete="off" placeholder="Message Alice"><button type="submit" aria-label="Send to Alice" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
-            <span class="home-bar" aria-hidden="true"></span>
+
+        <!-- Interactive Cut-a-Link Routing Visualizer (with wire-chewing rat!) -->
+        <div class="hm-ret-card" data-reticulum>
+          <div class="hm-ret-top">
+            <div class="hm-ret-status" aria-live="polite">
+              <span class="hm-ret-dot" aria-hidden="true"></span>
+              <strong id="retBadge">Routing via Internet</strong>
+              <span class="hm-ret-sep" aria-hidden="true">&middot;</span>
+              <span class="hm-ret-explain" id="retExplain">Connects to the mesh over your existing internet connection.</span>
+            </div>
+            <div class="hm-ret-top__right">
+              <button type="button" class="hm-ret-reset" id="retReset" hidden>
+                <svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>
+                <span>Restore</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hm-ret-stage" aria-label="Interactive Reticulum routing diagram showing four parallel paths between You and Alice: Internet, Local Wi-Fi, Bluetooth, and LoRa radio.">
+            <p class="hm-ret-mob-intro"><svg class="ic" aria-hidden="true"><use href="#i-cut"/></svg>Cut a link to watch it reroute.</p>
+            <div class="hm-ret-node hm-ret-node--left">
+              <button type="button" class="hm-node-refresh" id="hmIdRefresh" aria-label="Generate a new address" title="Generate a new address">
+                <svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>
+              </button>
+              <span class="hm-ret-av" data-avatar="you"></span>
+              <b>You</b>
+              <code data-addr="you">Your key</code>
+            </div>
+
+            <div class="hm-ret-bridge" id="retBridge" aria-hidden="true">
+              <svg class="hm-ret-bridge-svg" viewBox="0 0 44 22" fill="none" focusable="false">
+                <defs>
+                  <radialGradient id="retGlowOut" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--ac)" stop-opacity="1"/>
+                    <stop offset="48%" stop-color="var(--ac)" stop-opacity=".42"/>
+                    <stop offset="100%" stop-color="var(--ac)" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="retGlowIn" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--ret-in)" stop-opacity="1"/>
+                    <stop offset="48%" stop-color="var(--ret-in)" stop-opacity=".42"/>
+                    <stop offset="100%" stop-color="var(--ret-in)" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <g class="hm-ret-blane hm-ret-blane--out">
+                  <path d="M 3 6.5 H 40.2 M 36.4 3.2 L 40.5 6.5 L 36.4 9.8"/>
+                </g>
+                <g class="hm-ret-blane hm-ret-blane--in">
+                  <path d="M 41 15.5 H 3.8 M 7.6 12.2 L 3.5 15.5 L 7.6 18.8"/>
+                </g>
+                <g id="retBridgePulses"></g>
+              </svg>
+            </div>
+
+            <div class="hm-ret-paths">
+              <svg class="hm-ret-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
+                <path class="hm-ret-path" data-path="internet" d="M 0 110 C 90 110, 120 26, 200 26 L 400 26 C 480 26, 510 110, 600 110"/>
+                <path class="hm-ret-path" data-path="wifi" d="M 0 110 C 100 110, 130 82, 200 82 L 400 82 C 470 82, 500 110, 600 110"/>
+                <path class="hm-ret-path" data-path="ble" d="M 0 110 C 100 110, 130 138, 200 138 L 400 138 C 470 138, 500 110, 600 110"/>
+                <path class="hm-ret-path" data-path="lora" d="M 0 110 C 90 110, 120 194, 200 194 L 400 194 C 480 194, 510 110, 600 110"/>
+                <g class="hm-ret-pulses" id="retPulses"></g>
+              </svg>
+              <!-- 1:1 un-stretched pixel-accurate stage for the articulated wire-chewing rat & sparks -->
+              <div class="hm-rat-stage" id="retRatStage" aria-hidden="true">
+                <svg class="hm-rat-sparks-svg" id="retSparksSvg" focusable="false"></svg>
+                <div class="hm-rat-actor" id="retRat">
+                  <svg viewBox="-30 -18 58 30" fill="none" focusable="false">
+                    <g id="retRatFlip">
+                      <path id="retRatTail" class="hm-rat-tail" d="M -10 2 Q -18 4 -26 -1"/>
+                      <g id="retRatTorso">
+                        <path id="retRatLegB" class="hm-rat-leg" d="M -7 3 L -9.5 8.5 L -6.5 8.8"/>
+                        <path id="retRatLegF" class="hm-rat-leg" d="M 4 3 L 6.5 8.5 L 9.2 8.2"/>
+                        <path class="hm-rat-fill" d="M -12 3.2 C -13.2 -5.5, -4.5 -9.8, 5.2 -7.2 C 9.4 -6, 11.2 -2.2, 10.2 3.2 C 6 4.4, -5.2 4.4, -12 3.2 Z"/>
+                        <path class="hm-rat-sheen" d="M -8 -2.5 C -4 -6.6, 2.5 -7.2, 6.2 -5.2"/>
+                        <g id="retRatHead" transform="translate(6.5 -2.8)">
+                          <circle class="hm-rat-ear" cx="1" cy="-6.2" r="3.7"/>
+                          <circle class="hm-rat-ear-in" cx="1.2" cy="-6" r="1.8"/>
+                          <path class="hm-rat-fill" d="M -1.5 -4.2 C 3.8 -5.8, 10.8 -3.4, 14.8 .7 C 11.8 3.6, 5.4 4.2, -.5 2.8 Z"/>
+                          <circle class="hm-rat-eye" cx="7.4" cy="-1.5" r="1.4"/>
+                          <circle class="hm-rat-gleam" cx="7.8" cy="-1.9" r=".48"/>
+                          <circle class="hm-rat-nose" cx="14.9" cy=".6" r="1.35"/>
+                          <path class="hm-rat-whisker" d="M 11.2 1.7 L 16.8 .2 M 11 2.6 L 16.4 3.2"/>
+                        </g>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+              <div class="hm-ret-hops">
+                <button type="button" class="hm-hop is-active" data-hop="internet" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>
+                  <span>Internet</span>
+                  <span class="hm-hop__tail">
+                    <small>Community nodes</small>
+                    <em class="hm-hop__act" aria-hidden="true"><svg class="ic"><use href="#i-cut"/></svg><i>Cut</i></em>
+                  </span>
+                </button>
+                <button type="button" class="hm-hop" data-hop="wifi" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg>
+                  <span>Local Wi&#8209;Fi</span>
+                  <span class="hm-hop__tail">
+                    <small>Direct LAN</small>
+                    <em class="hm-hop__act" aria-hidden="true"><svg class="ic"><use href="#i-cut"/></svg><i>Cut</i></em>
+                  </span>
+                </button>
+                <button type="button" class="hm-hop" data-hop="ble" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="#i-ble"/></svg>
+                  <span>Bluetooth</span>
+                  <span class="hm-hop__tail">
+                    <small>Nearby P2P</small>
+                    <em class="hm-hop__act" aria-hidden="true"><svg class="ic"><use href="#i-cut"/></svg><i>Cut</i></em>
+                  </span>
+                </button>
+                <button type="button" class="hm-hop" data-hop="lora" aria-pressed="true">
+                  <svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>
+                  <span>LoRa Radio</span>
+                  <span class="hm-hop__tail">
+                    <small>Long range</small>
+                    <em class="hm-hop__act" aria-hidden="true"><svg class="ic"><use href="#i-cut"/></svg><i>Cut</i></em>
+                  </span>
+                </button>
+              </div>
+              <div class="hm-ret-note" id="retOfflineNote" hidden role="status" aria-live="polite">
+                <span class="hm-ret-note__stamp">Disconnected</span>
+                <p>Syncs automatically when a path returns.</p>
+                <button type="button" class="hm-ret-note__btn" id="retNoteRestore">
+                  <svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg>
+                  <span>Restore</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hm-ret-node hm-ret-node--right">
+              <span class="hm-ret-av" data-avatar="alice"></span>
+              <b>Alice</b>
+              <code data-addr="alice">Her key</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 concise visual pillars -->
+        <div class="hm-pillars">
+          <article class="hm-bcard">
+            <div class="hm-well hm-mesh-well" aria-hidden="true">
+              <svg class="hm-mesh-svg" viewBox="0 0 320 122" fill="none">
+                <g class="hm-mesh-edges">
+                  <path d="M40 61 L112 28 L206 34 L280 61"/>
+                  <path d="M40 61 L116 95 L204 91 L280 61"/>
+                  <path d="M112 28 L160 61 L206 34"/>
+                  <path d="M116 95 L160 61 L204 91"/>
+                  <path d="M112 28 L116 95"/>
+                  <path d="M206 34 L204 91"/>
+                </g>
+                <path class="hm-mesh-active" d="M40 61 L112 28 L160 61 L204 91 L280 61"/>
+                <g class="hm-mesh-peers">
+                  <circle cx="112" cy="28" r="5.5" class="is-hop"/>
+                  <circle cx="160" cy="61" r="5.5" class="is-hop"/>
+                  <circle cx="204" cy="91" r="5.5" class="is-hop"/>
+                  <circle cx="206" cy="34" r="4"/>
+                  <circle cx="116" cy="95" r="4"/>
+                </g>
+                <g transform="translate(160 61)">
+                  <circle r="13" class="hm-mesh-lock-bg"/>
+                  <rect x="-4.5" y="-1" width="9" height="6.8" rx="1.6" class="hm-mesh-lock-ic"/>
+                  <path d="M-2.6 -1 V-3.2 a2.6 2.6 0 0 1 5.2 0 V-1" class="hm-mesh-lock-ic"/>
+                </g>
+                <g transform="translate(40 61)">
+                  <circle r="18" class="hm-mesh-end"/>
+                  <text y="4" text-anchor="middle" class="hm-mesh-lbl">You</text>
+                </g>
+                <g transform="translate(280 61)">
+                  <circle r="18" class="hm-mesh-end"/>
+                  <text y="4" text-anchor="middle" class="hm-mesh-lbl">Alice</text>
+                </g>
+              </svg>
+              <div class="hm-mesh-caps">
+                <span>Peer-to-peer mesh</span>
+                <span>No cloud server</span>
+              </div>
+            </div>
+            <h3>End-to-end encrypted</h3>
+            <p>Peers relay packets without seeing who sent them or knowing what’s inside.</p>
+          </article>
+
+          <article class="hm-bcard">
+            <div class="hm-well hm-pkt-well" aria-hidden="true">
+              <div class="hm-pkt-bar">
+                <span class="hm-pkt-hdr"><b>19 B</b><small>Route</small></span>
+                <span class="hm-pkt-body"><b>481 B</b><small>Encrypted payload + signature</small></span>
+              </div>
+              <div class="hm-pkt-scale">
+                <span>500 B base packet</span>
+                <span>LoRa radio &harr; Fiber</span>
+              </div>
+            </div>
+            <h3>Built for any transport</h3>
+            <p>Compact base packets scale from low-power radio up to fiber.</p>
+          </article>
+
+          <article class="hm-bcard">
+            <div class="hm-well hm-id-well">
+              <div class="hm-id-card" id="hmIdCard">
+                <span class="hm-id-face" id="hmIdFace" aria-hidden="true"></span>
+                <div class="hm-id-meta">
+                  <span class="hm-id-name"><b>Bob</b> <em>(You)</em></span>
+                  <code class="hm-id-addr" id="hmIdAddr">Generated locally</code>
+                </div>
+              </div>
+              <p class="sr-only" id="hmIdStatus" aria-live="polite"></p>
+            </div>
+            <h3>Own your identity</h3>
+            <p>No sign-up, phone number, or DNS, just an address that works for everything.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · THE LAYERED STACK -->
+    <section class="hm-section hm-rail-sec" id="stack" aria-labelledby="stack-title">
+      <div class="hm-wrap">
+        <div class="hm-head">
+          <h2 id="stack-title">An entire ecosystem.</h2>
+          <p>Ratspeak Core handles the entire network, while every app plugs into it.</p>
+        </div>
+
+        <div class="hm-showcase" data-showcase>
+          <div class="hm-rail-col">
+            <div class="hm-rail" role="tablist" aria-label="Ratspeak ecosystem layers" aria-orientation="vertical">
+              <button type="button" class="hm-rail-item is-active" id="tab-core" role="tab" aria-selected="true" aria-controls="panel-core" tabindex="0" data-view="core">
+                <span class="hm-rail-item__ic hm-rail-item__ic--mark" aria-hidden="true"><svg focusable="false"><use href="#core-mark"/></svg></span>
+                <span class="hm-rail-item__head"><span class="hm-rail-item__title">Ratspeak Core</span></span>
+                <span class="hm-rail-item__short" aria-hidden="true">Core</span>
+                <span class="hm-rail-item__body"><span class="hm-rail-item__clip"><span class="hm-rail-item__desc">Holds your address and runs internet, Wi&#8209;Fi, Bluetooth, and LoRa in the background.</span></span></span>
+              </button>
+              <button type="button" class="hm-rail-item" id="tab-comms" role="tab" aria-selected="false" aria-controls="panel-comms" tabindex="-1" data-view="comms">
+                <span class="hm-rail-item__ic hm-rail-item__ic--mark" aria-hidden="true"><svg focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>
+                <span class="hm-rail-item__head"><span class="hm-rail-item__title">Ratspeak Messenger</span></span>
+                <span class="hm-rail-item__short" aria-hidden="true">Messenger</span>
+                <span class="hm-rail-item__body"><span class="hm-rail-item__clip"><span class="hm-rail-item__desc">Direct chats, files, Offline Inbox, community Channels, Paper QR, and Chess.</span></span></span>
+              </button>
+              <button type="button" class="hm-rail-item" id="tab-browser" role="tab" aria-selected="false" aria-controls="panel-browser" tabindex="-1" data-view="browser">
+                <span class="hm-rail-item__ic hm-rail-item__ic--mark" aria-hidden="true"><svg focusable="false"><use href="#browser-mark"/></svg></span>
+                <span class="hm-rail-item__head"><span class="hm-rail-item__title">Ratspeak Browser</span><span class="hm-layer-tag">Soon</span></span>
+                <span class="hm-rail-item__short" aria-hidden="true">Browser</span>
+                <span class="hm-rail-item__body"><span class="hm-rail-item__clip"><span class="hm-rail-item__desc">Browse lightweight .mu mesh pages directly over Reticulum, with no DNS or central servers.</span></span></span>
+              </button>
+              <button type="button" class="hm-rail-item" id="tab-apps" role="tab" aria-selected="false" aria-controls="panel-apps" tabindex="-1" data-view="apps">
+                <span class="hm-rail-item__ic" aria-hidden="true"><svg class="ic" focusable="false"><use href="#i-code"/></svg></span>
+                <span class="hm-rail-item__head"><span class="hm-rail-item__title">Ratspeak SDK</span><span class="hm-layer-tag">Soon</span></span>
+                <span class="hm-rail-item__short" aria-hidden="true">SDK</span>
+                <span class="hm-rail-item__body"><span class="hm-rail-item__clip"><span class="hm-rail-item__desc">Build apps, agent harnesses, and mesh tools on Ratspeak Core, with identity and encryption handled for you.</span></span></span>
+              </button>
+            </div>
+            <div class="hm-rail-links">
+              <a class="hm-oss-link" href="https://github.com/ratspeak" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="hm-oss-link" href="https://docs.ratspeak.org/docs/developers/overview">Docs <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <div class="hm-viewport">
+            <div class="hm-stage">
+              <!-- Layer 1: Ratspeak Core -->
+              <div class="hm-panel is-active" id="panel-core" role="tabpanel" aria-labelledby="tab-core" data-panel="core">
+                <div class="hm-media hm-media--core" role="img" aria-label="Ratspeak Core running on your device, managing Internet, Local Wi-Fi, Bluetooth, and LoRa interfaces.">
+                  <div class="hm-pc"></div>
+                  <div class="hm-pc__face">
+                    <i class="hm-pc__vent"></i>
+                    <span class="hm-pc__chip"><svg focusable="false" aria-hidden="true"><use href="#core-mark"/></svg></span>
+                    <span class="hm-pc__mark">Ratspeak Core v1.0.3</span>
+                  </div>
+                  <div class="ui-win ui-win--core">
+                    <div class="ui-bar"><i></i><i></i><i></i></div>
+                    <div class="ui-body">
+                      <div class="ui-main">
+                        <div class="ui-head ui-head--core">
+                          <span class="ui-core-badge" aria-hidden="true"><svg focusable="false"><use href="#core-mark"/></svg></span>
+                          <span><b>Ratspeak Core</b><small>Running &middot; 4 interfaces</small></span>
+                        </div>
+                        <div class="ui-core-body">
+                          <div class="ui-core-sec">
+                            <span class="ui-core-lbl">Interfaces</span>
+                            <div class="ui-core-group">
+                              <div class="ui-core-row"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><b>Internet</b><span class="ui-core-meta">2 community nodes</span><em class="is-live">18 ms</em></div>
+                              <div class="ui-core-row"><svg class="ic" aria-hidden="true"><use href="#i-wifi"/></svg><b>LAN</b><span class="ui-core-meta">Local peers</span><em class="is-live">3 nearby</em></div>
+                              <div class="ui-core-row"><svg class="ic" aria-hidden="true"><use href="#i-ble"/></svg><b>Bluetooth</b><span class="ui-core-meta">Direct mesh</span><em class="is-live">On</em></div>
+                              <div class="ui-core-row"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg><b>Radio (RNode)</b><span class="ui-core-meta"><span data-lora-freq>915 MHz</span></span><em>Ready</em></div>
+                            </div>
+                          </div>
+                          <div class="ui-core-sec">
+                            <span class="ui-core-lbl">Shared on this device</span>
+                            <div class="ui-core-group">
+                              <div class="ui-core-row"><b>Connected apps</b><em class="is-val">Messenger &amp; Browser</em></div>
+                              <div class="ui-core-row"><b>Hosting</b><em>Offline Inbox &middot; Server</em></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 2: Ratspeak Messenger -->
+              <div class="hm-panel" id="panel-comms" role="tabpanel" aria-labelledby="tab-comms" data-panel="comms" aria-hidden="true" inert>
+                <div class="hm-media hm-media--comms" role="img" aria-label="An encrypted direct message with a PDF attachment, open on desktop and phone.">
+                  <div class="ui-win">
+                    <div class="ui-bar"><i></i><i></i><i></i></div>
+                    <div class="ui-body">
+                      <div class="ui-rail">
+                        <svg class="ui-logo" aria-hidden="true"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+                        <span class="ui-nav"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg></span>
+                        <span class="ui-nav is-on"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+                        <span class="ui-nav"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg></span>
+                        <span class="ui-nav"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span>
+                      </div>
+                      <div class="ui-list">
+                        <div class="ui-list__h">Messages</div>
+                        <div class="ui-row is-on"><svg class="ui-av" aria-hidden="true"><use href="#av-sam"/></svg><span class="ui-row__t"><span class="ui-row__top"><b>Sam</b><time>1m</time></span><small>See you at 7!</small></span></div>
+                        <div class="ui-row"><span class="ui-ch" aria-hidden="true">#</span><span class="ui-row__t"><b>Weekend Trip</b><small>#planning</small></span></div>
+                        <div class="ui-row"><svg class="ui-av" aria-hidden="true"><use href="#av-maya"/></svg><span class="ui-row__t"><span class="ui-row__top"><b>Claire</b><time>18m</time></span><small>Thanks for sending those over</small></span></div>
+                        <div class="ui-row"><svg class="ui-av" aria-hidden="true"><use href="#av-tomas"/></svg><span class="ui-row__t"><span class="ui-row__top"><b>Alex</b><time>2h</time></span><small>Still on for Thursday?</small></span></div>
+                      </div>
+                      <div class="ui-main">
+                        <div class="ui-head"><svg class="ui-av" aria-hidden="true"><use href="#av-sam"/></svg><span><b>Sam</b><small>Peer-to-peer &middot; Encrypted</small></span></div>
+                        <div class="ui-thread">
+                          <div class="ui-bub ui-bub--in">
+                            <span class="ui-file"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>trip-plan.pdf</b><small>142 KB</small></span></span>
+                            <p>Updated the schedule for Friday.<time>4:12</time></p>
+                          </div>
+                          <div class="ui-bub ui-bub--out"><p>Looks great, saved it.<time>4:13<svg class="ic" aria-hidden="true"><use href="#i-ticks"/></svg></time></p></div>
+                          <div class="ui-bub ui-bub--in"><p>See you at 7!<time>4:14</time></p></div>
+                        </div>
+                        <div class="ui-comp"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Message</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ui-phone">
+                    <div class="ui-screen">
+                      <div class="ui-head"><svg class="ui-av" aria-hidden="true"><use href="#av-alice"/></svg><span><b>Alice</b><small>Peer-to-peer &middot; Encrypted</small></span></div>
+                      <div class="ui-thread">
+                        <div class="ui-bub ui-bub--out">
+                          <span class="ui-file"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>trip-plan.pdf</b><small>142 KB</small></span></span>
+                          <p>Updated the schedule for Friday.<time>4:12<svg class="ic" aria-hidden="true"><use href="#i-ticks"/></svg></time></p>
+                        </div>
+                        <div class="ui-bub ui-bub--in"><p>Looks great, saved it.<time>4:13</time></p></div>
+                        <div class="ui-bub ui-bub--out"><p>See you at 7!<time>4:14<svg class="ic" aria-hidden="true"><use href="#i-ticks"/></svg></time></p></div>
+                      </div>
+                      <div class="ui-comp"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Message</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 3: Ratspeak Browser -->
+              <div class="hm-panel" id="panel-browser" role="tabpanel" aria-labelledby="tab-browser" data-panel="browser" aria-hidden="true" inert>
+                <div class="hm-media hm-media--apps" role="img" aria-label="Ratspeak Browser displaying a decentralized Mesh Forum board alongside its lightweight plain-text boards.mu Micron source.">
+                  <div class="ui-win ui-win--browser">
+                    <div class="ui-bar">
+                      <i></i><i></i><i></i>
+                      <span class="ui-url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>7f3a8c…c409:/page/boards.mu</span>
+                      <span class="ui-url-meta">2.1 KB · .mu</span>
+                    </div>
+                    <div class="ui-mu-wrap">
+                      <aside class="ui-mu-nav" aria-hidden="true">
+                        <span class="ui-mu-nav__h">Boards</span>
+                        <ul>
+                          <li class="is-on">General</li>
+                          <li>Radio &amp; RF</li>
+                          <li>Field Notes</li>
+                          <li>Software</li>
+                        </ul>
+                        <span class="ui-mu-nav__foot">Reading view</span>
+                      </aside>
+                      <div class="ui-mu-doc">
+                        <div class="ui-mu-head">
+                          <b>Mesh Forum</b>
+                          <small>General &middot; No central server</small>
+                        </div>
+                        <div class="ui-mu-tabs">
+                          <span class="is-on">Active</span>
+                          <span>Recent</span>
+                          <span>Guides</span>
+                        </div>
+                        <div class="ui-mu-threads">
+                          <div class="ui-mu-thread">
+                            <span class="ui-mu-thread__t"><em class="ui-mu-tag">Pinned</em><b>Best solar enclosure for winter repeaters?</b></span>
+                            <small>maya &middot; 12m ago &middot; <em>18 replies</em></small>
+                          </div>
+                          <div class="ui-mu-thread">
+                            <span class="ui-mu-thread__t"><b>Range test: 42 km across the bay on 50 mW</b></span>
+                            <small>sam &middot; 2h ago &middot; <em>9 replies</em></small>
+                          </div>
+                          <div class="ui-mu-thread">
+                            <span class="ui-mu-thread__t"><b>Publishing your first .mu site from a Pi</b></span>
+                            <small>tomas &middot; 6h ago &middot; <em>14 replies</em></small>
+                          </div>
+                          <div class="ui-mu-thread">
+                            <span class="ui-mu-thread__t"><b>Weekend net check-in thread</b></span>
+                            <small>alice &middot; 1d ago &middot; <em>6 replies</em></small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ui-term">
+                    <div class="ui-term__bar">
+                      <span class="ui-term__dot" aria-hidden="true"></span>
+                      <b>boards.mu</b>
+                      <small>Micron source</small>
+                    </div>
+                    <div class="ui-term__body">
+                      <div><em class="is-cmd">&gt;</em>Mesh Forum</div>
+                      <div><em class="is-tag">&gt;&gt;</em>General</div>
+                      <div><em class="is-ok">`[</em>Solar enclosure...<em class="is-ok">`:t18.mu]</em></div>
+                      <div><em class="is-ok">`[</em>Range test: 42 km<em class="is-ok">`:t09.mu]</em></div>
+                    </div>
+                    <div class="ui-term__foot">
+                      <span>No DNS &middot; No JS</span>
+                      <small>Self-hosted</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Layer 4: Open Platform (Multi-Machine Agent Harness + Core SDK) -->
+              <div class="hm-panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" data-panel="apps" aria-hidden="true" inert>
+                <div class="hm-media hm-media--build" role="img" aria-label="A multi-machine agent harness controlling agents on Mac Studio, Linux Box, and Home Pi over Ratspeak Core, alongside a 4-line Python SDK snippet.">
+                  <div class="ui-win ui-win--agent">
+                    <div class="ui-bar">
+                      <i></i><i></i><i></i>
+                      <span class="ui-ag-title">Agent Harness</span>
+                    </div>
+                    <div class="ui-ag-wrap">
+                      <aside class="ui-ag-side" aria-hidden="true">
+                        <span class="ui-ag-side__h">Machines</span>
+                        <ul>
+                          <li class="is-on">
+                            <span><b>Mac Studio</b><small>Ready</small></span>
+                            <i class="ui-ag-dot is-ok"></i>
+                          </li>
+                          <li>
+                            <span><b>Linux Box</b><small>Building&hellip;</small></span>
+                            <i class="ui-ag-dot is-run"></i>
+                          </li>
+                          <li>
+                            <span><b>Home Pi</b><small>Idle</small></span>
+                            <i class="ui-ag-dot is-idle"></i>
+                          </li>
+                        </ul>
+                        <span class="ui-ag-side__foot">Connected via Core</span>
+                      </aside>
+
+                      <div class="ui-ag-main">
+                        <div class="ui-ag-head">
+                          <div>
+                            <b>Mac Studio</b>
+                            <small>~/project &middot; Direct link</small>
+                          </div>
+                          <span class="ui-ag-state">Connected</span>
+                        </div>
+
+                        <div class="ui-ag-session">
+                          <div class="ui-ag-prompt">Run the tests and fix the broken import.</div>
+                          <div class="ui-ag-tools">
+                            <div><em class="ui-ag-ok">&#10003;</em> Fixed import in <code>src/routes.ts</code></div>
+                            <div><em class="ui-ag-ok">&#10003;</em> 24 tests passed (1.2s)</div>
+                          </div>
+                          <p class="ui-ag-reply">Fixed. Ready whenever you want to push.</p>
+                          <div class="ui-ag-actions" aria-hidden="true">
+                            <span class="ui-ag-btn is-primary">Push it</span>
+                            <span class="ui-ag-btn">Not yet</span>
+                          </div>
+                        </div>
+
+                        <div class="ui-ag-input" aria-hidden="true">Ask Mac Studio&hellip;</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="ui-ipc">
+                    <div class="ui-ipc__bar">
+                      <span class="ui-term__dot" aria-hidden="true"></span>
+                      <b>harness.py</b>
+                      <small>Core SDK</small>
+                    </div>
+                    <div class="ui-ipc__body">
+                      <div>core = ratspeak.<span class="c-fn">connect</span>()</div>
+                      <div>mac = core.<span class="c-fn">machine</span>(<span class="c-str">&quot;mac-studio&quot;</span>)</div>
+                      <div>mac.<span class="c-fn">ask</span>(<span class="c-str">&quot;Run tests and fix imports&quot;</span>)</div>
+                      <div><span class="c-kw">print</span>(mac.<span class="c-fn">reply</span>())</div>
+                    </div>
+                    <div class="ui-ipc__foot">
+                      <span>No open ports &middot; No cloud</span>
+                      <small>Encrypted</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hm-stage-foot" data-stage-foot>
+              <div>
+                <div class="hm-stage-foot__head">
+                  <strong data-stage-title></strong>
+                  <span class="hm-stage-foot__tag" data-stage-tag hidden></span>
+                </div>
+                <p data-stage-desc></p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="relay-view">
-        <p class="relay-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="2.5"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>What a relay sees</p>
-        <span class="relay-line" aria-hidden="true"><span class="lane lane-out"></span><span class="lane lane-in"></span></span>
-        <div class="env" id="env" role="group" aria-label="What a relay sees">
-          <p class="env-head"><span class="env-title-desk">Passing through</span><span class="env-title-phone">What a relay sees</span><span class="env-count" id="env-count"></span></p>
-          <p class="log-cols" aria-hidden="true"><span>To</span><span>From</span><span>Inside</span></p>
-          <ol class="log" id="env-log"><li class="log-wait">Waiting for the first message between you and Alice.</li></ol>
-          <p class="env-foot">Each one opens only on the phone it’s addressed to.</p>
+    </section>
+
+    <!-- 03 · LIVE WEBCRYPTO DEMO -->
+    <section class="hm-section hm-play-sec" id="play" aria-labelledby="play-title">
+      <div class="hm-wrap">
+        <div class="hm-head hm-head--center">
+          <p class="hm-eyebrow hm-eyebrow--brand"><span class="hm-eyebrow-mark" aria-hidden="true"><svg focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></span>Ratspeak Messenger</p>
+          <h2 id="play-title">In your browser.</h2>
+          <p>AES&#8209;256, X25519, and Ed25519 encryption.</p>
         </div>
-        <p class="claim">Where it’s going. <span>Not who sent it.</span> <span>Not what it says.</span></p>
+
+        <p class="hm-demo-unsupported" id="demo-unsupported" hidden>This demo needs a current version of Safari, Chrome, Edge, or Firefox with WebCrypto X25519 and Ed25519 support.</p>
+
+        <div class="hm-play-grid" id="demo">
+          <div class="hm-demo-phone phone-you">
+            <p class="hm-demo-label">Your phone</p>
+            <div class="ui-phone hm-handset">
+              <div class="ui-screen hm-chat" id="chat-you" role="group" aria-label="Your phone, chatting with Alice">
+                <div class="ui-head hm-chat-head">
+                  <span class="hm-avatar" data-avatar="alice"></span>
+                  <span class="hm-chat-who"><b>Alice</b><small data-addr="alice"></small></span>
+                </div>
+                <div class="hm-chat-log" role="log" aria-live="off"></div>
+                <div class="hm-reply-row" aria-hidden="true" inert><div class="hm-reply-row__in"></div></div>
+                <p class="hm-composer-note" hidden></p>
+                <form class="hm-composer">
+                  <label class="sr-only" for="say-you">Message Alice</label>
+                  <input id="say-you" maxlength="200" autocomplete="off" placeholder="Message Alice">
+                  <button type="submit" aria-label="Send to Alice" disabled><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="hm-relay-col">
+            <p class="hm-demo-label hm-demo-label--relay"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg>What a relay sees</p>
+            <span class="hm-relay-line" aria-hidden="true"><span class="hm-track-lane lane-out"></span><span class="hm-track-lane lane-in"></span></span>
+            <div class="hm-env" id="env" role="group" aria-label="What a relay sees">
+              <p class="hm-log-cols" aria-hidden="true"><span>To</span><span>From</span><span>Inside</span></p>
+              <ol class="hm-log" id="env-log"><li class="hm-log-wait">Waiting for the first message.</li></ol>
+            </div>
+          </div>
+
+          <div class="hm-demo-phone phone-alice">
+            <p class="hm-demo-label">Alice&rsquo;s phone</p>
+            <div class="ui-phone hm-handset">
+              <div class="ui-screen hm-chat" id="chat-alice" role="group" aria-label="Alice's phone, chatting with you">
+                <div class="ui-head hm-chat-head">
+                  <span class="hm-avatar" data-avatar="you"></span>
+                  <span class="hm-chat-who"><b>You</b><small data-addr="you"></small></span>
+                </div>
+                <div class="hm-chat-log" role="log" aria-live="off"></div>
+                <p class="hm-composer-note" hidden></p>
+                <form class="hm-composer">
+                  <label class="sr-only" for="say-alice">Reply as Alice</label>
+                  <input id="say-alice" maxlength="200" autocomplete="off" placeholder="Reply as Alice">
+                  <button type="submit" aria-label="Send to you" disabled><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <p class="sr-only" id="demo-status" aria-live="polite"></p>
+        </div>
       </div>
-      <div class="phone phone-alice">
-        <p class="phone-label">Alice’s phone</p>
-        <div class="handset">
-          <div class="chat" id="chat-alice" role="group" aria-label="Alice’s phone, chatting with you">
-            <div class="status-bar" aria-hidden="true"><span class="status-time">9:41</span><span class="island"></span><span class="status-icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect class="batt" x=".75" y=".75" width="22.5" height="10.5" rx="3"/><rect x="2.75" y="2.75" width="15" height="6.5" rx="1.5"/><path d="M25 4.2v3.6a2 2 0 0 0 0-3.6z"/></svg></span></div>
-            <div class="chat-head"><span class="chat-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="avatar" data-avatar="you"></span><span class="chat-who"><b>You</b><span class="chat-addr" data-addr="you"></span></span></div>
-            <div class="chat-log" role="log" aria-live="off"></div>
-            <p class="composer-note" hidden></p>
-            <form class="composer"><label class="sr-only" for="say-alice">Reply as Alice</label><input id="say-alice" maxlength="200" autocomplete="off" placeholder="Reply as Alice"><button type="submit" aria-label="Send to you" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></form>
-            <span class="home-bar" aria-hidden="true"></span>
+    </section>
+
+    <!-- 04 · START TALKING + FAQ -->
+    <section class="hm-section hm-contact-sec" id="start" aria-labelledby="start-title">
+      <div class="hm-wrap hm-contact-grid">
+        <div class="hm-contact-top">
+          <h2 id="start-title">Start talking.</h2>
+          <p class="hm-lede">Free &amp; open source.</p>
+          <p class="hm-quick-links">
+            <a href="/map.html">Live map →</a>
+            <a href="https://docs.ratspeak.org/">Docs ↗</a>
+          </p>
+        </div>
+
+        <div class="hm-faq">
+          <details>
+            <summary>What if someone is offline?<span class="hm-faq__icon" aria-hidden="true"></span></summary>
+            <p>Messages wait encrypted on your device or a node&rsquo;s Offline Inbox and deliver automatically once they reconnect.</p>
+          </details>
+          <details>
+            <summary>Do I need a radio?<span class="hm-faq__icon" aria-hidden="true"></span></summary>
+            <p>No. Start over normal internet, local Wi&#8209;Fi, or Bluetooth on your phone or computer. Add a LoRa radio anytime for off-grid range.</p>
+          </details>
+          <details>
+            <summary>How do people find me?<span class="hm-faq__icon" aria-hidden="true"></span></summary>
+            <p>Join a public server in Ratspeak Core, scan a friend&rsquo;s QR code in person, share your address, or turn on Local Network and Bluetooth to discover people nearby.</p>
+          </details>
+          <details>
+            <summary>Is it really free and open source?<span class="hm-faq__icon" aria-hidden="true"></span></summary>
+            <p>Yes. The apps, handheld firmware, and Rust Reticulum stack are open source on GitHub, with no accounts, ads, or paywalls.</p>
+          </details>
+        </div>
+
+        <div class="hm-start-card" id="hmStartCard">
+          <div class="hm-start-card__head">
+            <div class="hm-app-pair" aria-hidden="true">
+              <img src="/assets/site/ratspeak-app-icon.svg" alt="" width="42" height="42" loading="lazy" decoding="async">
+              <img src="/assets/site/ratspeak-core-app-icon.svg" alt="" width="42" height="42" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <h3>Get Ratspeak &amp; Core</h3>
+              <p>No account or phone number needed.</p>
+            </div>
+          </div>
+
+          <div class="hm-dest-grid">
+            <a class="hm-dest" href="/download.html#desktop">
+              <svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg>
+              <span><b>Desktop</b><small data-os-list="desktop">macOS, Windows, Linux</small></span>
+            </a>
+            <a class="hm-dest" href="/download.html#mobile">
+              <svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span><b>Mobile</b><small data-os-list="mobile">Android, iPhone, GrapheneOS</small></span>
+            </a>
+            <a class="hm-dest" href="/download.html#handhelds">
+              <svg class="ic" aria-hidden="true"><use href="#i-messenger"/></svg>
+              <span><b>Handhelds</b><small>T-Deck, T-Pager, Cardputer, M9</small></span>
+            </a>
+            <a class="hm-dest" href="/flash.html">
+              <svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>
+              <span><b>Web Flasher</b><small>RNode, rsNode &amp; LoRa boards</small></span>
+            </a>
+          </div>
+
+          <a class="hm-btn hm-btn--primary hm-start-cta" id="card-primary-cta" href="/download.html"><span class="hm-start-cta__sheen" aria-hidden="true"></span><svg class="hm-btn__ic" aria-hidden="true" focusable="false"><use href="#i-dl"/></svg><span class="hero-get-label">Download</span></a>
+
+          <div class="hm-start-card__foot">
+            <span>Deploying for enterprise?</span>
+            <span class="hm-start-card__mail"><a id="hmMailLink" href="mailto:mail@ratspeak.org?subject=Ratspeak%20Enterprise" data-email="mail@ratspeak.org">mail@ratspeak.org</a></span>
           </div>
         </div>
       </div>
-      <p class="sr-only" id="demo-status" aria-live="polite"></p>
-    </div>
-  </section>
-  <section class="join band" aria-labelledby="join-title">
-    <h2 id="join-title"><span>Start</span> <span>talking.</span></h2>
-    <div class="join-foot">
-      <p>Get the app for your phone or computer, or flash a handheld from your browser.</p>
-      <div class="join-actions">
-        <a class="band-link" href="https://docs.ratspeak.org/docs/getting-started/choosing-your-setup"><span class="band-link-label">Getting started</span><span aria-hidden="true">&nbsp;↗</span></a>
-        <a class="block-button" href="/download.html">Download Ratspeak <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
+    </section>
   </main>
+
   <footer class="site-foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <div class="brand"><a class="brand" href="/letter.html" aria-label="A letter to the community"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></a><a class="brand" href="/" aria-label="Ratspeak home"><span class="brand-word">ratspeak</span></a></div>
+        <div class="brand">
+          <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
+        </div>
         <p>Built on <a href="https://docs.ratspeak.org/docs/concepts/what-is-reticulum">Reticulum</a></p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h2>Product</h2><ul><li><a href="/download.html">Download</a></li><li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/map.html">Map</a></li><li><a href="/portal.html">Holder portal</a></li></ul></div>
-        <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
-        <div><h2>Community</h2><ul><li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/community-guidelines.html">Guidelines</a></li><li><a href="/token.html">Community token</a></li><li><a href="/zen.html">Zen of Reticulum</a></li></ul></div>
-        <div><h2>Help &amp; legal</h2><ul><li><a href="/support.html">Support</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/download.html">Download</a></li>
+            <li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/map.html">Map</a></li>
+            <li><a href="/portal.html">Holder portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/community-guidelines.html">Guidelines</a></li>
+            <li><a href="/token.html">Community token</a></li>
+            <li><a href="/zen.html">Zen of Reticulum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help &amp; legal</h2>
+          <ul>
+            <li><a href="/support.html">Support</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="foot-bar">
-        <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
-      </div>
+      <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
+    </div>
   </footer>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

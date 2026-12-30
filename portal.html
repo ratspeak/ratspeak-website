@@ -1,1555 +1,320 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="page-portal">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10208c"><meta name="color-scheme" content="light dark">
-  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#10208c':'#1838ed')})()</script>
-  <title>Onchain Portal — Ratspeak</title>
-  <meta name="description" content="The Ratspeak portal for Base token holders. Vote on proposals and privately pair a wallet with an LXMF address.">
+  <meta name="theme-color" content="#111b2e"><meta name="color-scheme" content="dark light">
+  <script>(()=>{let t;try{const u=new URL(location.href),q=u.searchParams.get('theme');if(q==='light'||q==='dark'){t=q;try{if(q==='light')localStorage.setItem('ratspeak-theme','light');else localStorage.removeItem('ratspeak-theme')}catch(e){}u.searchParams.delete('theme');history.replaceState(null,'',u.pathname+u.search+u.hash)}else t=localStorage.getItem('ratspeak-theme')}catch(e){}if(t!=='light'&&t!=='dark')t='dark';document.documentElement.setAttribute('data-theme',t);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#111b2e':'#fbfcff')})()</script>
+  <title>Holder Portal — Ratspeak</title>
+  <meta name="description" content="Privately pair your Base wallet with a Ratspeak address and claim your permanent $RATSPEAK holder badge.">
   <meta name="base:app_id" content="6a3c6e26bff5f57cb7afde68">
   <link rel="canonical" href="https://ratspeak.org/portal.html">
   <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
   <meta name="application-name" content="Ratspeak"><meta name="apple-mobile-web-app-title" content="Ratspeak">
   <meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Ratspeak">
-  <meta property="og:title" content="Onchain Portal — Ratspeak"><meta property="og:description" content="The Ratspeak portal for Base token holders. Vote on proposals and privately pair a wallet with an LXMF address."><meta property="og:url" content="https://ratspeak.org/portal.html">
-  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-portal.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ratspeak Holder Portal — Base wallet voting and private identity pairing.">
-  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="Onchain Portal — Ratspeak"><meta name="twitter:description" content="The Ratspeak portal for Base token holders. Vote on proposals and privately pair a wallet with an LXMF address.">
-  <meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-portal.png"><meta name="twitter:image:alt" content="Ratspeak Holder Portal — Base wallet voting and private identity pairing.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Onchain Portal — Ratspeak", "url": "https://ratspeak.org/portal.html", "description": "The Ratspeak portal for Base token holders. Vote on proposals and privately pair a wallet with an LXMF address.", "isPartOf": {"@type": "WebSite", "name": "Ratspeak", "url": "https://ratspeak.org"}}</script>
-  <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site/site.css"><link rel="stylesheet" href="/assets/site/portal.css">
-  <script src="/assets/site/pages.js" defer></script>
+  <meta property="og:title" content="Holder Portal — Ratspeak"><meta property="og:description" content="Privately pair your Base wallet with a Ratspeak address and claim your permanent $RATSPEAK holder badge."><meta property="og:url" content="https://ratspeak.org/portal.html">
+  <meta property="og:image" content="https://ratspeak.org/assets/seo/og-portal.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Ratspeak Holder Portal — Private Base wallet pairing and permanent holder badges.">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@ratspeakorg"><meta name="twitter:title" content="Holder Portal — Ratspeak"><meta name="twitter:description" content="Privately pair your Base wallet with a Ratspeak address and claim your permanent $RATSPEAK holder badge."><meta name="twitter:image" content="https://ratspeak.org/assets/seo/og-portal.png"><meta name="twitter:image:alt" content="Ratspeak Holder Portal — Private Base wallet pairing and permanent holder badges.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Holder Portal — Ratspeak", "url": "https://ratspeak.org/portal.html", "description": "Privately pair your Base wallet with a Ratspeak address and claim your permanent $RATSPEAK holder badge.", "isPartOf": {"@type": "WebSite", "name": "Ratspeak", "url": "https://ratspeak.org/"}}</script>
+  <link rel="preload" href="/assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/site.css">
+  <link rel="stylesheet" href="/assets/site/portal.css">
   <script src="/assets/site/theme.js" defer></script>
+  <script type="module" src="/assets/site/portal.js"></script>
 </head>
-<body class="public-mode page-portal">
+<body class="public-mode">
   <a class="skip" href="#main-content">Skip to content</a>
-  <div class="band">
-    <header class="topbar" id="navbar">
-      <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
-      <nav aria-label="Main navigation"><a href="/map.html">Map</a><a href="https://docs.ratspeak.org/">Docs</a><a href="/#play">How it works</a><a href="/token.html">Token</a></nav>
-      <div class="topbar-end"><button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><span class="topbar-sep" aria-hidden="true"></span><div class="rs-social"><a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div><a class="header-download" href="/download.html">Download</a></div>
+
+  <div class="hm-topbar-wrap">
+    <header class="topbar hm-topbar" id="navbar">
+      <a class="brand" href="/" aria-label="Ratspeak home">
+        <svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg>
+        <span class="brand-word">ratspeak</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="/map.html">Map</a>
+        <a href="https://docs.ratspeak.org/">Docs</a>
+        <a href="/#reticulum">How it works</a>
+        <a href="/token.html">Token</a>
+      </nav>
+      <div class="topbar-end">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true" title="Switch to light theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <span class="topbar-sep" aria-hidden="true"></span>
+        <div class="rs-social">
+          <a class="social-link" href="/telegram" aria-label="Ratspeak on Telegram" title="Telegram"><svg viewBox="3.4 5.05 15 15" aria-hidden="true" focusable="false"><path d="M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+          <a class="social-link" href="/discord" aria-label="Ratspeak on Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+        </div>
+        <button class="header-download pt-connect" id="connectBtn" type="button" aria-label="Connect wallet" title="Connect Base wallet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 14h.01"/><path d="M2 10h20"/></svg>
+          <span>Connect</span>
+        </button>
+      </div>
     </header>
-    <section class="portal-masthead" id="main-content" aria-labelledby="portalTitle">
-      <div class="portal-masthead__row">
-        <div>
-          <p class="portal-eyebrow">Base network</p>
-          <h1 class="portal-title" id="portalTitle">Onchain Portal</h1>
-        </div>
-        <div class="portal-actions">
-          <button class="portal-admin-btn admin-only" id="newProposalBtn" type="button" title="Create proposal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>New proposal</span></button>
-          <button class="portal-connect" id="connectBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 14h.01"/><path d="M2 10h20"/></svg><span>Connect</span></button>
-        </div>
-      </div>
-      <div class="portal-tabs" role="tablist" aria-label="Portal sections">
-        <button class="portal-tab active" id="tabIdentityBtn" type="button" role="tab" aria-selected="true" aria-controls="tabIdentity">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>
-          <span>Wallet</span>
-          <span class="tab-chip" id="identityChip"><span class="dot"></span>Not registered</span>
-        </button>
-        <button class="portal-tab" id="tabBadgeBtn" type="button" role="tab" aria-selected="false" aria-controls="tabBadge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
-          <span>Badge</span>
-          <span class="tab-chip" id="badgeChip"><span class="dot"></span>Unclaimed</span>
-        </button>
-        <button class="portal-tab" id="tabPerksBtn" type="button" role="tab" aria-selected="false" aria-controls="tabPerks">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"></path><path d="M11 3 8 9l4 13 4-13-3-6"></path><path d="M2 9h20"></path></svg>
-          <span>Perks</span>
-          <span class="tab-chip" id="perksChip"><span class="dot"></span>New</span>
-        </button>
-        <button class="portal-tab admin-only" id="tabVotingBtn" type="button" role="tab" aria-selected="false" aria-controls="tabVoting">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 12 2 2 4-4"></path><path d="M5 7c0-1.1.9-2 2-2h10a2 2 0 0 1 2 2v12H5V7Z"></path><path d="M22 19H2"></path></svg>
-          <span>Voting</span>
-          <span class="tab-chip" id="votingChip"><span class="dot"></span>Polls</span>
-        </button>
-      </div>
-    </section>
   </div>
-  <!-- inert hooks the portal module still binds; the shared topbar has no menu -->
-  <button id="navHamburger" type="button" hidden aria-expanded="false" aria-controls="navMobileMenu"></button><div id="navMobileMenu" hidden></div>
-  <div class="admin-badge">Admin mode</div>
 
-<main class="portal-main">
-<section id="tabIdentity" role="tabpanel" aria-labelledby="tabIdentityBtn">
-    <div class="vote-shell">
-        <div class="vote-main" id="identityMain"></div>
-        <aside class="sidebar-stack">
-            <section class="id-panel">
-                <span class="panel-kicker">Registration</span>
-                <h2 class="panel-title">How it works</h2>
-                <div class="id-stepper" id="identityStepper">
-                    <div class="id-step-row"><span class="id-step-dot">1</span><div><div class="id-step-name">Wallet</div><div class="id-step-sub">Connect your wallet.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">2</span><div><div class="id-step-name">Identity</div><div class="id-step-sub">Enter your LXMF address.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">3</span><div><div class="id-step-name">Code</div><div class="id-step-sub">Receive a one-time code over Ratspeak.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">4</span><div><div class="id-step-name">Signature</div><div class="id-step-sub">Sign a gas-free verification, done.</div></div></div>
-                </div>
-            </section>
-            <section class="id-panel" id="identityWalletPanel" hidden>
-                <span class="panel-kicker">Wallet</span>
-                <h2 class="panel-title">Connected</h2>
-                <div class="wallet-box">
-                    <div class="wallet-address" id="identityWalletAddress"></div>
-                    <p class="wallet-status" id="identityWalletBadge">No badge</p>
-                </div>
-            </section>
+  <main class="pt-main" id="main-content">
+    <div class="pt-wrap">
+      <!-- Compact Utility Header Row -->
+      <header class="pt-head">
+        <div class="pt-head__left">
+          <a class="pt-crumb" href="/token.html">← Token</a>
+          <div class="pt-head__title-row">
+            <h1 id="portalTitle">Holder Portal</h1>
+            <span class="pt-admin-flag admin-only" id="adminFlag" hidden>Admin mode</span>
+          </div>
+          <p class="pt-head__sub">Privately pair your Base wallet with a Ratspeak address or claim your holder badge.</p>
+        </div>
+        <div class="pt-head__actions admin-only">
+          <button class="pt-btn-sec admin-only" id="newProposalBtn" type="button" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>New proposal</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Quiet Underline Tabs -->
+      <div class="pt-tabs" role="tablist" aria-label="Portal sections">
+        <button class="pt-tab is-active" id="tabIdentityBtn" type="button" role="tab" aria-selected="true" aria-controls="tabIdentity" tabindex="0">
+          <span>Pair wallet</span>
+          <span class="pt-tab-status" id="identityChip" hidden></span>
+        </button>
+        <button class="pt-tab" id="tabBadgeBtn" type="button" role="tab" aria-selected="false" aria-controls="tabBadge" tabindex="-1">
+          <span>Badge</span>
+          <span class="pt-tab-status" id="badgeChip" hidden></span>
+        </button>
+        <button class="pt-tab admin-only" id="tabVotingBtn" type="button" role="tab" aria-selected="false" aria-controls="tabVoting" tabindex="-1" hidden>
+          <span>Voting</span>
+          <span class="pt-tab-status" id="votingChip" hidden></span>
+        </button>
+      </div>
+
+      <!-- Public 2-Tab Asymmetric Workbench (Pair wallet + Badge) -->
+      <div class="pt-grid" id="portalWorkbench">
+        <div class="pt-stage">
+          <section id="tabIdentity" role="tabpanel" aria-labelledby="tabIdentityBtn">
+            <div id="identityMain"></div>
+          </section>
+          <section id="tabBadge" role="tabpanel" aria-labelledby="tabBadgeBtn" hidden>
+            <div id="badgeMain"></div>
+          </section>
+        </div>
+
+        <aside class="pt-rail" aria-label="Steps and connected wallet">
+          <section class="pt-side-card" id="identityStepsCard" aria-labelledby="identityStepsTitle">
+            <h2 class="pt-side-card__title" id="identityStepsTitle">How pairing works</h2>
+            <ol class="pt-stepper" id="identityStepper">
+              <li class="pt-step" data-state="active">
+                <span class="pt-step__rail"><span class="pt-step__dot">1</span><span class="pt-step__line" aria-hidden="true"></span></span>
+                <div class="pt-step__copy"><strong>Wallet</strong><span>Connect your Base wallet.</span></div>
+              </li>
+              <li class="pt-step" data-state="todo">
+                <span class="pt-step__rail"><span class="pt-step__dot">2</span><span class="pt-step__line" aria-hidden="true"></span></span>
+                <div class="pt-step__copy"><strong>Address</strong><span>Enter your LXMF address.</span></div>
+              </li>
+              <li class="pt-step" data-state="todo">
+                <span class="pt-step__rail"><span class="pt-step__dot">3</span><span class="pt-step__line" aria-hidden="true"></span></span>
+                <div class="pt-step__copy"><strong>Code</strong><span>Confirm a one-time code over the mesh.</span></div>
+              </li>
+              <li class="pt-step" data-state="todo">
+                <span class="pt-step__rail"><span class="pt-step__dot">4</span></span>
+                <div class="pt-step__copy"><strong>Signature</strong><span>Sign a gas-free message to pair.</span></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="pt-side-card" id="badgeStepsCard" aria-labelledby="badgeStepsTitle" hidden>
+            <h2 class="pt-side-card__title" id="badgeStepsTitle">How badges work</h2>
+            <ol class="pt-stepper" id="badgeStepper">
+              <li class="pt-step" data-state="active">
+                <span class="pt-step__rail"><span class="pt-step__dot">1</span><span class="pt-step__line" aria-hidden="true"></span></span>
+                <div class="pt-step__copy"><strong>Wallet</strong><span>Connect your Base wallet.</span></div>
+              </li>
+              <li class="pt-step" data-state="todo">
+                <span class="pt-step__rail"><span class="pt-step__dot">2</span><span class="pt-step__line" aria-hidden="true"></span></span>
+                <div class="pt-step__copy"><strong>Signature</strong><span>Sign a gas-free holdings check.</span></div>
+              </li>
+              <li class="pt-step" data-state="todo">
+                <span class="pt-step__rail"><span class="pt-step__dot">3</span></span>
+                <div class="pt-step__copy"><strong>Badge</strong><span>Keep the highest tier you earn.</span></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="pt-side-card" id="portalWalletCard" aria-labelledby="walletCardTitle" hidden>
+            <div class="pt-wallet-head">
+              <span class="pt-dot pt-dot--good" aria-hidden="true"></span>
+              <h2 class="pt-wallet-head__title" id="walletCardTitle">Connected · Base</h2>
+            </div>
+            <code class="pt-wallet-addr" id="portalWalletAddress"></code>
+            <p class="pt-wallet-tier" id="portalWalletBadge">No badge yet</p>
+          </section>
         </aside>
-    </div>
-</section>
-<section id="tabBadge" role="tabpanel" aria-labelledby="tabBadgeBtn" hidden>
-    <div class="vote-shell">
-        <div class="vote-main" id="badgeMain"></div>
-        <aside class="sidebar-stack">
-            <section class="id-panel">
-                <span class="panel-kicker">Badge</span>
-                <h2 class="panel-title">How it works</h2>
-                <div class="id-stepper" id="badgeStepper">
-                    <div class="id-step-row"><span class="id-step-dot">1</span><div><div class="id-step-name">Wallet</div><div class="id-step-sub">Connect your wallet.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">2</span><div><div class="id-step-name">Signature</div><div class="id-step-sub">Sign a gas-free claim.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">3</span><div><div class="id-step-name">Badge</div><div class="id-step-sub">Your badge tier is ready!</div></div></div>
-                </div>
+      </div>
+
+      <!-- Admin-Only Voting Tab (hidden & unroutable unless ?admin unlocked) -->
+      <section id="tabVoting" class="admin-only" role="tabpanel" aria-labelledby="tabVotingBtn" hidden>
+        <div class="pt-grid">
+          <div class="pt-vote-col">
+            <article class="pt-card" id="ballot" aria-live="polite"></article>
+            <section class="pt-card" id="resultsPanel" aria-live="polite"></section>
+            <section class="pt-card">
+              <div class="pt-card__head">
+                <h2 id="proposalPanelTitle">Proposals</h2>
+                <p id="proposalPanelCopy">Loading proposals.</p>
+              </div>
+              <div class="pt-proposals" id="proposalStrip" aria-label="Proposals"></div>
             </section>
-        </aside>
-    </div>
-</section>
-<section id="tabPerks" role="tabpanel" aria-labelledby="tabPerksBtn" hidden>
-    <div class="vote-shell">
-        <div class="vote-main" id="perksMain"></div>
-        <aside class="sidebar-stack">
-            <section class="id-panel">
-                <span class="panel-kicker">Perks</span>
-                <h2 class="panel-title">How it works</h2>
-                <div class="id-stepper" id="perksStepper">
-                    <div class="id-step-row"><span class="id-step-dot">1</span><div><div class="id-step-name">Wallet</div><div class="id-step-sub">Connect your wallet.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">2</span><div><div class="id-step-name">Identity</div><div class="id-step-sub">Pair your Ratspeak address.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">3</span><div><div class="id-step-name">Badge</div><div class="id-step-sub">Claim your holder badge.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">4</span><div><div class="id-step-name">Enroll</div><div class="id-step-sub">Sign a gas-free enrollment.</div></div></div>
-                    <div class="id-step-row"><span class="id-step-dot">5</span><div><div class="id-step-name">Perks</div><div class="id-step-sub">Configure your VIP Inbox.</div></div></div>
-                </div>
+          </div>
+
+          <aside class="pt-rail" aria-label="Vote controls">
+            <section class="pt-side-card">
+              <h2 class="pt-side-card__title">Vote</h2>
+              <p class="pt-side-copy">Experimental community poll. Not formal governance or legal voting rights.</p>
+              <dl class="pt-kv pt-kv--compact">
+                <div><dt>Wallet</dt><dd class="pt-mono" id="walletAddress">Not connected</dd></div>
+                <div><dt>Token</dt><dd><a class="pt-link" id="tokenSymbol" href="https://basescan.org/token/0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3" target="_blank" rel="noopener">RATSPEAK</a></dd></div>
+                <div><dt>Eligibility</dt><dd id="eligibilityStatus">—</dd></div>
+                <div><dt>Snapshot</dt><dd class="pt-mono" id="snapshotBlock">Base #46,537,952</dd></div>
+                <div><dt>Your pick</dt><dd id="selectedChoice">Pick an option</dd></div>
+              </dl>
+              <p class="pt-side-copy" id="walletStatus">Choose a proposal and connect a wallet to check eligibility.</p>
+              <div class="pt-stack">
+                <button class="pt-btn" id="castVoteBtn" type="button" hidden>Sign vote</button>
+                <button class="pt-btn" id="connectSideBtn" type="button">Connect wallet</button>
+              </div>
             </section>
-        </aside>
+
+            <section class="pt-side-card admin-only" id="adminPanel" hidden>
+              <h2 class="pt-side-card__title">Proposal controls</h2>
+              <p class="pt-side-copy" id="adminStatus">Unlocked with the shared admin token.</p>
+              <div class="pt-stack">
+                <button class="pt-btn" id="editProposalBtn" type="button">Edit current</button>
+                <button class="pt-btn-danger-ghost" id="deleteProposalBtn" type="button">Remove proposal</button>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
     </div>
-</section>
-<section id="tabVoting" role="tabpanel" aria-labelledby="tabVotingBtn" hidden>
-<div class="vote-shell">
-    <section class="vote-main">
-        <article class="ballot" id="ballot" aria-live="polite"></article>
-        <section class="results-panel" id="resultsPanel" aria-live="polite"></section>
-    </section>
-
-    <section class="proposal-panel">
-        <span class="panel-kicker">Proposals</span>
-        <h2 class="panel-title" id="proposalPanelTitle">Proposals</h2>
-        <p class="panel-copy" id="proposalPanelCopy">Loading proposals.</p>
-        <div class="proposal-strip" id="proposalStrip" aria-label="Proposals"></div>
-    </section>
-
-    <aside class="sidebar-stack">
-        <section class="wallet-panel">
-            <span class="panel-kicker">Wallet</span>
-            <h2 class="panel-title">Vote</h2>
-            <p class="panel-copy">This is an experiment, and these are not real voting rights in any organization or professional form.</p>
-            <div class="wallet-box">
-                <div class="wallet-address" id="walletAddress">No wallet connected</div>
-                <p class="wallet-status" id="walletStatus">Choose a proposal and connect a wallet to check eligibility.</p>
-                <div class="weight-grid">
-                    <div class="mini-stat">
-                        <span>Token</span>
-                        <a class="token-link" id="tokenSymbol" href="https://basescan.org/token/0xf1e9baa65d418a9025e1851dd2d37f1ad208bba3" target="_blank" rel="noopener noreferrer" aria-label="RATSPEAK token on BaseScan">RATSPEAK</a>
-                    </div>
-                    <div class="mini-stat">
-                        <span>Eligibility</span>
-                        <strong class="eligibility-value" id="eligibilityStatus">-</strong>
-                    </div>
-                </div>
-                <div class="snapshot-box">
-                    <span>Snapshot block</span>
-                    <strong id="snapshotBlock">Base #46537952</strong>
-                </div>
-            </div>
-            <div class="selected-box">
-                <span class="panel-kicker">Your pick</span>
-                <div class="selected-choice" id="selectedChoice">Pick an option</div>
-            </div>
-            <div class="button-stack">
-                <button class="primary-btn" id="castVoteBtn" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-                    Sign vote
-                </button>
-                <button class="secondary-btn" id="connectSideBtn" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 14h.01"/><path d="M2 10h20"/></svg>
-                    Connect wallet
-                </button>
-            </div>
-        </section>
-
-        <section class="admin-panel admin-only" id="adminPanel">
-            <span class="panel-kicker">Admin</span>
-            <h2 class="panel-title">Proposal controls</h2>
-            <p class="panel-copy">Edit or remove the selected proposal. New proposals are created from the top bar.</p>
-            <div class="button-stack">
-                <button class="primary-btn" id="editProposalBtn" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                    Edit current
-                </button>
-                <button class="secondary-btn" id="deleteProposalBtn" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>
-                    Remove
-                </button>
-            </div>
-            <p class="admin-status" id="adminStatus">Unlocked with the shared admin token.</p>
-        </section>
-    </aside>
-</div>
-</section>
-</main>
+  </main>
 
   <footer class="site-foot">
     <div class="foot-main">
       <div class="foot-brand">
-        <div class="brand"><a class="brand" href="/letter.html" aria-label="A letter to the community"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg></a><a class="brand" href="/" aria-label="Ratspeak home"><span class="brand-word">ratspeak</span></a></div>
+        <div class="brand">
+          <a class="brand" href="/" aria-label="Ratspeak home"><svg class="brand-mark" aria-hidden="true" focusable="false"><use href="/assets/ratspeak-mark.svg#mark"/></svg><span class="brand-word">ratspeak</span></a>
+        </div>
         <p>Built on <a href="https://docs.ratspeak.org/docs/concepts/what-is-reticulum">Reticulum</a></p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
-        <div><h2>Product</h2><ul><li><a href="/download.html">Download</a></li><li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/map.html">Map</a></li><li><a href="/portal.html" aria-current="page">Holder portal</a></li></ul></div>
-        <div><h2>Source</h2><ul><li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li></ul></div>
-        <div><h2>Community</h2><ul><li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li><li><a href="/community-guidelines.html">Guidelines</a></li><li><a href="/token.html">Community token</a></li><li><a href="/zen.html">Zen of Reticulum</a></li></ul></div>
-        <div><h2>Help &amp; legal</h2><ul><li><a href="/support.html">Support</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/terms.html">Terms</a></li></ul></div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/download.html">Download</a></li>
+            <li><a href="https://docs.ratspeak.org/">Docs<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/map.html">Map</a></li>
+            <li><a href="/portal.html" aria-current="page">Holder portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Source</h2>
+          <ul>
+            <li><a href="https://github.com/ratspeak">GitHub<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/Ratspeak">Ratspeak<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-core">Ratspeak Core<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/ratspeak-handheld">Handheld firmware<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="https://github.com/ratspeak/rsReticulum">Reticulum in Rust<span aria-hidden="true">&nbsp;↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Community</h2>
+          <ul>
+            <li><a href="/discord">Discord<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/telegram">Telegram<span aria-hidden="true">&nbsp;↗</span></a></li>
+            <li><a href="/community-guidelines.html">Guidelines</a></li>
+            <li><a href="/token.html">Community token</a></li>
+            <li><a href="/zen.html">Zen of Reticulum</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help &amp; legal</h2>
+          <ul>
+            <li><a href="/support.html">Support</a></li>
+            <li><a href="/privacy.html">Privacy</a></li>
+            <li><a href="/terms.html">Terms</a></li>
+          </ul>
+        </div>
       </nav>
     </div>
     <div class="foot-bar">
-        <p>© 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
-      </div>
+      <p>&copy; 2026 Ratspeak LLC - <a href="https://docs.ratspeak.org/docs/reference/licenses">Licenses</a></p>
+    </div>
   </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="pt-toast" id="toast" role="status" aria-live="polite"></div>
 
-<div class="auth-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <div class="auth-modal__card">
-        <h2 class="auth-modal__title" id="authTitle">Admin sign-in</h2>
-        <p class="auth-modal__sub" id="authSub">Enter the shared admin token to edit proposals.</p>
-        <input type="password" class="auth-modal__input" id="authPassword" placeholder="Admin token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-        <p class="auth-modal__error" id="authError">Invalid token.</p>
-        <div class="auth-modal__actions">
-            <button type="button" class="auth-modal__btn" id="authCancel">Cancel</button>
-            <button type="button" class="auth-modal__btn auth-modal__btn--primary" id="authSubmit">Sign in</button>
-        </div>
-    </div>
-</div>
-
-<div class="proposal-modal" id="proposalModal" role="dialog" aria-modal="true" aria-labelledby="proposalModalTitle">
-    <div class="proposal-modal__card">
-        <h2 class="proposal-modal__title" id="proposalModalTitle">Proposal</h2>
-        <p class="proposal-modal__sub">The snapshot block is frozen into proposal settings and historical balance reads.</p>
-        <form class="proposal-form" id="proposalForm">
-            <div class="proposal-form__grid">
-                <label>Short title
-                    <input id="proposalDeckTitleInput" name="deckTitle" type="text" placeholder="Relay spend" autocomplete="off" required>
-                </label>
-                <label>Type
-                    <input id="proposalTypeInput" name="type" type="text" placeholder="Infrastructure" autocomplete="off" required>
-                </label>
-                <label>Closes (UTC)
-                    <input id="proposalClosesInput" name="closes" type="datetime-local" required>
-                </label>
-                <label>Snapshot block
-                    <input id="proposalSnapshotInput" name="snapshotBlock" type="number" min="1" step="1" inputmode="numeric" required>
-                </label>
-                <label>Winner (set after close)
-                    <select id="proposalWinnerInput" name="winnerChoiceId"></select>
-                </label>
-            </div>
-            <label>Question
-                <textarea id="proposalTitleInput" name="title" required></textarea>
-            </label>
-            <label>Description
-                <textarea id="proposalDescriptionInput" name="description" required></textarea>
-            </label>
-            <div>
-                <span class="panel-kicker">Choices</span>
-                <div class="choice-editor" id="proposalChoicesList"></div>
-                <button type="button" class="proposal-form__btn" id="addChoiceBtn">Add choice</button>
-            </div>
-            <p class="proposal-form__hint">Choice IDs are generated automatically from each label.</p>
-            <p class="proposal-form__error" id="proposalFormError">Proposal is invalid.</p>
-            <div class="proposal-form__actions">
-                <button type="button" class="proposal-form__btn" id="proposalCancelBtn">Cancel</button>
-                <button type="submit" class="proposal-form__btn proposal-form__btn--primary" id="proposalSaveBtn">Save proposal</button>
-            </div>
-        </form>
-    </div>
-</div>
-<script>new MutationObserver(()=>{const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.getAttribute('data-theme')==='dark'?'#10208c':'#1838ed')}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})</script>
-<script type="module">
-import {
-  DEFAULT_POLLS as SHARED_DEFAULT_POLLS,
-  SNAPSHOT_BLOCK as DEFAULT_SNAPSHOT_BLOCK,
-  TOKEN_ADDRESS as RATSPEAK_TOKEN_ADDRESS,
-  VOTE_DOMAIN,
-  VOTE_KIND,
-  VOTE_STRATEGY,
-  VOTE_TYPES,
-  cleanText,
-  isEligibleBalance,
-  isPollClosed,
-  normalizeCloseTime,
-  normalizePollState,
-  pollWinnerChoice,
-  serializableVoteMessage,
-  slugify
-} from './lib/vote-core.js?v=poll-refresh-2';
-import { connectWallet, currentAccount, initWallet, onAccountChange, signTypedData } from './assets/js/portal-wallet.js?v=portal-1';
-import { initIdentityTab } from './assets/js/portal-identity.js?v=portal-2';
-import { initBadgeTab } from './assets/js/portal-badge.js?v=portal-1';
-import { initPerksTab } from './assets/js/portal-perks.js?v=portal-2';
-
-const TOKEN_ADDRESS = RATSPEAK_TOKEN_ADDRESS;
-const POLL_STORE_KEY = 'ratspeak-community-poll-proposals-v2';
-const ADMIN_TOKEN_KEY = 'ratspeak-community-poll-admin-token';
-const PROPOSAL_API_URL = '/api/proposals';
-const SNAPSHOT_API_URL = '/api/snapshot';
-const VOTE_API_URL = '/api/votes';
-const RESULTS_POLL_MS = 30000;
-const SNAPSHOT_BLOCK = DEFAULT_SNAPSHOT_BLOCK;
-const DEFAULT_POLLS = SHARED_DEFAULT_POLLS;
-
-let account = null;
-let pollState = loadPollStateCache() || seedPollState();
-let polls = pollState.polls;
-let userSelectedPoll = false;
-let selectedPollId = preferredPollId(polls);
-let selectedChoiceId = (polls.find(poll => poll.id === selectedPollId) || polls[0]).choices[0].id;
-let token = {
-  symbol: 'RATSPEAK',
-  decimals: 18,
-  rawBalance: 0n,
-  displayBalance: '0',
-  snapshotBlock: polls[0].snapshotBlock,
-  loading: false,
-  error: null
-};
-let casting = false;
-let balanceRequestId = 0;
-let resultsRequestId = 0;
-let resultsState = {
-  pollId: selectedPollId,
-  loading: false,
-  error: null,
-  data: null
-};
-let ADMIN_INTENT = new URLSearchParams(window.location.search).has('admin');
-let ADMIN_MODE = false;
-let adminToken = ADMIN_INTENT ? sessionStorage.getItem(ADMIN_TOKEN_KEY) : null;
-let saveTimer = null;
-let saveInFlight = false;
-let pendingSave = false;
-let editingProposalId = null;
-
-const els = {
-  adminStatus: document.getElementById('adminStatus'),
-  authCancel: document.getElementById('authCancel'),
-  authError: document.getElementById('authError'),
-  authModal: document.getElementById('authModal'),
-  authPassword: document.getElementById('authPassword'),
-  authSubmit: document.getElementById('authSubmit'),
-  ballot: document.getElementById('ballot'),
-  addChoiceBtn: document.getElementById('addChoiceBtn'),
-  castVoteBtn: document.getElementById('castVoteBtn'),
-  connectBtn: document.getElementById('connectBtn'),
-  connectSideBtn: document.getElementById('connectSideBtn'),
-  deleteProposalBtn: document.getElementById('deleteProposalBtn'),
-  editProposalBtn: document.getElementById('editProposalBtn'),
-  eligibilityStatus: document.getElementById('eligibilityStatus'),
-  navbar: document.getElementById('navbar'),
-  navHamburger: document.getElementById('navHamburger'),
-  navMobileMenu: document.getElementById('navMobileMenu'),
-  newProposalBtn: document.getElementById('newProposalBtn'),
-  proposalCancelBtn: document.getElementById('proposalCancelBtn'),
-  proposalChoicesList: document.getElementById('proposalChoicesList'),
-  proposalClosesInput: document.getElementById('proposalClosesInput'),
-  proposalDeckTitleInput: document.getElementById('proposalDeckTitleInput'),
-  proposalDescriptionInput: document.getElementById('proposalDescriptionInput'),
-  proposalForm: document.getElementById('proposalForm'),
-  proposalFormError: document.getElementById('proposalFormError'),
-  proposalModal: document.getElementById('proposalModal'),
-  proposalModalTitle: document.getElementById('proposalModalTitle'),
-  proposalPanelCopy: document.getElementById('proposalPanelCopy'),
-  proposalPanelTitle: document.getElementById('proposalPanelTitle'),
-  proposalSaveBtn: document.getElementById('proposalSaveBtn'),
-  proposalSnapshotInput: document.getElementById('proposalSnapshotInput'),
-  proposalTitleInput: document.getElementById('proposalTitleInput'),
-  proposalTypeInput: document.getElementById('proposalTypeInput'),
-  proposalWinnerInput: document.getElementById('proposalWinnerInput'),
-  proposalStrip: document.getElementById('proposalStrip'),
-  resultsPanel: document.getElementById('resultsPanel'),
-  selectedChoice: document.getElementById('selectedChoice'),
-  snapshotBlock: document.getElementById('snapshotBlock'),
-  toast: document.getElementById('toast'),
-  tokenSymbol: document.getElementById('tokenSymbol'),
-  walletAddress: document.getElementById('walletAddress'),
-  walletStatus: document.getElementById('walletStatus')
-};
-
-function seedPollState() {
-  return normalizePollState({ version: 1, polls: DEFAULT_POLLS });
-}
-
-function loadPollStateCache() {
-  try {
-    const parsed = JSON.parse(localStorage.getItem(POLL_STORE_KEY));
-    return normalizePollState(parsed);
-  } catch (e) {
-    return null;
-  }
-}
-
-function writePollStateCache() {
-  try {
-    localStorage.setItem(POLL_STORE_KEY, JSON.stringify(pollState));
-  } catch (e) {}
-}
-
-function formatCloseTime(value) {
-  const normalized = normalizeCloseTime(value);
-  if (!normalized) return 'No close time';
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-    timeZone: 'UTC',
-    timeZoneName: 'short'
-  }).format(new Date(normalized));
-}
-
-function pollStatusLabel(poll) {
-  return isPollClosed(poll) ? 'Finished' : 'Live';
-}
-
-function pollCloseLabel(poll) {
-  return `${isPollClosed(poll) ? 'Ended' : 'Closes'} ${formatCloseTime(poll.closes)}`;
-}
-
-function closeTimeToInput(value) {
-  const normalized = normalizeCloseTime(value);
-  return normalized ? normalized.slice(0, 16) : '';
-}
-
-function inputToCloseTime(value) {
-  const raw = String(value || '').trim();
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)) return '';
-  return `${raw}:00Z`;
-}
-
-function applyPollState(nextState, options = {}) {
-  pollState = normalizePollState(nextState);
-  polls = pollState.polls;
-  writePollStateCache();
-  ensureSelection();
-  if (options.resetBalance !== false) resetSnapshotBalance();
-  render();
-  if (account && options.refreshBalance !== false) refreshSnapshotBalance().catch(reportBalanceError);
-  if (options.refreshResults !== false) refreshResults().catch(reportResultsError);
-}
-
-function preferredPollId(list) {
-  const live = list.find(poll => !isPollClosed(poll));
-  return (live || list[0]).id;
-}
-
-function ensureSelection() {
-  if (!polls.length) {
-    pollState = seedPollState();
-    polls = pollState.polls;
-  }
-  if (!userSelectedPoll) {
-    selectedPollId = preferredPollId(polls);
-  }
-  let poll = polls.find(p => p.id === selectedPollId);
-  if (!poll) {
-    poll = polls[0];
-    selectedPollId = poll.id;
-  }
-  if (!poll.choices.some(choice => choice.id === selectedChoiceId)) {
-    selectedChoiceId = poll.choices[0].id;
-  }
-}
-
-function hydratePollsFromApi() {
-  return fetch(PROPOSAL_API_URL, { cache: 'no-store' })
-    .then(resp => {
-      if (!resp.ok) throw new Error('http ' + resp.status);
-      return resp.json();
-    })
-    .then(data => applyPollState(data, { refreshBalance: false, resetBalance: false }))
-    .catch(() => {
-      if (ADMIN_MODE) toast('Proposal API unavailable; showing cached proposals.');
-    });
-}
-
-function authHeaders() {
-  return adminToken ? { Authorization: 'Bearer ' + adminToken } : {};
-}
-
-function clearAdminToken() {
-  adminToken = null;
-  ADMIN_MODE = false;
-  try {
-    sessionStorage.removeItem(ADMIN_TOKEN_KEY);
-  } catch (e) {}
-}
-
-function savePollState() {
-  pollState = normalizePollState(pollState);
-  polls = pollState.polls;
-  writePollStateCache();
-  if (!ADMIN_MODE) return;
-  scheduleProposalSave();
-}
-
-function scheduleProposalSave() {
-  if (saveInFlight) {
-    pendingSave = true;
-    return;
-  }
-  if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(flushProposalSave, 250);
-}
-
-function flushProposalSave() {
-  saveTimer = null;
-  if (saveInFlight || !ADMIN_MODE || !adminToken) {
-    pendingSave = saveInFlight && pendingSave;
-    return;
-  }
-  saveInFlight = true;
-  const headers = { 'content-type': 'application/json', ...authHeaders() };
-  fetch(PROPOSAL_API_URL, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(pollState)
-  })
-    .then(resp => {
-      if (resp.status === 401) {
-        lockAdmin('Admin session expired. Sign in again.');
-        throw new Error('unauthorized');
-      }
-      if (resp.ok) return resp.json().catch(() => ({ ok: true }));
-      return resp.text().then(body => {
-        let detail = body;
-        try {
-          const parsed = JSON.parse(body);
-          detail = parsed.detail || parsed.error || body;
-        } catch (e) {}
-        throw new Error(`Proposal save failed (${resp.status})${detail ? ': ' + String(detail).slice(0, 160) : ''}`);
-      });
-    })
-    .then(() => {
-      if (ADMIN_MODE) toast('Proposal saved.');
-    })
-    .catch(err => {
-      if (err && err.message === 'unauthorized') return;
-      console.warn(err);
-      toast('Proposal save failed; change is cached locally.');
-    })
-    .finally(() => {
-      saveInFlight = false;
-      if (pendingSave && ADMIN_MODE) {
-        pendingSave = false;
-        scheduleProposalSave();
-      }
-    });
-}
-
-function selectedPoll() {
-  return polls.find(p => p.id === selectedPollId) || polls[0];
-}
-
-function selectedChoice() {
-  const poll = selectedPoll();
-  return poll.choices.find(c => c.id === selectedChoiceId) || poll.choices[0];
-}
-
-function shortAddress(address) {
-  if (!address) return 'No wallet connected';
-  return address.slice(0, 6) + '..' + address.slice(-4);
-}
-
-function hasSnapshotEligibility() {
-  return isEligibleBalance(token.rawBalance, token.decimals);
-}
-
-function eligibilityMarkup() {
-  if (!account) return '-';
-  if (token.loading) return 'Checking';
-  if (token.error) return 'Unavailable';
-  if (hasSnapshotEligibility()) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Eligible';
-  }
-  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>Ineligible';
-}
-
-function formatBlock(blockNumber) {
-  return `Base #${new Intl.NumberFormat('en-US').format(Number(blockNumber || 0))}`;
-}
-
-function formatBaseBlock(blockNumber) {
-  return `Base block #${new Intl.NumberFormat('en-US').format(Number(blockNumber || 0))}`;
-}
-
-function resetSnapshotBalance() {
-  balanceRequestId += 1;
-  token = {
-    ...token,
-    rawBalance: 0n,
-    displayBalance: '0',
-    snapshotBlock: selectedPoll().snapshotBlock,
-    loading: false,
-    error: null
-  };
-}
-
-function render() {
-  ensureSelection();
-  renderProposalStrip();
-  renderBallot();
-  renderResults();
-  renderWallet();
-  renderAdmin();
-}
-
-function renderProposalStrip() {
-  const liveCount = polls.filter(poll => !isPollClosed(poll)).length;
-  const votingChip = document.getElementById('votingChip');
-  if (votingChip) {
-    votingChip.className = 'tab-chip' + (liveCount ? ' good' : '');
-    votingChip.innerHTML = '<span class="dot"></span>' + (liveCount ? `${liveCount} open` : 'Closed');
-  }
-  els.proposalPanelTitle.textContent = liveCount ? 'Open proposals' : 'Past proposals';
-  els.proposalPanelCopy.textContent = liveCount
-    ? (liveCount === 1 ? 'One proposal is open for voting.' : `${liveCount} proposals are open for voting.`)
-    : 'Voting has ended on all proposals.';
-
-  els.proposalStrip.innerHTML = polls.map(poll => {
-    const closed = isPollClosed(poll);
-    const statusClass = closed ? ' is-closed' : '';
-    return `
-      <button class="proposal-card ${poll.id === selectedPollId ? 'active' : ''}" type="button" data-poll="${poll.id}">
-        <span class="proposal-status${statusClass}">${pollStatusLabel(poll)}</span>
-        <h2>${escapeHtml(poll.deckTitle)}</h2>
-        <div class="proposal-meta">
-          <span>${escapeHtml(poll.type)}</span>
-          <span>Snapshot ${formatBlock(poll.snapshotBlock).replace('Base ', '')}</span>
-          <span>${escapeHtml(pollCloseLabel(poll))}</span>
-          <span>${poll.choices.length} options</span>
-        </div>
-      </button>
-    `;
-  }).join('');
-
-  els.proposalStrip.querySelectorAll('[data-poll]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      userSelectedPoll = true;
-      selectedPollId = btn.dataset.poll;
-      selectedChoiceId = selectedPoll().choices[0].id;
-      resetSnapshotBalance();
-      render();
-      if (account) refreshSnapshotBalance().catch(reportBalanceError);
-      refreshResults().catch(reportResultsError);
-    });
-  });
-}
-
-function renderBallot() {
-  const poll = selectedPoll();
-  const closed = isPollClosed(poll);
-  const winner = pollWinnerChoice(poll);
-
-  els.ballot.innerHTML = `
-    <div class="ballot-head">
-      <h2 class="ballot-title">${escapeHtml(poll.title)}</h2>
-      <p class="ballot-desc">${escapeHtml(poll.description)}</p>
-    </div>
-    <div class="choice-grid">
-      ${poll.choices.map(choice => {
-        const isWinner = Boolean(winner && choice.id === winner.id);
-        const selected = closed ? isWinner : choice.id === selectedChoiceId;
-        const classes = [
-          'choice-card',
-          selected ? 'selected' : '',
-          isWinner ? 'is-winner' : ''
-        ].filter(Boolean).join(' ');
-        return `
-          <button class="${classes}" type="button" data-choice="${choice.id}" ${closed ? 'disabled' : ''}>
-            <h3>${escapeHtml(choice.name)}</h3>
-            <p>${escapeHtml(choice.detail)}</p>
-                      </button>
-        `;
-      }).join('')}
-    </div>
-  `;
-
-  els.ballot.querySelectorAll('[data-choice]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      selectedChoiceId = btn.dataset.choice;
-      render();
-    });
-  });
-}
-
-function renderResults() {
-  const poll = selectedPoll();
-  const closed = isPollClosed(poll);
-  const winner = pollWinnerChoice(poll);
-  const isCurrent = resultsState.pollId === poll.id;
-  const data = isCurrent ? resultsState.data : null;
-  const loading = isCurrent && resultsState.loading;
-  const error = isCurrent ? resultsState.error : null;
-  const voterCount = data?.voterCount || 0;
-
-  let body;
-  if (error && !data) {
-    body = winner
-      ? finalWinnerMarkup(winner, poll)
-      : `<div class="results-error">${closed ? 'Final' : 'Current'} results are unavailable right now.</div>`;
-  } else if (loading && !data) {
-    body = `<div class="results-empty">Loading ${closed ? 'final' : 'current'} results...</div>`;
-  } else if (!data || voterCount === 0) {
-    body = winner ? finalWinnerMarkup(winner, poll) : `<div class="results-empty">No votes have been recorded yet.</div>`;
-  } else {
-    body = `
-      <div class="results-list">
-        ${data.choices.map((choice, index) => {
-          const percent = Number(choice.percent || 0);
-          const width = Math.max(0, Math.min(100, percent));
-          const votes = choice.voters === 1 ? '1 vote' : `${choice.voters} votes`;
-          const isWinner = Boolean(winner && choice.choiceId === winner.id);
-          return `
-            <div class="result-row ${isWinner ? 'is-winner' : ''}">
-              <div class="result-label">
-                <strong>${escapeHtml(choice.name)}</strong>
-                <span>${isWinner ? 'Winner' : `Option ${index + 1}`}</span>
-              </div>
-              <div class="result-track" style="--result-width: ${width}%">
-                <div class="result-fill"></div>
-                <div class="result-value">
-                  <span>${votes}</span>
-                  <span>${percent.toFixed(percent >= 10 ? 1 : 2)}%</span>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  els.resultsPanel.innerHTML = `
-    <div class="results-head">
-      <div>
-        <span class="panel-kicker">Results</span>
-        <h2 class="results-title">${closed ? 'Final results' : 'Current results'}</h2>
+  <!-- Admin Auth Modal -->
+  <div class="pt-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+    <div class="pt-modal__card">
+      <h2 id="authTitle">Admin sign-in</h2>
+      <p class="pt-modal__sub" id="authSub">Enter the shared admin token to edit proposals.</p>
+      <input type="password" class="pt-input" id="authPassword" placeholder="Admin token" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="pt-modal__error" id="authError" hidden>Invalid token.</p>
+      <div class="pt-modal__actions">
+        <button type="button" class="pt-btn-sec" id="authCancel">Cancel</button>
+        <button type="button" class="pt-btn" id="authSubmit">Sign in</button>
       </div>
     </div>
-    ${body}
-  `;
-}
+  </div>
 
-function finalWinnerMarkup(winner, poll) {
-  return `
-    <div class="result-winner">
-      <strong>${escapeHtml(winner.name)} won.</strong>
-      Voting ended ${escapeHtml(formatCloseTime(poll.closes))}.
+  <!-- Admin Proposal Editor Modal -->
+  <div class="pt-modal" id="proposalModal" role="dialog" aria-modal="true" aria-labelledby="proposalModalTitle" hidden>
+    <div class="pt-modal__card pt-modal__card--wide">
+      <h2 id="proposalModalTitle">Proposal</h2>
+      <p class="pt-modal__sub">The snapshot block is frozen into proposal settings and historical balance reads.</p>
+      <form class="pt-form" id="proposalForm">
+        <div class="pt-form__grid">
+          <label>Short title
+            <input class="pt-input" id="proposalDeckTitleInput" name="deckTitle" type="text" placeholder="Relay spend" autocomplete="off" required>
+          </label>
+          <label>Type
+            <input class="pt-input" id="proposalTypeInput" name="type" type="text" placeholder="Infrastructure" autocomplete="off" required>
+          </label>
+          <label>Closes (UTC)
+            <input class="pt-input" id="proposalClosesInput" name="closes" type="datetime-local" required>
+          </label>
+          <label>Snapshot block
+            <input class="pt-input" id="proposalSnapshotInput" name="snapshotBlock" type="number" min="1" step="1" inputmode="numeric" required>
+          </label>
+          <label>Winner (set after close)
+            <select class="pt-input" id="proposalWinnerInput" name="winnerChoiceId"></select>
+          </label>
+        </div>
+        <label>Question
+          <textarea class="pt-input" id="proposalTitleInput" name="title" rows="2" required></textarea>
+        </label>
+        <label>Description
+          <textarea class="pt-input" id="proposalDescriptionInput" name="description" rows="3" required></textarea>
+        </label>
+        <div class="pt-form__choices">
+          <span class="pt-field-label">Choices</span>
+          <div class="pt-choice-editor" id="proposalChoicesList"></div>
+          <button type="button" class="pt-btn-sec" id="addChoiceBtn">Add choice</button>
+        </div>
+        <p class="pt-field-help">Choice IDs are generated automatically from each label.</p>
+        <p class="pt-modal__error" id="proposalFormError" hidden>Proposal is invalid.</p>
+        <div class="pt-modal__actions">
+          <button type="button" class="pt-btn-sec" id="proposalCancelBtn">Cancel</button>
+          <button type="submit" class="pt-btn" id="proposalSaveBtn">Save proposal</button>
+        </div>
+      </form>
     </div>
-  `;
-}
+  </div>
 
-function renderWallet() {
-  const poll = selectedPoll();
-  const choice = selectedChoice();
-  const closed = isPollClosed(poll);
-  const winner = pollWinnerChoice(poll);
-  els.walletAddress.textContent = shortAddress(account);
-  els.tokenSymbol.textContent = token.symbol || 'RATSPEAK';
-  els.eligibilityStatus.className = 'eligibility-value';
-  if (account && !token.loading && !token.error) {
-    els.eligibilityStatus.classList.add(hasSnapshotEligibility() ? 'is-eligible' : 'is-ineligible');
-  }
-  els.eligibilityStatus.innerHTML = eligibilityMarkup();
-  els.snapshotBlock.textContent = formatBlock(poll.snapshotBlock);
-  els.selectedChoice.textContent = closed && winner ? `${winner.name} won` : choice ? choice.name : 'Pick an option';
-  els.castVoteBtn.disabled = casting || token.loading || !account || !selectedChoiceId || !hasSnapshotEligibility() || closed;
-  els.castVoteBtn.hidden = closed || !account;
-  els.connectSideBtn.hidden = closed || Boolean(account);
-
-  if (casting) {
-    els.castVoteBtn.innerHTML = 'Waiting for signature...';
-  } else if (!account) {
-    els.castVoteBtn.innerHTML = 'Sign vote';
-  } else if (token.loading) {
-    els.castVoteBtn.innerHTML = 'Reading snapshot...';
-  } else if (token.error) {
-    els.castVoteBtn.innerHTML = 'Snapshot unavailable';
-  } else if (closed) {
-    els.castVoteBtn.innerHTML = 'Poll closed';
-  } else if (!hasSnapshotEligibility()) {
-    els.castVoteBtn.innerHTML = 'Not eligible';
-  } else {
-    els.castVoteBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sign vote';
-  }
-
-  if (closed) {
-    els.walletStatus.textContent = winner
-      ? `Voting ended ${formatCloseTime(poll.closes)}. ${winner.name} was the final winner.`
-      : `Voting ended ${formatCloseTime(poll.closes)}.`;
-  }
-
-  if (account) {
-    if (!closed) {
-      if (token.loading) {
-        els.walletStatus.textContent = `Checking eligibility at ${formatBaseBlock(poll.snapshotBlock)}.`;
-      } else if (token.error) {
-        els.walletStatus.textContent = 'Eligibility check failed. Try again later.';
-      } else if (hasSnapshotEligibility()) {
-        els.walletStatus.textContent = `Eligible at ${formatBaseBlock(poll.snapshotBlock)}. Each eligible wallet counts as one vote.`;
-      } else {
-        els.walletStatus.textContent = `Ineligible at ${formatBaseBlock(poll.snapshotBlock)}. This poll requires at least 1 ${token.symbol || 'token'} at the snapshot block.`;
-      }
-    }
-    els.connectBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Connected</span>';
-    els.connectBtn.disabled = true;
-    els.connectBtn.setAttribute('aria-disabled', 'true');
-  } else {
-    if (!closed) els.walletStatus.textContent = `Connect a wallet to check eligibility at ${formatBaseBlock(poll.snapshotBlock)}.`;
-    els.connectBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 14h.01"/><path d="M2 10h20"/></svg><span>Connect</span>';
-    els.connectBtn.disabled = false;
-    els.connectBtn.removeAttribute('aria-disabled');
-    els.connectSideBtn.className = 'primary-btn';
-    els.connectSideBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M16 14h.01"/><path d="M2 10h20"/></svg>Connect wallet';
-  }
-
-}
-
-function renderAdmin() {
-  applyAdminMode();
-  if (!els.adminStatus) return;
-  els.adminStatus.textContent = ADMIN_MODE
-    ? 'Unlocked with the shared admin token.'
-    : 'Open this page with ?admin and sign in.';
-}
-
-function applyAdminMode() {
-  document.body.classList.toggle('public-mode', !ADMIN_MODE);
-}
-
-async function refreshSnapshotBalance() {
-  if (!account) return;
-  const poll = selectedPoll();
-  const requestId = ++balanceRequestId;
-  token = { ...token, snapshotBlock: poll.snapshotBlock, loading: true, error: null };
-  render();
-
-  try {
-    const snapshot = await fetchSnapshotBalance(poll, account);
-    if (requestId !== balanceRequestId || poll.id !== selectedPoll().id) return;
-    const decimals = Number.isInteger(snapshot.tokenDecimals) ? snapshot.tokenDecimals : 18;
-    const rawBalance = parseSnapshotRawBalance(snapshot.rawBalance);
-    token = {
-      decimals,
-      symbol: snapshot.tokenSymbol || 'RATSPEAK',
-      rawBalance,
-      displayBalance: snapshot.displayBalance || '0',
-      snapshotBlock: snapshot.snapshotBlock || poll.snapshotBlock,
-      loading: false,
-      error: null
-    };
-    render();
-  } catch (err) {
-    if (requestId !== balanceRequestId || poll.id !== selectedPoll().id) return;
-    token = {
-      ...token,
-      rawBalance: 0n,
-      displayBalance: '0',
-      snapshotBlock: poll.snapshotBlock,
-      loading: false,
-      error: err && err.message ? err.message : 'Snapshot read failed'
-    };
-    render();
-    throw err;
-  }
-}
-
-async function fetchSnapshotBalance(poll, address) {
-  const url = new URL(SNAPSHOT_API_URL, window.location.href);
-  url.searchParams.set('pollId', poll.id);
-  url.searchParams.set('address', address);
-  const resp = await fetch(url, { cache: 'no-store' });
-  const data = await resp.json().catch(() => ({}));
-  if (!resp.ok) throw new Error(data.error || `Snapshot read failed (${resp.status})`);
-  if (!data.snapshot) throw new Error('Snapshot read failed');
-  return data.snapshot;
-}
-
-function parseSnapshotRawBalance(value) {
-  try {
-    const raw = BigInt(String(value || '0'));
-    return raw > 0n ? raw : 0n;
-  } catch {
-    return 0n;
-  }
-}
-
-async function refreshResults(options = {}) {
-  const poll = selectedPoll();
-  const requestId = ++resultsRequestId;
-  const keepData = resultsState.pollId === poll.id ? resultsState.data : null;
-  resultsState = {
-    pollId: poll.id,
-    loading: true,
-    error: null,
-    data: keepData
-  };
-  if (!options.silent) renderResults();
-
-  try {
-    const resp = await fetch(`${VOTE_API_URL}?pollId=${encodeURIComponent(poll.id)}`, { cache: 'no-store' });
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) throw new Error(data.error || `Results unavailable (${resp.status})`);
-    if (requestId !== resultsRequestId || selectedPoll().id !== poll.id) return;
-    resultsState = {
-      pollId: poll.id,
-      loading: false,
-      error: null,
-      data: data.results || null
-    };
-    renderResults();
-  } catch (err) {
-    if (requestId !== resultsRequestId || selectedPoll().id !== poll.id) return;
-    resultsState = {
-      pollId: poll.id,
-      loading: false,
-      error: err && err.message ? err.message : 'Results unavailable',
-      data: keepData
-    };
-    renderResults();
-    throw err;
-  }
-}
-
-function reportResultsError(err) {
-  console.warn(err);
-}
-
-async function signSnapshotVote() {
-  if (!account) {
-    await connectWallet().catch(err => {
-      console.warn(err);
-      toast('Wallet connection failed.');
-    });
-  }
-  if (!account) return;
-  try {
-    await refreshSnapshotBalance();
-  } catch (err) {
-    console.warn(err);
-    toast('Snapshot balance read failed.');
-    return;
-  }
-  if (!hasSnapshotEligibility()) {
-    toast('This wallet is not eligible at the snapshot block.');
-    return;
-  }
-
-  const poll = selectedPoll();
-  const choice = selectedChoice();
-  if (isPollClosed(poll)) {
-    toast('This poll is closed.');
-    return;
-  }
-  const message = {
-    kind: VOTE_KIND,
-    pollId: poll.id,
-    choiceId: choice.id,
-    voter: account,
-    tokenContract: TOKEN_ADDRESS,
-    snapshotBlock: BigInt(poll.snapshotBlock),
-    strategy: VOTE_STRATEGY,
-    nonce: makeNonce(),
-    createdAt: BigInt(Date.now())
-  };
-
-  casting = true;
-  render();
-  try {
-    const signature = await signTypedData({
-      domain: VOTE_DOMAIN,
-      types: VOTE_TYPES,
-      primaryType: 'Vote',
-      message
-    });
-    const resp = await fetch(VOTE_API_URL, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        message: serializableVoteMessage(message),
-        signature
-      })
-    });
-    const data = await resp.json().catch(() => ({}));
-    if (!resp.ok) throw new Error(data.error || `Vote failed (${resp.status})`);
-
-    if (data.results) {
-      resultsState = {
-        pollId: poll.id,
-        loading: false,
-        error: null,
-        data: data.results
-      };
-    } else {
-      await refreshResults({ silent: true }).catch(reportResultsError);
-    }
-    toast(data.ignored ? 'A newer signed vote is already recorded.' : 'Vote signed and recorded.');
-  } catch (err) {
-    console.warn(err);
-    toast(err && err.message ? err.message : 'Vote signature was not recorded.');
-  } finally {
-    casting = false;
-    render();
-  }
-}
-
-function reportBalanceError(err) {
-  console.warn(err);
-  toast('Connected, but snapshot balance read failed.');
-}
-
-function showAuthModal(message) {
-  els.authPassword.value = '';
-  els.authError.textContent = message || 'Invalid token.';
-  els.authError.classList.toggle('show', Boolean(message));
-  els.authSubmit.disabled = false;
-  els.authModal.classList.add('show');
-  setTimeout(() => els.authPassword.focus(), 0);
-}
-
-function hideAuthModal() {
-  els.authModal.classList.remove('show');
-  els.authPassword.value = '';
-  els.authError.classList.remove('show');
-}
-
-function exitAdminIntent() {
-  const url = new URL(window.location.href);
-  url.searchParams.delete('admin');
-  window.history.replaceState({}, '', url.pathname + (url.search ? url.search : '') + url.hash);
-  ADMIN_INTENT = false;
-  clearAdminToken();
-  hideAuthModal();
-  render();
-}
-
-function verifyAdminToken(tokenValue) {
-  return fetch(PROPOSAL_API_URL + '?auth=check', {
-    method: 'GET',
-    cache: 'no-store',
-    headers: { Authorization: 'Bearer ' + tokenValue }
-  }).then(resp => {
-    if (resp.ok) return 'ok';
-    if (resp.status === 401) return 'bad';
-    if (resp.status === 503) return 'unconfigured';
-    return 'error';
-  }, () => 'error');
-}
-
-function unlockAdmin() {
-  ADMIN_MODE = true;
-  try {
-    sessionStorage.setItem(ADMIN_TOKEN_KEY, adminToken);
-  } catch (e) {}
-  hideAuthModal();
-  render();
-  toast('Admin mode unlocked.');
-}
-
-function lockAdmin(message) {
-  ADMIN_MODE = false;
-  applyAdminMode();
-  if (message) toast(message);
-  render();
-}
-
-function attemptAdminUnlock() {
-  if (!ADMIN_INTENT) return;
-  if (!adminToken) {
-    showAuthModal();
-    return;
-  }
-  verifyAdminToken(adminToken).then(result => {
-    if (result === 'ok') {
-      unlockAdmin();
-      return;
-    }
-    if (result === 'bad') {
-      clearAdminToken();
-      showAuthModal('Saved token rejected. Sign in again.');
-      return;
-    }
-    if (result === 'unconfigured') {
-      clearAdminToken();
-      showAuthModal('Server has no shared admin token configured. Set TASKS_ADMIN_TOKEN.');
-      return;
-    }
-    toast('Could not verify admin session.');
-  });
-}
-
-function submitAuth() {
-  const value = els.authPassword.value.trim();
-  if (!value) {
-    els.authError.textContent = 'Enter a token.';
-    els.authError.classList.add('show');
-    return;
-  }
-  els.authSubmit.disabled = true;
-  els.authError.classList.remove('show');
-  verifyAdminToken(value).then(result => {
-    if (result !== 'ok') {
-      els.authSubmit.disabled = false;
-      if (result === 'bad') els.authError.textContent = 'Invalid token.';
-      else if (result === 'unconfigured') els.authError.textContent = 'Server has no shared admin token configured. Set TASKS_ADMIN_TOKEN.';
-      else els.authError.textContent = 'Verification failed. Try again.';
-      els.authError.classList.add('show');
-      els.authPassword.select();
-      return;
-    }
-    adminToken = value;
-    unlockAdmin();
-  });
-}
-
-function makeNonce() {
-  const bytes = new Uint8Array(16);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-}
-
-function escapeHtml(value) {
-  return String(value || '').replace(/[&<>"']/g, ch => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[ch]));
-}
-
-function proposalDraft() {
-  const closes = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().replace(/\.\d{3}Z$/, 'Z');
-  return {
-    id: '',
-    title: '',
-    deckTitle: '',
-    type: 'Proposal',
-    snapshotBlock: SNAPSHOT_BLOCK,
-    closes,
-    description: '',
-    winnerChoiceId: '',
-    choices: [
-      { id: 'option-a', name: 'Option A', detail: '' },
-      { id: 'option-b', name: 'Option B', detail: '' }
-    ],
-    createdAt: '',
-    updatedAt: ''
-  };
-}
-
-function openProposalEditor(poll) {
-  if (!ADMIN_MODE) {
-    toast('Admin mode is required.');
-    return;
-  }
-  const draft = poll || proposalDraft();
-  editingProposalId = poll ? poll.id : null;
-  els.proposalModalTitle.textContent = poll ? 'Edit proposal' : 'New proposal';
-  els.proposalDeckTitleInput.value = draft.deckTitle || '';
-  els.proposalTypeInput.value = draft.type || '';
-  els.proposalClosesInput.value = closeTimeToInput(draft.closes);
-  els.proposalSnapshotInput.value = String(draft.snapshotBlock || SNAPSHOT_BLOCK);
-  els.proposalTitleInput.value = draft.title || '';
-  els.proposalDescriptionInput.value = draft.description || '';
-  renderWinnerOptions(draft);
-  renderChoiceEditor(draft.choices || []);
-  els.proposalFormError.classList.remove('show');
-  els.proposalModal.classList.add('show');
-  setTimeout(() => els.proposalDeckTitleInput.focus(), 0);
-}
-
-function closeProposalEditor() {
-  editingProposalId = null;
-  els.proposalModal.classList.remove('show');
-  els.proposalForm.reset();
-  els.proposalChoicesList.innerHTML = '';
-  els.proposalFormError.classList.remove('show');
-}
-
-function renderChoiceEditor(choices) {
-  const source = choices.length >= 2 ? choices : proposalDraft().choices;
-  els.proposalChoicesList.innerHTML = source.map(choice => choiceRowHtml(choice)).join('');
-}
-
-function renderWinnerOptions(draft) {
-  const options = (draft.choices || [])
-    .filter(choice => choice && choice.name)
-    .map(choice => {
-      const id = choice.id || slugify(choice.name, '');
-      const selected = draft.winnerChoiceId === id ? ' selected' : '';
-      return `<option value="${escapeHtml(id)}"${selected}>${escapeHtml(choice.name)}</option>`;
-    });
-  els.proposalWinnerInput.innerHTML = ['<option value="">None yet</option>', ...options].join('');
-}
-
-function choiceRowHtml(choice) {
-  return `
-    <div class="choice-row" data-choice-row>
-      <label>Label
-        <input data-choice-name type="text" maxlength="120" value="${escapeHtml(choice.name || '')}" placeholder="Choice label" required>
-      </label>
-      <label>Detail
-        <input data-choice-detail type="text" maxlength="220" value="${escapeHtml(choice.detail || '')}" placeholder="What this option means">
-      </label>
-      <button type="button" data-remove-choice aria-label="Remove choice">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-      </button>
-    </div>
-  `;
-}
-
-function addChoiceRow(choice = { name: '', detail: '' }) {
-  els.proposalChoicesList.insertAdjacentHTML('beforeend', choiceRowHtml(choice));
-  const rows = els.proposalChoicesList.querySelectorAll('[data-choice-row]');
-  const last = rows[rows.length - 1];
-  last?.querySelector('[data-choice-name]')?.focus();
-}
-
-function removeChoiceRow(button) {
-  const rows = els.proposalChoicesList.querySelectorAll('[data-choice-row]');
-  if (rows.length <= 2) {
-    toast('At least two choices are required.');
-    return;
-  }
-  button.closest('[data-choice-row]')?.remove();
-}
-
-function readChoiceRows() {
-  const seen = new Set();
-  const rows = Array.from(els.proposalChoicesList.querySelectorAll('[data-choice-row]'));
-  const choices = rows.map((row, index) => {
-    const name = cleanText(row.querySelector('[data-choice-name]')?.value, '', 120);
-    const detail = cleanText(row.querySelector('[data-choice-detail]')?.value, '', 220);
-    if (!name) throw new Error('Every choice needs a label.');
-    const id = uniqueChoiceId(name, seen, index);
-    if (seen.has(id)) throw new Error(`Duplicate choice ID: ${id}`);
-    seen.add(id);
-    return { id, name, detail };
-  });
-  if (choices.length < 2) throw new Error('Add at least two choices.');
-  return choices;
-}
-
-function uniqueChoiceId(name, seen, index) {
-  const base = slugify(name, `choice-${index + 1}`);
-  let id = base;
-  let suffix = 2;
-  while (seen.has(id)) {
-    id = `${base}-${suffix}`;
-    suffix += 1;
-  }
-  return id;
-}
-
-function uniquePollId(value) {
-  const base = slugify(value, `proposal-${Date.now().toString(36)}`);
-  let id = base;
-  let suffix = 2;
-  const existing = new Set(polls.map(poll => poll.id).filter(id => id !== editingProposalId));
-  while (existing.has(id)) {
-    id = `${base}-${suffix}`;
-    suffix += 1;
-  }
-  return id;
-}
-
-function proposalFromForm() {
-  const snapshotBlock = Number(els.proposalSnapshotInput.value);
-  if (!Number.isSafeInteger(snapshotBlock) || snapshotBlock <= 0) {
-    throw new Error('Snapshot block must be a positive whole number.');
-  }
-
-  const title = cleanText(els.proposalTitleInput.value, '', 220);
-  const deckTitle = cleanText(els.proposalDeckTitleInput.value, '', 80);
-  const type = cleanText(els.proposalTypeInput.value, '', 48);
-  const description = cleanText(els.proposalDescriptionInput.value, '', 280);
-  if (!title || !deckTitle || !type || !description) {
-    throw new Error('Title, short title, type, and description are required.');
-  }
-  const closes = inputToCloseTime(els.proposalClosesInput.value);
-  if (!closes) throw new Error('Close time must include a UTC date and time.');
-
-  const choices = readChoiceRows();
-  const winnerChoiceId = String(els.proposalWinnerInput.value || '');
-  if (winnerChoiceId && !choices.some(choice => choice.id === winnerChoiceId)) {
-    throw new Error('Winner must match one of the current choices. Reopen the editor after changing choices.');
-  }
-
-  const old = editingProposalId ? polls.find(poll => poll.id === editingProposalId) : null;
-  const now = new Date().toISOString();
-  return {
-    id: old?.id || uniquePollId(deckTitle || title),
-    title,
-    deckTitle,
-    type,
-    snapshotBlock,
-    closes,
-    description,
-    winnerChoiceId,
-    choices,
-    createdAt: old?.createdAt || now,
-    updatedAt: now
-  };
-}
-
-function saveProposalFromForm(event) {
-  event.preventDefault();
-  if (!ADMIN_MODE) {
-    toast('Admin mode is required.');
-    return;
-  }
-
-  let proposal;
-  try {
-    proposal = proposalFromForm();
-  } catch (err) {
-    els.proposalFormError.textContent = err && err.message ? err.message : 'Proposal is invalid.';
-    els.proposalFormError.classList.add('show');
-    return;
-  }
-
-  const nextPolls = polls.slice();
-  const existingIndex = editingProposalId ? nextPolls.findIndex(poll => poll.id === editingProposalId) : -1;
-  if (existingIndex >= 0) nextPolls[existingIndex] = proposal;
-  else nextPolls.unshift(proposal);
-  pollState = normalizePollState({ version: 1, polls: nextPolls });
-  polls = pollState.polls;
-  userSelectedPoll = true;
-  selectedPollId = proposal.id;
-  selectedChoiceId = proposal.choices[0].id;
-  resetSnapshotBalance();
-  savePollState();
-  closeProposalEditor();
-  render();
-  if (account) refreshSnapshotBalance().catch(reportBalanceError);
-  refreshResults().catch(reportResultsError);
-}
-
-function deleteSelectedProposal() {
-  if (!ADMIN_MODE) {
-    toast('Admin mode is required.');
-    return;
-  }
-  const poll = selectedPoll();
-  if (!poll) return;
-  if (polls.length <= 1) {
-    toast('At least one proposal is required.');
-    return;
-  }
-  if (!window.confirm(`Remove "${poll.deckTitle}"? This deletes the proposal from the public vote list.`)) {
-    return;
-  }
-
-  const nextPolls = polls.filter(item => item.id !== poll.id);
-  pollState = normalizePollState({ version: 1, polls: nextPolls });
-  polls = pollState.polls;
-  userSelectedPoll = false;
-  selectedPollId = preferredPollId(polls);
-  selectedChoiceId = (polls.find(item => item.id === selectedPollId) || polls[0]).choices[0].id;
-  resetSnapshotBalance();
-  savePollState();
-  render();
-  if (account) refreshSnapshotBalance().catch(reportBalanceError);
-  refreshResults().catch(reportResultsError);
-  toast('Proposal removed.');
-}
-
-function toast(message) {
-  els.toast.textContent = message;
-  els.toast.classList.add('show');
-  clearTimeout(toast._timer);
-  toast._timer = setTimeout(() => els.toast.classList.remove('show'), 2400);
-}
-
-function syncNavbar() {
-  els.navbar.classList.toggle('scrolled', window.scrollY > 8);
-}
-
-function closeMobileMenu() {
-  els.navMobileMenu.classList.remove('open');
-  els.navHamburger.setAttribute('aria-expanded', 'false');
-}
-
-function toggleMobileMenu() {
-  const nextOpen = !els.navMobileMenu.classList.contains('open');
-  els.navMobileMenu.classList.toggle('open', nextOpen);
-  els.navHamburger.setAttribute('aria-expanded', String(nextOpen));
-}
-
-els.connectBtn.addEventListener('click', () => {
-  if (account) return;
-  connectWallet().catch(err => {
-    console.warn(err);
-    toast('Wallet connection failed.');
-  });
-});
-els.connectSideBtn.addEventListener('click', () => {
-  if (account) return;
-  connectWallet().catch(err => {
-    console.warn(err);
-    toast('Wallet connection failed.');
-  });
-});
-els.castVoteBtn.addEventListener('click', () => signSnapshotVote());
-els.newProposalBtn.addEventListener('click', () => openProposalEditor(null));
-els.editProposalBtn.addEventListener('click', () => openProposalEditor(selectedPoll()));
-els.deleteProposalBtn.addEventListener('click', deleteSelectedProposal);
-els.addChoiceBtn.addEventListener('click', () => addChoiceRow());
-els.proposalChoicesList.addEventListener('click', event => {
-  const removeButton = event.target.closest('[data-remove-choice]');
-  if (removeButton) removeChoiceRow(removeButton);
-});
-els.proposalCancelBtn.addEventListener('click', closeProposalEditor);
-els.proposalForm.addEventListener('submit', saveProposalFromForm);
-els.authSubmit.addEventListener('click', submitAuth);
-els.authCancel.addEventListener('click', exitAdminIntent);
-els.authPassword.addEventListener('keydown', event => {
-  if (event.key === 'Enter') {
-    event.preventDefault();
-    submitAuth();
-  }
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    exitAdminIntent();
-  }
-});
-els.proposalModal.addEventListener('click', event => {
-  if (event.target === els.proposalModal) closeProposalEditor();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && els.proposalModal.classList.contains('show')) closeProposalEditor();
-  if (event.key === 'Escape') closeMobileMenu();
-});
-window.addEventListener('scroll', syncNavbar, { passive: true });
-els.navHamburger.addEventListener('click', event => {
-  event.stopPropagation();
-  toggleMobileMenu();
-});
-els.navMobileMenu.addEventListener('click', event => {
-  if (event.target.closest('a')) closeMobileMenu();
-});
-document.addEventListener('click', event => {
-  if (!els.navMobileMenu.classList.contains('open')) return;
-  if (event.target.closest('#navMobileMenu') || event.target.closest('#navHamburger')) return;
-  closeMobileMenu();
-});
-
-const PORTAL_TABS = {
-  identity: { btn: document.getElementById('tabIdentityBtn'), panel: document.getElementById('tabIdentity') },
-  badge: { btn: document.getElementById('tabBadgeBtn'), panel: document.getElementById('tabBadge') },
-  perks: { btn: document.getElementById('tabPerksBtn'), panel: document.getElementById('tabPerks') },
-  voting: { btn: document.getElementById('tabVotingBtn'), panel: document.getElementById('tabVoting') }
-};
-const tabEls = {
-  identityChip: document.getElementById('identityChip'),
-  badgeChip: document.getElementById('badgeChip'),
-  perksChip: document.getElementById('perksChip')
-};
-
-function selectPortalTab(name) {
-  // Voting is parked until the next poll: hidden and unroutable unless the
-  // admin mode is unlocked.
-  if (name === 'voting' && !ADMIN_MODE) name = 'identity';
-  const active = PORTAL_TABS[name] ? name : 'identity';
-  for (const [key, tab] of Object.entries(PORTAL_TABS)) {
-    const selected = key === active;
-    tab.panel.hidden = !selected;
-    tab.btn.classList.toggle('active', selected);
-    tab.btn.setAttribute('aria-selected', String(selected));
-    if (selected) tab.btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }
-  try { history.replaceState({}, '', '#' + active); } catch (e) {}
-}
-
-for (const [key, tab] of Object.entries(PORTAL_TABS)) {
-  tab.btn.addEventListener('click', () => selectPortalTab(key));
-}
-
-onAccountChange(next => {
-  account = next;
-  resetSnapshotBalance();
-  if (account) refreshSnapshotBalance().catch(reportBalanceError);
-  render();
-});
-
-initBadgeTab({
-  els: {
-    main: document.getElementById('badgeMain'),
-    steps: [...document.querySelectorAll('#badgeStepper .id-step-row')].map(row => ({ row, dot: row.querySelector('.id-step-dot') }))
-  },
-  toast,
-  onChipChange(chip) {
-    tabEls.badgeChip.className = 'tab-chip' + (chip.tone ? ' ' + chip.tone : '');
-    tabEls.badgeChip.innerHTML = '<span class="dot"></span>' + chip.text;
-  }
-});
-
-initPerksTab({
-  els: {
-    main: document.getElementById('perksMain'),
-    steps: [...document.querySelectorAll('#perksStepper .id-step-row')].map(row => ({ row, dot: row.querySelector('.id-step-dot') }))
-  },
-  toast,
-  onChipChange(chip) {
-    tabEls.perksChip.className = 'tab-chip' + (chip.tone ? ' ' + chip.tone : '');
-    tabEls.perksChip.innerHTML = '<span class="dot"></span>' + chip.text;
-  }
-});
-
-initIdentityTab({
-  els: {
-    main: document.getElementById('identityMain'),
-    steps: [...document.querySelectorAll('#identityStepper .id-step-row')].map(row => ({ row, dot: row.querySelector('.id-step-dot') })),
-    walletPanel: document.getElementById('identityWalletPanel'),
-    walletAddress: document.getElementById('identityWalletAddress'),
-    walletBadge: document.getElementById('identityWalletBadge')
-  },
-  toast,
-  onChipChange(chip) {
-    tabEls.identityChip.className = 'tab-chip' + (chip.tone ? ' ' + chip.tone : '');
-    tabEls.identityChip.innerHTML = '<span class="dot"></span>' + chip.text;
-  }
-});
-
-syncNavbar();
-render();
-hydratePollsFromApi();
-refreshResults().catch(reportResultsError);
-window.setInterval(() => refreshResults({ silent: true }).catch(reportResultsError), RESULTS_POLL_MS);
-attemptAdminUnlock();
-selectPortalTab(window.location.hash.replace('#', '') || 'identity');
-initWallet().catch(err => console.warn('Wallet preload failed', err));
-</script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

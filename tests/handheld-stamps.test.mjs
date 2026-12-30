@@ -105,7 +105,7 @@ test('fixed-point targets round up to whole bits', () => {
 });
 
 // The page's own install step, run against a simulated handheld.
-const html = flasherPage('download.html');
+const html = flasherPage('flash.html');
 function extract(name) {
   const match = new RegExp(`(?:async )?function ${name}\\(`).exec(html);
   assert.ok(match, `missing ${name}`);

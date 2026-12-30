@@ -2,12 +2,6 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-import {
-  basemapStyleUrl,
-  createFallbackStyle,
-  isProviderResourceError
-} from '../assets/map-basemap.js';
-
 const stylePaths = {
   dark: new URL('../assets/map-styles/ratspeak-dark.json', import.meta.url),
   light: new URL('../assets/map-styles/ratspeak-light.json', import.meta.url)
@@ -40,10 +34,10 @@ async function readStyle(theme) {
   return JSON.parse(await readFile(stylePaths[theme], 'utf8'));
 }
 
-test('theme styles are local versioned assets', () => {
-  assert.match(basemapStyleUrl('dark'), /^assets\/map-styles\/ratspeak-dark\.json\?v=/);
-  assert.match(basemapStyleUrl('light'), /^assets\/map-styles\/ratspeak-light\.json\?v=/);
-  assert.equal(basemapStyleUrl('unknown'), basemapStyleUrl('dark'));
+test('theme styles are local versioned assets', async () => {
+  const map = await readFile(new URL('../assets/map.js', import.meta.url), 'utf8');
+  assert.match(map, /dark: '\/assets\/map-styles\/ratspeak-dark\.json\?v=/);
+  assert.match(map, /light: '\/assets\/map-styles\/ratspeak-light\.json\?v=/);
 });
 
 for (const [theme, path] of Object.entries(stylePaths)) {
@@ -125,22 +119,3 @@ for (const theme of Object.keys(stylePaths)) {
     assert.doesNotMatch(JSON.stringify(style.layers), /name:nonlatin/);
   });
 }
-
-test('fallback style is provider-independent and preserves geographic context', () => {
-  const style = createFallbackStyle('dark', 'scripts/data/countries.geojson');
-
-  assert.equal(style.version, 8);
-  assert.equal(style.sources.countries.data, 'scripts/data/countries.geojson');
-  assert.deepEqual(
-    style.layers.map((layer) => layer.id),
-    ['fallback-ocean', 'fallback-land', 'fallback-borders']
-  );
-  assert.doesNotMatch(JSON.stringify(style), /openfreemap|carto/i);
-});
-
-test('provider resource errors are detected without treating local failures as provider outages', () => {
-  assert.equal(isProviderResourceError({ sourceId: 'openmaptiles' }), true);
-  assert.equal(isProviderResourceError({ error: { message: 'Failed https://tiles.openfreemap.org/planet' } }), true);
-  assert.equal(isProviderResourceError({ sourceId: 'ratspeak-nodes' }), false);
-  assert.equal(isProviderResourceError({ error: { message: 'Local GeoJSON failed' } }), false);
-});

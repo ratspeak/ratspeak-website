@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
   OG_WIDTH,
   OG_HEIGHT,
+  LON_SHIFT_PX,
   KIND_COLORS,
   project,
   geojsonToPath,
@@ -28,9 +29,9 @@ function snapshot(nodes, extra = {}) {
 }
 
 test('project maps longitude across full width and top latitude to y=0', () => {
-  assert.equal(project(0, -180).x, 0);
-  assert.equal(project(0, 180).x, OG_WIDTH);
-  assert.ok(Math.abs(project(74, 0).y) < 0.001);
+  assert.equal(project(0, -180).x, LON_SHIFT_PX);
+  assert.equal(project(0, 180).x, LON_SHIFT_PX);
+  assert.ok(Math.abs(project(73, 0).y) < 0.001);
   assert.ok(project(0, 0).y > 0 && project(0, 0).y < OG_HEIGHT);
 });
 

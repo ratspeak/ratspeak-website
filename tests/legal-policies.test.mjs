@@ -28,8 +28,8 @@ test('public policies keep the release terms proportionate and complete', () => 
     'the conduct standard should lead with broad user safety, not one specific abuse category'
   );
 
-  for (const control of ['Block:', 'Leave:', 'Report:']) {
-    assert.ok(guidelines.includes(control), `missing ${control} control`);
+  for (const control of ['Block', 'Leave', 'Report']) {
+    assert.match(guidelines, new RegExp(`<strong>${control}:?<\\/strong>|${control}:`), `missing ${control} control`);
   }
   assert.match(support, /mail@ratspeak\.org/);
   assert.match(support, /Do not attach illegal, exploitative, or non-consensual material/);

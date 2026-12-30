@@ -111,6 +111,76 @@
       "statusCode": 308
     },
     {
+      "source": "/letter",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/letter.html",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/lang",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/lang/:path*",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/es",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/es/:path*",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/fa",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/fa/:path*",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/pt",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/pt/:path*",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/ru",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/ru/:path*",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/uk",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
+      "source": "/uk/:path*",
+      "destination": "/",
+      "statusCode": 308
+    },
+    {
       "source": "/download",
       "destination": "/download.html",
       "statusCode": 308
@@ -220,9 +290,6 @@
     },
     "api/identity.js": {
       "maxDuration": 10
-    },
-    "api/perks.js": {
-      "maxDuration": 10
     }
   },
   "headers": [
@@ -270,15 +337,6 @@
         {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; connect-src 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'"
-        }
-      ]
-    },
-    {
-      "source": "/lang/(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         }
       ]
     }

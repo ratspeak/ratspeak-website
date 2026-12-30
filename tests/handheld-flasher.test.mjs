@@ -6,7 +6,7 @@ import { handheldPackage, handheldRelease, identifyHandheldImage, isLauncherImag
   validateHandheldImage, verifyHandheldDownload, sha256Hex } from '../assets/js/handheld-release.js';
 import { allFlasherPages, flasherPage } from './flasher-page.mjs';
 
-const downloadHtml = flasherPage('download.html');
+const downloadHtml = flasherPage('flash.html');
 
 function extractFunction(name) {
   const start = downloadHtml.indexOf(`function ${name}(`);
@@ -44,7 +44,7 @@ test('erase confirmation uses conditional data-loss copy', () => {
   assert.match(extractFunction('confirmFactoryInstall'), /All data in internal storage will be lost/);
   assert.doesNotMatch(allFlasherPages(), /These packages are fresh installs|new Rust messaging backend|Before you flash|This is a fresh install|installDialogBackup/);
   assert.match(downloadHtml, /eraseAll: eraseBeforeFlash/);
-  assert.match(downloadHtml, /<span class="flash-option-pill__label">Full Erase<\/span>/);
+  assert.match(downloadHtml, /<span class="flash-option-pill__label">Full [Ee]rase<\/span>/);
 });
 
 
@@ -67,7 +67,8 @@ function handheldFlow(overrides = {}) {
     confirmFactoryInstall: async () => { calls.push('confirm'); return overrides.accept ?? true; },
     uint8ToBstr: () => 'application', buildPackagePicker: () => calls.push('picker'), DEVICES: { tdeck: {} },
     selectedPackageLabel: () => state.selectedPackage, fetchFirmwareFromRelease: async () => calls.push('fetch'),
-    prepareFileArray: async () => ({ ...prepared, package: state.selectedPackage }) };
+    prepareFileArray: async () => ({ ...prepared, package: state.customFile?.package || state.selectedPackage }),
+    window: { handheldInstalledImage: overrides.installedImage } };
   const run = vm.runInNewContext(`(async ${extractFunction('prepareHandheldInstall')})`, context);
   return { run: () => run({}, prepared, () => {}), calls, state };
 }
@@ -105,6 +106,28 @@ test('default package follows the installed arrangement, explicit selection does
   const explicit = handheldFlow({ installed: { package: 'standalone' }, state: { packageExplicit: true },
     plan: { installMode: undefined }, accept: false });
   assert.equal(await explicit.run(), null); assert.deepEqual(explicit.calls, ['confirm']);
+});
+
+test('the Handhelds tab keeps the installed package unless the visitor chose another', async () => {
+  const asked = [];
+  const update = handheldFlow({ installed: { package: 'standalone' }, state: { device: 'custom' },
+    installedImage: async (...args) => { asked.push(args); return { package: 'standalone' }; } });
+  const result = await update.run();
+  assert.deepEqual([result.package, result.installMode], ['standalone', 'update']);
+  assert.deepEqual(asked, [['tdeck', 'standalone']]);
+  assert.deepEqual(update.calls, []);
+
+  // Chosen by the visitor, or a file from the Custom tab: the image stays, and an erase needs consent.
+  for (const installedImage of [async () => null, undefined]) {
+    const chosen = handheldFlow({ installed: { package: 'standalone' }, state: { device: 'custom' }, installedImage,
+      plan: { installMode: undefined }, accept: false });
+    assert.equal(await chosen.run(), null); assert.deepEqual(chosen.calls, ['confirm']);
+  }
+
+  const failed = handheldFlow({ installed: { package: 'rnode' }, state: { device: 'custom' },
+    installedImage: async () => { throw new Error('Download failed (HTTP 502). Nothing has been flashed.'); } });
+  await assert.rejects(failed.run(), /Nothing has been flashed/);
+  assert.deepEqual(failed.calls, []);
 });
 
 function espImage(size, entryOffset) {
