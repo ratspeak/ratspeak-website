@@ -460,7 +460,7 @@ html.page-map body {
   display: flex;
   width: 100%;
   height: 7px;
-  border-radius: 999px;
+  border-radius: 2px;
   overflow: hidden;
   gap: 2px;
   background: var(--hm-well);
@@ -470,7 +470,7 @@ html.page-map body {
   height: 100%;
   border: 0;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 0;
   transition: opacity .15s ease, transform .15s ease;
 }
 .mix-seg.is-dim { opacity: .24; }
@@ -531,7 +531,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   width: 24px;
   height: 24px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted);
   display: inline-grid;
@@ -555,7 +555,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   flex: none;
   height: 26px;
   padding: 0 8px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
@@ -676,7 +676,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   align-items: center;
   gap: 6px;
   padding: 5px 10px 5px 8px;
-  border-radius: 999px;
+  border-radius: 7px;
   border: 1px solid var(--hm-border);
   background: var(--hm-card-soft);
   color: var(--text);
@@ -873,7 +873,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   gap: 5px;
   min-height: 21px;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: 5px;
   border: 1px solid var(--hm-border);
   background: var(--hm-card);
   color: var(--text);
@@ -1166,7 +1166,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   gap: 7px;
   height: 36px;
   padding: 0 13px;
-  border-radius: 999px;
+  border-radius: 9px;
   border: 1px solid var(--hm-border);
   background: var(--map-panel-bg);
   color: var(--text);
@@ -1186,7 +1186,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 9px;
   border: 1px solid var(--hm-border);
   background: var(--map-panel-bg);
   box-shadow: var(--map-ctrl-shadow);
@@ -1197,7 +1197,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   height: 30px;
   padding: 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: transparent;
   color: var(--muted);
   font-size: 12px;
@@ -1215,7 +1215,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   align-items: center;
   gap: 8px 12px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--hm-border);
   background: var(--map-panel-bg);
   color: var(--muted);
@@ -1228,7 +1228,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   display: inline-block;
   width: 70px;
   height: 7px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: linear-gradient(90deg, rgb(24 56 237 / .18), rgb(24 56 237 / .88));
 }
 .page-map[data-theme="dark"] .choro-ramp {
@@ -1239,7 +1239,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   width: 26px;
   height: 26px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: 7px;
   border: 1px solid var(--hm-border);
   background: transparent;
   color: var(--muted);
@@ -1260,7 +1260,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   align-items: center;
   gap: 12px;
   padding: 7px 8px 7px 15px;
-  border-radius: 999px;
+  border-radius: 10px;
   background: var(--ac);
   color: var(--ac-ink);
   font-size: 12.5px;
@@ -1272,7 +1272,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   height: 26px;
   padding: 0 11px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 6px;
   background: color-mix(in srgb, var(--ac-ink) 16%, transparent);
   color: var(--ac-ink);
   font-size: 12px;
@@ -1373,7 +1373,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   gap: 4px;
   max-width: calc(100% - 160px);
   padding: 5px;
-  border-radius: 999px;
+  border-radius: 11px;
   border: 1px solid var(--hm-border);
   background: var(--map-panel-bg);
   box-shadow: var(--map-ctrl-shadow);
@@ -1396,7 +1396,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   gap: 6px;
   height: 32px;
   padding: 0 11px;
-  border-radius: 999px;
+  border-radius: 6px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
@@ -1446,7 +1446,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   align-items: center;
   gap: 8px;
   padding: 7px 13px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--hm-border);
   background: var(--map-panel-strong);
   color: var(--muted);
@@ -1463,7 +1463,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   transform: translateX(-50%);
   z-index: 35;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 9px;
   background: var(--ac);
   color: var(--ac-ink);
   font-size: 12.5px;
@@ -1485,7 +1485,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
 .page-map .maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib { order: 2; }
 
 .page-map .maplibregl-ctrl-group {
-  border-radius: 13px !important;
+  border-radius: 10px !important;
   border: 1px solid var(--hm-border) !important;
   background: var(--map-panel-bg) !important;
   box-shadow: var(--map-ctrl-shadow) !important;
@@ -1516,9 +1516,11 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
 .page-map .maplibregl-ctrl-group button svg { width: 15px; height: 15px; display: block; }
 
 .page-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  box-sizing: border-box;
+  min-width: 26px;
   min-height: 26px;
   margin: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 7px !important;
   border: 1px solid var(--hm-border);
   background: var(--map-attrib-bg) !important;
   color: var(--muted) !important;
@@ -1541,7 +1543,7 @@ button.mix-seg:hover { opacity: 1; filter: brightness(1.1); }
   height: 24px !important;
   top: 0 !important;
   right: 0 !important;
-  border-radius: 999px !important;
+  border-radius: 6px !important;
   background-color: transparent !important;
 }
 .page-map[data-theme="dark"] .maplibregl-ctrl-attrib-button { filter: invert(1) opacity(.78); }

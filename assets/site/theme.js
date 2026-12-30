@@ -1,7 +1,13 @@
-// Light/dark toggle shared by every page; the head boot script sets the first theme (dark unless chosen).
+// Light/dark for every page: follows the device until the button picks the other theme.
+// The head boot script sets the first one. Picking the device's own theme stores 'auto', which follows it again.
 (() => {
   const root = document.documentElement;
   const meta = document.querySelector('meta[name="theme-color"]');
+  const light = matchMedia('(prefers-color-scheme: light)');
+  const device = () => (light.matches ? 'light' : 'dark');
+  const saved = () => {
+    try { return localStorage.getItem('ratspeak-theme'); } catch { return null; }
+  };
 
   function apply(theme) {
     root.setAttribute('data-theme', theme);
@@ -17,13 +23,18 @@
   for (const button of document.querySelectorAll('[data-theme-toggle]')) {
     button.addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('ratspeak-theme', next); } catch {}
+      try { localStorage.setItem('ratspeak-theme', next === device() ? 'auto' : next); } catch {}
       apply(next);
     });
   }
 
+  light.addEventListener('change', () => {
+    const choice = saved();
+    if (choice !== 'light' && choice !== 'dark') apply(device());
+  });
+
   // Carry an explicit theme choice across ratspeak.org -> docs.ratspeak.org without cookies.
-  // Untouched default-dark visitors have no stored value, so their links stay untouched.
+  // Visitors who never used the button have no stored value, so their links stay untouched.
   document.addEventListener('click', (event) => {
     if (event.defaultPrevented || event.button !== 0) return;
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -31,13 +42,9 @@
     let url;
     try { url = new URL(link.href); } catch { return; }
     if (url.hostname !== 'docs.ratspeak.org' || url.searchParams.has('theme')) return;
-    let saved = null;
-    try { saved = localStorage.getItem('ratspeak-theme'); } catch {}
-    if (saved !== 'light' && saved !== 'dark') return;
-    if (saved === 'dark') {
-      try { localStorage.removeItem('ratspeak-theme'); } catch {}
-    }
-    url.searchParams.set('theme', saved);
+    const choice = saved();
+    if (choice !== 'light' && choice !== 'dark' && choice !== 'auto') return;
+    url.searchParams.set('theme', choice);
     const original = link.getAttribute('href');
     link.href = url.href;
     if (original !== null) {

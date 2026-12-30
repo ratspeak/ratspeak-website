@@ -4,11 +4,10 @@
   try {
     const url = new URL(location.href);
     const query = url.searchParams.get('theme');
-    if (query === 'light' || query === 'dark') {
+    if (query === 'light' || query === 'dark' || query === 'auto') {
       theme = query;
       try {
-        if (query === 'light') localStorage.setItem('ratspeak-theme', 'light');
-        else localStorage.removeItem('ratspeak-theme');
+        localStorage.setItem('ratspeak-theme', query);
       } catch {}
       url.searchParams.delete('theme');
       history.replaceState(null, '', url.pathname + url.search + url.hash);
@@ -16,7 +15,7 @@
       theme = localStorage.getItem('ratspeak-theme');
     }
   } catch {}
-  if (theme !== 'light' && theme !== 'dark') theme = 'dark';
+  if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', theme === 'dark' ? '#111b2e' : '#fbfcff');
