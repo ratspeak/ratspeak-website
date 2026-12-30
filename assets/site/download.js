@@ -43,8 +43,8 @@ const APPS = {
     testflight: 'https://testflight.apple.com/join/ArVPdJCY'
   },
   ratspeak: {
-    name: 'Ratspeak',
-    role: 'Messenger',
+    name: 'Ratspeak Messenger',
+    role: 'Chat',
     prefix: 'ratspeak-',
     api: 'https://api.github.com/repos/ratspeak/Ratspeak/releases/latest',
     releases: 'https://github.com/ratspeak/Ratspeak/releases/latest',

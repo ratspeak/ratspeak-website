@@ -1288,6 +1288,21 @@ html.rn-dialog-open { overflow: hidden; scrollbar-gutter: stable; }
   .dl-more-line > span[aria-hidden] { display: none; }
 }
 
+/* Keeps "Required" beside the app name on phones */
+@media (max-width: 400px) {
+  .dl-row { padding: 13px 12px; gap: 8px; }
+  .dl-app-icon { width: 32px; height: 32px; }
+  .dl-row__title { gap: 3px 5px; }
+  .dl-req { padding: 1.5px 4.5px; }
+  .dl-row__cta .dl-btn { padding: 0 9px; }
+}
+@media (max-width: 374px) {
+  .dl-row__copy h2 { font-size: 14.5px; }
+}
+@media (min-width: 351px) and (max-width: 374px) {
+  .dl-row__cta .dl-btn__ic { display: none; }
+}
+
 @media (max-width: 350px) {
   .dl-row { flex-wrap: wrap; }
   .dl-row__cta { width: 100%; }
