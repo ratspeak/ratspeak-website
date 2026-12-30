@@ -50,7 +50,7 @@ test('2026.html omits analytics, inline scripts, and external assets', () => {
   assert.doesNotMatch(html, /<input[^>]*\bname=/i, 'input should omit name to avoid form autofill history');
 
   // Spoiler-free OG metadata
-  assert.match(html, /og:image" content="https:\/\/ratspeak\.org\/assets\/seo\/og-2026\.png"/);
+  assert.match(html, /og:image" content="https:\/\/ratspeak\.org\/assets\/seo\/og-2026\.png\?v=[0-9a-f]{8}"/);
   const ogDesc = html.match(/og:description" content="([^"]+)"/)?.[1] || '';
   assert.ok(!/unknown|shame|joke|0 bytes/i.test(ogDesc), 'OG description must not spoil the punchline');
 
