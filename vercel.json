@@ -126,7 +126,7 @@
       "statusCode": 308
     },
     {
-      "source": "/lang/:path*",
+      "source": "/lang/(.*)",
       "destination": "/",
       "statusCode": 308
     },
@@ -136,7 +136,7 @@
       "statusCode": 308
     },
     {
-      "source": "/es/:path*",
+      "source": "/es/(.*)",
       "destination": "/",
       "statusCode": 308
     },
@@ -146,7 +146,7 @@
       "statusCode": 308
     },
     {
-      "source": "/fa/:path*",
+      "source": "/fa/(.*)",
       "destination": "/",
       "statusCode": 308
     },
@@ -156,7 +156,7 @@
       "statusCode": 308
     },
     {
-      "source": "/pt/:path*",
+      "source": "/pt/(.*)",
       "destination": "/",
       "statusCode": 308
     },
@@ -166,7 +166,7 @@
       "statusCode": 308
     },
     {
-      "source": "/ru/:path*",
+      "source": "/ru/(.*)",
       "destination": "/",
       "statusCode": 308
     },
@@ -176,7 +176,7 @@
       "statusCode": 308
     },
     {
-      "source": "/uk/:path*",
+      "source": "/uk/(.*)",
       "destination": "/",
       "statusCode": 308
     },
